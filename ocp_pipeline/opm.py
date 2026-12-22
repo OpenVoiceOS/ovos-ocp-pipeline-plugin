@@ -27,6 +27,7 @@ from ovos_utils.xdg_utils import xdg_data_home
 from ovos_config.meta import get_xdg_base
 from ahocorasick_ner import AhocorasickNER
 from ocp_pipeline.legacy import LegacyCommonPlay
+from ocp_pipeline.put_request import put_request_media, starts_with_media_word, strip_put_verb
 from ocp_pipeline.context_classify import (
     ContextAwareClassifier,
     build_ner_list,
@@ -464,6 +465,24 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         player = self._update_player_skill_id(player, message)
         self.update_player_proxy(player)
 
+    @staticmethod
+    def _is_other_sound(utterance: str, lang: str) -> bool:
+        """True for the vocabulary of the alerts, sound and parrot skills."""
+        return any(voc_match(utterance, voc, lang, locale=LOCALE_DIR)
+                   for voc in ("Alerts", "SoundIntents", "Parrot"))
+
+    def _search_text(self, utterance: str, lang: str) -> str:
+        """``utterance`` without its play verb.
+
+        A leading "put" verb goes only when a media word follows it
+        ("metti un film"), so that a title such as "metti una sera a cena"
+        stays whole.
+        """
+        phrase = strip_put_verb(utterance, lang)
+        if phrase and starts_with_media_word(phrase, lang, self._voc_words(lang)):
+            utterance = phrase
+        return self.remove_voc(utterance, "Play", lang).strip()
+
     # pipeline
     def match_high(self, utterances: List[str], lang: str, message: Message = None) -> Optional[IntentHandlerMatch]:
         """ exact matches only, handles playback control
@@ -481,9 +500,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         utterance = utterances[0].lower()
 
         # avoid common confusion with alerts and parrot skill
-        if (voc_match(utterance, "Alerts", lang, locale=LOCALE_DIR) or
-                voc_match(utterance, "SoundIntents", lang, locale=LOCALE_DIR) or
-                voc_match(utterance, "Parrot", lang, locale=LOCALE_DIR)):
+        if self._is_other_sound(utterance, lang):
             return None
 
         # OVOS-SESSION: a derived Message carries the context of the message
@@ -594,8 +611,11 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         lang = standardize_lang(lang)
 
         utterance = utterances[0].lower()
+        # "metti i queen" carries no media word, only a known name
+        put_media = None if self._is_other_sound(utterance, lang) else \
+            put_request_media(utterance, lang, self.ner)
         # is this a OCP query ?
-        is_ocp, bconf = self.is_ocp_query(utterance, lang)
+        is_ocp, bconf = (True, 0.7) if put_media else self.is_ocp_query(utterance, lang)
 
         if not is_ocp:
             return None
@@ -613,7 +633,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         ents = self._extract_entities(utterance)
 
         # extract the query string
-        query = self.remove_voc(utterance, "Play", lang).strip()
+        query = put_media or self._search_text(utterance, lang)
 
         # rich provider-ready Signals (lossless multi-axis description) handed to
         # the MediaProviders alongside the legacy media_type
@@ -660,7 +680,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             return None
 
         # extract the query string
-        query = self.remove_voc(utterance, "Play", lang).strip()
+        query = self._search_text(utterance, lang)
 
         # rich provider-ready Signals handed to the MediaProviders
         signals = self.media_signals(query or utterance, lang)
