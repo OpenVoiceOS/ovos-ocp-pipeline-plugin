@@ -48,6 +48,17 @@ KNOWN_NAME = {
     "pt-BR": {"bota tom jobim": "tom jobim"},
 }
 
+# request -> registered name, text to search: the name is only a part of a
+# longer title that no skill registered
+PART_OF_A_TITLE = {
+    "it-IT": {"metti la canzone di marinella":
+                  ("Marinella", "la canzone di marinella")},
+    "ca-ES": {"posa cançó de matinada": ("Matinada", "cançó de matinada")},
+    "pt-PT": {"põe canção de lisboa": ("Lisboa", "canção de lisboa")},
+    "pt-BR": {"coloca canção da américa": ("América", "canção da américa"),
+              "coloca música de lisboa": ("Lisboa", "música de lisboa")},
+}
+
 # no registered name is needed
 GENRE = {
     "it-IT": {"metti jazz": "jazz", "metti un po' di rock": "rock"},
@@ -181,6 +192,26 @@ class TestPutMediaRequests(unittest.TestCase):
     def test_a_registered_name_is_media_evidence(self):
         self.ocp.ner = _registered_names()
         self._assert_searches(KNOWN_NAME)
+
+    def test_a_registered_part_does_not_cut_a_song_of_title(self):
+        for lang, rows in PART_OF_A_TITLE.items():
+            for utterance, (name, query) in rows.items():
+                self.ocp.ner = AhocorasickNER()
+                self.ocp.ner.add_word("song_name", name)
+                self._assert_searches({lang: {utterance: query}})
+
+    def test_a_registration_during_a_match_does_not_lose_the_request(self):
+        self.ocp.ner = _registered_names()
+
+        def automaton_changed(*_):
+            raise ValueError("underlaying automaton has changed")
+            yield
+
+        with patch.object(self.ocp.ner, "tag", automaton_changed):
+            self._assert_searches({"it-IT": {
+                "metti la canzone volare": "la canzone volare",
+                "metti jazz": "jazz"}})
+            self.assertIsNone(self._match("metti volare", "it-IT"))
 
     def test_a_name_that_no_skill_registered_is_not(self):
         for lang, utterance in (("it-IT", "metti volare"),
