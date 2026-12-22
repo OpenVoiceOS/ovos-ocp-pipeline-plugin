@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.10a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.10a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.9a3...1.5.10a1)
+
+**Merged pull requests:**
+
+- ci: publish the alpha when a fork pull request is merged [\#206](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/206) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: take "put" requests as play requests on media evidence [\#204](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/204) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.9a3](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.9a3) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.9a2...1.5.9a3)
@@ -359,18 +368,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.17a1...1.1.17a2)
 
-**Merged pull requests:**
-
-- Release 1.1.17a2 [\#101](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/101) ([github-actions[bot]](https://github.com/apps/github-actions))
-- pt-br/translate [\#100](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/100) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
-
 ## [1.1.17a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.17a1) (2025-07-08)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.16...1.1.17a1)
-
-**Merged pull requests:**
-
-- Release 1.1.17a1 [\#99](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/99) ([github-actions[bot]](https://github.com/apps/github-actions))
 
 ## [1.1.16](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.16) (2025-06-09)
 
