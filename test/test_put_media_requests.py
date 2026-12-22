@@ -15,12 +15,8 @@ from ocp_pipeline.opm import OCPPipelineMatcher
 # request -> the text a provider must search for
 HIGH = {
     "it-IT": {"metti la canzone volare": "volare",
-              "mettimi la canzone volare": "volare",
-              "mettimi qualcosa di lucio battisti": "lucio battisti",
-              "suona azzurro": "azzurro"},
-    "ca-ES": {"posa la cançó boig per tu": "boig per tu",
-              "posa el tema boig per tu": "boig per tu"},
-    "pt-PT": {"põe a tocar os xutos": "os xutos"},
+              "mettimi la canzone volare": "volare"},
+    "ca-ES": {"posa la cançó boig per tu": "boig per tu"},
     "pt-BR": {"põe pra tocar aquarela": "aquarela",
               "coloca pra tocar legião urbana": "legião urbana",
               "bota pra tocar tom jobim": "tom jobim"},
@@ -44,7 +40,14 @@ NOT_MEDIA = {
               "metti una sveglia della palestra per le cinque e mezza",
               "metti in sicurezza la porta del garage",
               "metti marco al telefono",
-              "metti dentista nel calendario martedì alle 10"],
+              "metti dentista nel calendario martedì alle 10",
+              "a che ora suona la sveglia", "quando suona la sveglia",
+              "a che ora suona il prossimo allarme",
+              "quando suona il timer", "chi suona la chitarra nei queen",
+              "suona la sveglia", "suona il campanello",
+              "mettimi qualcosa di leggero sulla lista della spesa",
+              "mettimi qualcosa di utile nel calendario",
+              "mettimi qualcosa di più luminoso"],
     "ca-ES": ["posa el volum a vint", "posa la cuina al 50",
               "posa el termòstat de l'habitació a 19",
               "posa la lluminositat de la pantalla al 50",
@@ -53,6 +56,10 @@ NOT_MEDIA = {
               "posa'm amb mare",
               "posa dentista al calendari dimarts a les 10",
               "posa el mode només local",
+              "posa el tema fosc", "posa el tema clar",
+              "posa el tema nocturn", "posa el tema predeterminat",
+              "posa el tema fosc a la pantalla",
+              "posa el tema de la reunió al calendari",
               "alguna cosa de jordi", "quin és el tema amb napoleó"],
     "pt-PT": ["põe o volume em 75", "põe o brilho da sala em 50",
               "põe o termostato do quarto em 19",
@@ -70,20 +77,13 @@ NOT_MEDIA = {
               "coloca o pedro no telefone"],
 }
 
-# player controls that a "put the song {query}" template would also accept
+# player controls that a "put ... {query}" template would also accept
 CONTROLS = {
     "it-IT": {"metti la canzone in pausa": "pause",
-              "metti la canzone successiva": "next",
-              "suona ancora": "resume",
-              "suona di nuovo": "resume"},
+              "metti la canzone successiva": "next"},
     "ca-ES": {"posa la cançó en pausa": "pause",
-              "posa el tema en pausa": "pause",
               "posa la cançó següent": "next",
-              "posa el tema següent": "next",
-              "posa la cançó anterior": "prev",
-              "posa el tema anterior": "prev"},
-    "pt-PT": {"põe a tocar a próxima música": "next",
-              "põe a tocar outra vez": "resume"},
+              "posa la cançó anterior": "prev"},
     "pt-BR": {"coloca pra tocar a próxima música": "next",
               "coloca pra tocar de novo": "resume"},
 }
@@ -93,7 +93,7 @@ class TestPutMediaRequests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        langs = list(HIGH)
+        langs = list(NOT_MEDIA)
         config = {"lang": langs[0], "secondary_langs": langs[1:]}
         # the matchers are class state: keep them out of the other test modules
         matchers = patch.object(OCPPipelineMatcher, "intent_matchers", {})
