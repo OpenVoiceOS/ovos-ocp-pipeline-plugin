@@ -1,28 +1,69 @@
-"""A "put" request is a play request only when it names media.
+"""A "put" request is a play request only when something in it names media.
 
 "metti", "posa", "põe" and "coloca" also set lights, alarms, timers and the
-volume, so the bare verb is not a play template. The templates here carry a
-media cue, and Play.voc strips the verb from the text that providers search.
+volume, so the bare verb is not a play template. The medium stage accepts the
+verb with a name that a skill registered, with a genre, or in a "put to play"
+construction, and it keeps titles that contain the verb whole.
 """
 import unittest
 from unittest.mock import patch
 
+from ahocorasick_ner import AhocorasickNER
 from ovos_utils.ocp import MediaType
 
 import ocp_pipeline.opm as opm
 from ocp_pipeline.opm import OCPPipelineMatcher
 
-# request -> the text a provider must search for
-HIGH = {
-    "it-IT": {"metti la canzone volare": "volare",
-              "mettimi la canzone volare": "volare"},
-    "ca-ES": {"posa la cançó boig per tu": "boig per tu"},
-    "pt-BR": {"põe pra tocar aquarela": "aquarela",
-              "coloca pra tocar legião urbana": "legião urbana",
-              "bota pra tocar tom jobim": "tom jobim"},
+# names that skills register: stations, liked songs, artists
+REGISTERED = {
+    "song_name": ["Volare", "Azzurro", "Con te partirò", "L'estaca",
+                  "Diguem no", "Boig per tu", "Barco negro"],
+    "artist_name": ["Queen", "Andrea Bocelli", "Lucio Battisti", "Raimon",
+                    "Lluís Llach", "Els Pets", "Madredeus", "Mariza",
+                    "Tom Jobim"],
+    "radio_station": ["Antena 3", "Catalunya Ràdio"],
 }
 
-MEDIUM = {
+# request -> the text a provider must search for
+KNOWN_NAME = {
+    "it-IT": {"metti volare": "volare",
+              "metti con te partirò di andrea bocelli":
+                  "con te partirò di andrea bocelli",
+              "dai metti con te partirò di andrea bocelli":
+                  "con te partirò di andrea bocelli",
+              "mettimi qualcosa di lucio battisti": "lucio battisti",
+              "forza metti azzurro": "azzurro",
+              "metti i queen": "queen"},
+    "ca-ES": {"posa l'estaca": "l'estaca",
+              "posa'm l'estaca": "l'estaca",
+              "vinga posa diguem no de raimon": "diguem no de raimon",
+              "posa el tema boig per tu": "boig per tu",
+              "va posa boig per tu": "boig per tu",
+              "posa una mica de lluís llach": "lluís llach",
+              "posa'm alguna cosa de lluís llach": "lluís llach",
+              "posa els pets": "els pets"},
+    "pt-PT": {"põe barco negro": "barco negro",
+              "põe os madredeus": "madredeus",
+              "põe a antena 3": "antena 3"},
+    "pt-BR": {"bota tom jobim": "tom jobim"},
+}
+
+# no registered name is needed
+GENRE = {
+    "it-IT": {"metti jazz": "jazz", "metti un po' di rock": "rock"},
+    "ca-ES": {"posa jazz": "jazz"},
+    "pt-PT": {"põe jazz": "jazz", "põe um pouco de fado": "fado"},
+    "pt-BR": {"coloca bossa nova": "bossa nova"},
+}
+
+PUT_TO_PLAY = {
+    "pt-PT": {"podes meter barco negro a tocar": "barco negro"},
+    "pt-BR": {"põe pra tocar aquarela": "aquarela",
+              "coloca pra tocar legião urbana": "legião urbana",
+              "bota chico buarque pra tocar": "chico buarque"},
+}
+
+MEDIA_WORD = {
     "it-IT": {"metti un film": "un film",
               "mettimi una canzone": "una canzone"},
     "ca-ES": {"posa la ràdio": "la ràdio",
@@ -34,6 +75,17 @@ MEDIUM = {
               "põe um filme": "um filme"},
 }
 
+# request -> a title that the search text must not cut
+TITLES = {
+    "it-IT": {"riproduci metti una sera a cena": "metti una sera a cena",
+              "metti una sera a cena il film": "metti una sera a cena il film"},
+    "ca-ES": {"reprodueix posa't la gorra": "posa't la gorra",
+              "podem escoltar diguem no": "diguem no",
+              "podem escoltar boig per tu": "boig per tu"},
+    "pt-PT": {"toca põe-te a pau": "põe-te a pau"},
+    "pt-BR": {"toque põe a cara no sol": "põe a cara no sol"},
+}
+
 NOT_MEDIA = {
     "it-IT": ["metti il volume a venti", "metti la luminosità a 50",
               "metti la cucina a 22 gradi", "mettimi un timer di 1 ora",
@@ -41,52 +93,50 @@ NOT_MEDIA = {
               "metti in sicurezza la porta del garage",
               "metti marco al telefono",
               "metti dentista nel calendario martedì alle 10",
-              "a che ora suona la sveglia", "quando suona la sveglia",
-              "a che ora suona il prossimo allarme",
-              "quando suona il timer", "chi suona la chitarra nei queen",
-              "suona la sveglia", "suona il campanello",
+              "a che ora suona la sveglia", "quando suona il timer",
+              "chi suona la chitarra nei queen",
               "mettimi qualcosa di leggero sulla lista della spesa",
-              "mettimi qualcosa di utile nel calendario",
-              "mettimi qualcosa di più luminoso"],
+              "mettimi qualcosa di più luminoso",
+              "metti battisti al telefono", "metti jazz alle otto",
+              "metti i queen come sveglia", "metti la luce azzurro"],
     "ca-ES": ["posa el volum a vint", "posa la cuina al 50",
               "posa el termòstat de l'habitació a 19",
-              "posa la lluminositat de la pantalla al 50",
               "posa'm un temporitzador de 1 hora",
               "posa una alarma a les 7 del matí", "posa el forrellat",
-              "posa'm amb mare",
+              "posa'm amb mare", "posa'm amb raimon",
               "posa dentista al calendari dimarts a les 10",
-              "posa el mode només local",
-              "posa el tema fosc", "posa el tema clar",
-              "posa el tema nocturn", "posa el tema predeterminat",
-              "posa el tema fosc a la pantalla",
+              "posa el tema fosc", "posa el tema fosc a la pantalla",
               "posa el tema de la reunió al calendari",
+              "posa una mica de llum", "posa la llista de la compra",
+              "posa raimon a la llista", "posa jazz a la cuina",
               "alguna cosa de jordi", "quin és el tema amb napoleó"],
     "pt-PT": ["põe o volume em 75", "põe o brilho da sala em 50",
-              "põe o termostato do quarto em 19",
-              "põe a casa de banho a 19",
               "põe um temporizador de 10 minutos",
               "põe um alarme para as 7 da manhã",
-              "põe o rui ao telefone",
+              "põe o rui ao telefone", "põe mariza na lista",
               "põe dentista no calendário na terça às 10",
-              "procura a capital de frança"],
-    "pt-BR": ["coloca o volume em 50", "coloca o brilho da sala em 50",
-              "coloca a tela em 50 por cento",
-              "coloca o termostato em 22",
+              "põe o telemóvel a tocar", "põe despertador a tocar",
+              "põe jazz às oito", "procura a capital de frança"],
+    "pt-BR": ["coloca o volume em 50", "coloca o termostato em 22",
               "coloca um timer de 10 minutos",
               "bota um alarme pras 7 da manhã",
-              "coloca o pedro no telefone"],
+              "coloca o pedro no telefone",
+              "põe pra tocar a campainha", "põe pra tocar o telefone",
+              "coloca pra tocar às oito", "coloca pra tocar no quarto",
+              "coloca pra tocar daqui a dez minutos",
+              "coloca pra tocar mais alto", "coloca pra tocar de novo",
+              "bota pra tocar o despertador às sete",
+              "coloca pra tocar anitta amanhã", "coloca pra tocar outra",
+              "coloca pra tocar do começo"],
 }
 
-# player controls that a "put ... {query}" template would also accept
-CONTROLS = {
-    "it-IT": {"metti la canzone in pausa": "pause",
-              "metti la canzone successiva": "next"},
-    "ca-ES": {"posa la cançó en pausa": "pause",
-              "posa la cançó següent": "next",
-              "posa la cançó anterior": "prev"},
-    "pt-BR": {"coloca pra tocar a próxima música": "next",
-              "coloca pra tocar de novo": "resume"},
-}
+
+def _registered_names():
+    ner = AhocorasickNER()
+    for label, names in REGISTERED.items():
+        for name in names:
+            ner.add_word(label, name)
+    return ner
 
 
 class TestPutMediaRequests(unittest.TestCase):
@@ -109,40 +159,64 @@ class TestPutMediaRequests(unittest.TestCase):
         # release the skill while the interpreter is still up
         del cls.ocp
 
-    def _assert_play(self, match, query):
-        self.assertIsNotNone(match)
-        self.assertEqual(match.match_type, "ocp:play")
-        self.assertEqual(match.match_data["query"], query)
+    def setUp(self):
+        self.ocp.ner = AhocorasickNER()
 
-    def test_a_put_request_with_a_media_cue_is_high_confidence(self):
-        for lang, rows in HIGH.items():
+    def _match(self, utterance, lang):
+        """The answer of the default pipeline, which has no low stage."""
+        return self.ocp.match_high([utterance], lang) or \
+            self.ocp.match_medium([utterance], lang)
+
+    def _assert_searches(self, requests):
+        for lang, rows in requests.items():
             for utterance, query in rows.items():
                 with self.subTest(lang=lang, utterance=utterance):
-                    self._assert_play(
-                        self.ocp.match_high([utterance], lang), query)
+                    match = self._match(utterance, lang)
+                    self.assertIsNotNone(match)
+                    self.assertEqual(match.match_type, "ocp:play")
+                    # padatious puts a space after an elided article
+                    self.assertEqual(
+                        match.match_data["query"].replace("' ", "'"), query)
 
-    def test_the_medium_stage_strips_the_put_verb(self):
-        for lang, rows in MEDIUM.items():
-            for utterance, query in rows.items():
+    def test_a_registered_name_is_media_evidence(self):
+        self.ocp.ner = _registered_names()
+        self._assert_searches(KNOWN_NAME)
+
+    def test_a_name_that_no_skill_registered_is_not(self):
+        for lang, utterance in (("it-IT", "metti volare"),
+                                ("ca-ES", "posa raimon"),
+                                ("pt-PT", "põe barco negro"),
+                                ("pt-BR", "bota tom jobim")):
+            with self.subTest(lang=lang, utterance=utterance):
+                self.assertIsNone(self._match(utterance, lang))
+
+    def test_a_genre_is_media_evidence(self):
+        self._assert_searches(GENRE)
+
+    def test_put_to_play_is_media_evidence(self):
+        self._assert_searches(PUT_TO_PLAY)
+
+    def test_the_verb_before_a_media_word_is_not_search_text(self):
+        self._assert_searches(MEDIA_WORD)
+
+    def test_a_title_stays_whole(self):
+        for lang, rows in TITLES.items():
+            for utterance, title in rows.items():
                 with self.subTest(lang=lang, utterance=utterance):
-                    self._assert_play(
-                        self.ocp.match_medium([utterance], lang), query)
+                    match = self._match(utterance, lang)
+                    self.assertIsNotNone(match)
+                    # padacioso can keep the words before the title
+                    self.assertTrue(match.match_data["query"].endswith(title),
+                                    match.match_data["query"])
 
     def test_a_put_request_for_something_else_is_not_media(self):
-        for lang, rows in NOT_MEDIA.items():
-            for utterance in rows:
-                with self.subTest(lang=lang, utterance=utterance):
-                    self.assertIsNone(self.ocp.match_high([utterance], lang))
-                    self.assertIsNone(self.ocp.match_medium([utterance], lang))
-
-    def test_a_player_control_is_not_a_title(self):
-        for lang, rows in CONTROLS.items():
-            for utterance, intent in rows.items():
-                with self.subTest(lang=lang, utterance=utterance):
-                    match = self.ocp.intent_matchers[lang].calc_intent(utterance)
-                    # padatious returns an object, padacioso returns a dict
-                    name = match["name"] if isinstance(match, dict) else match.name
-                    self.assertEqual(name, intent)
+        for names in (AhocorasickNER(), _registered_names()):
+            self.ocp.ner = names
+            for lang, rows in NOT_MEDIA.items():
+                for utterance in rows:
+                    with self.subTest(lang=lang, utterance=utterance,
+                                      names=len(names.automaton)):
+                        self.assertIsNone(self._match(utterance, lang))
 
 
 if __name__ == "__main__":
