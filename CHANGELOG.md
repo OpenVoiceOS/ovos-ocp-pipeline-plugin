@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.3a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.3a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.2a2...1.6.3a1)
+
+**Merged pull requests:**
+
+- fix: store the stopped state before the stop is sent [\#235](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/235) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.2a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.2a2) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.2a1...1.6.2a2)
@@ -348,10 +356,6 @@
 ## [1.1.20a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.20a1) (2026-03-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.19a6...1.1.20a1)
-
-**Merged pull requests:**
-
-- fix: rename bare lang code locale directories [\#125](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/125) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
 ## [1.1.19a6](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.19a6) (2026-01-19)
 
