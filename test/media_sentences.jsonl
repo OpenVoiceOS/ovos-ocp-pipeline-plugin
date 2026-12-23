@@ -4,12 +4,15 @@
 {"skill": "somafm", "lang": "en-US", "utterance": "play the metal detector radio station", "expect": "Metal Detector", "works": false}
 {"skill": "somafm", "lang": "en-US", "utterance": "play secret agent on soma fm", "expect": "Secret Agent", "works": false}
 {"skill": "somafm", "lang": "en-US", "utterance": "play drone zone radio", "expect": "Drone Zone", "works": false}
+{"skill": "somafm", "lang": "en-US", "utterance": "play the radio", "expect": "", "works": false}
 {"skill": "somafm", "lang": "pt-PT", "utterance": "toca soma fm", "expect": "", "works": false}
 {"skill": "somafm", "lang": "pt-PT", "utterance": "toca groove salad na soma fm", "expect": "Groove Salad", "works": false}
 {"skill": "somafm", "lang": "es-ES", "utterance": "pon la radio soma fm", "expect": "", "works": false}
 {"skill": "somafm", "lang": "es-ES", "utterance": "pon groove salad en soma fm", "expect": "Groove Salad", "works": false}
+{"skill": "somafm", "lang": "es-ES", "utterance": "pon la radio", "expect": "", "works": false}
 {"skill": "somafm", "lang": "fr-FR", "utterance": "mets la radio soma fm", "expect": "", "works": false}
 {"skill": "somafm", "lang": "fr-FR", "utterance": "joue drone zone sur soma fm", "expect": "Drone Zone", "works": false}
+{"skill": "somafm", "lang": "fr-FR", "utterance": "joue la radio", "expect": "", "works": false}
 {"skill": "somafm", "lang": "de-DE", "utterance": "spiele soma fm", "expect": "", "works": false}
 {"skill": "somafm", "lang": "de-DE", "utterance": "spiele groove salad auf soma fm", "expect": "Groove Salad", "works": false}
 {"skill": "pyradios", "lang": "en-US", "utterance": "play tsf jazz radio", "expect": "TSF Jazz", "works": false}

@@ -668,6 +668,128 @@
    "url_resolved": "https://stream.bigfm.de/bremen/aac-128/radiobrowser"
   }
  ],
+ "radio-browser search cadena ser": [
+  {
+   "bitrate": 64,
+   "clickcount": 435,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://cadenaser00.epimg.net/favicon.png",
+   "language": "catalan,spanish",
+   "name": "Cadena SER Radio MADRID",
+   "stationuuid": "961a414c-0601-11e8-ae97-52543be04c81",
+   "tags": "cultural,local,news,talk",
+   "url_resolved": "http://server7.20comunicacion.com:8040/"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 199,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20240620_210054883.jpg?alt=media&token=175e5ab8-cd0d-47e3-a6cb-6bf5bf6edec2",
+   "language": "castellano. español",
+   "name": "Cadena Ser + Madrid",
+   "stationuuid": "34f16bc1-bbe6-43ba-b859-e6f88aa47f9b",
+   "tags": "debates y deportes,noticias",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_MADRID.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 103,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://cadenaser00.epimg.net/favicon.png",
+   "language": "catalan",
+   "name": "Cadena SER - Ràdio Barcelona",
+   "stationuuid": "04e50d31-07d9-4e6a-927a-b22fb034eb3c",
+   "tags": "entertainment,news",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/SER_BARCELONA.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 99,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "",
+   "language": "spanish",
+   "name": "Cadena SER Sevilla",
+   "stationuuid": "01dd57ed-db38-4b33-bd4e-7a5ee8bcfe50",
+   "tags": "local news,news,news talk,news talk music",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/SER_SEVILLA.mp3"
+  },
+  {
+   "bitrate": 96,
+   "clickcount": 74,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://cadenaser.com/pf/resources/img/favicon.png?d=320",
+   "language": "spanish",
+   "name": "Cadena SER - Radio Valencia",
+   "stationuuid": "bf09733e-0e88-11e9-a80b-52543be04c81",
+   "tags": "local news,news,news talk,talk",
+   "url_resolved": "http://19993.live.streamtheworld.com/SER_VALENCIA_SC"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 40,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "",
+   "language": "",
+   "name": "cadena ser",
+   "stationuuid": "5ab7291b-cf83-4bbd-90fb-48f30db4c315",
+   "tags": "",
+   "url_resolved": "http://playerservices.streamtheworld.com/api/livestream-redirect/CADENASER.mp3"
+  },
+  {
+   "bitrate": 96,
+   "clickcount": 36,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://cadenaser.com/pf/resources/img/favicon.png?d=944",
+   "language": "",
+   "name": "Cadena SER - Radio Vigo",
+   "stationuuid": "9a1c3aee-f6b0-419a-8df5-7d3c0a3cbcd9",
+   "tags": "local talk,news talk",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_VIGO.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 32,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://media.licdn.com/dms/image/v2/C4E0BAQFGmsoGmUMAfA/company-logo_200_200/company-logo_200_200/0/1631327665456?e=1746662400&v=beta&t=ihumcx2_jm3o3e7rDmA_KkAQDK4qh4d5XovyY6JQeTU",
+   "language": "spanish",
+   "name": "Cadena Ser Madrid Sur",
+   "stationuuid": "9f7f082f-bf8a-489c-acfb-0ddc485865bd",
+   "tags": "deportes,noticias",
+   "url_resolved": "https://25453.live.streamtheworld.com/SER_MAS_MADRID_SC"
+  },
+  {
+   "bitrate": 96,
+   "clickcount": 31,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://cadenaser.com/pf/resources/img/favicon.png?d=325",
+   "language": "castilian,spanish",
+   "name": "Cadena SER - Radio Zamora",
+   "stationuuid": "9ab72fc3-7d6e-4d3d-8f39-0af524f333a7",
+   "tags": "advertising,benavente,castilla y león,cultural,culture,entertainment,españa,general,generalist,live,live sports,local news,news,news talk,politics,politics & current affairs,progressive,provincial,regional,regional radio,spain,sports news,talk,talk show,zamora",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_ZAMORA.mp3"
+  },
+  {
+   "bitrate": 96,
+   "clickcount": 30,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://cadenaser.com/pf/resources/img/favicon.png?d=946",
+   "language": "galician,spanish",
+   "name": "Cadena SER Coruña",
+   "stationuuid": "92719b50-e730-4ffe-bdaf-d2104c973d02",
+   "tags": "entertainment,local news,news",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/SER_ASO_CORUNA.mp3"
+  }
+ ],
  "radio-browser search catalan": [],
  "radio-browser search catalan news": [],
  "radio-browser search classic fm": [
@@ -790,6 +912,128 @@
    "stationuuid": "044b0d06-b5ba-4ef4-9476-44efcbfe9b9e",
    "tags": "classical,seasonal",
    "url_resolved": "https://media-ssl.musicradio.com/ClassicFMXmas"
+  }
+ ],
+ "radio-browser search classique": [
+  {
+   "bitrate": 128,
+   "clickcount": 236,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "",
+   "name": "Radio Classique",
+   "stationuuid": "8890f793-36f4-4218-8f53-3d34a75db66a",
+   "tags": "classical",
+   "url_resolved": "https://radioclassique.ice.infomaniak.ch/radioclassique-high.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 59,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "",
+   "name": "Radio Classique (France)",
+   "stationuuid": "bce19693-5069-4056-9d98-aa0328855c4a",
+   "tags": "",
+   "url_resolved": "https://str0.creacast.com/classique1"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 49,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "french",
+   "name": "France Musique | Classique Easy",
+   "stationuuid": "96162e74-0601-11e8-ae97-52543be04c81",
+   "tags": "classic,classical",
+   "url_resolved": "http://direct.francemusique.fr/live/francemusiqueeasyclassique-hifi.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 45,
+   "codec": "MP3",
+   "countrycode": "CH",
+   "favicon": "",
+   "language": "french",
+   "name": "Radio Suisse Classique",
+   "stationuuid": "962c560d-0601-11e8-ae97-52543be04c81",
+   "tags": "classical,public radio,srg ssr",
+   "url_resolved": "http://stream.srg-ssr.ch/m/rsc_fr/mp3_128"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 25,
+   "codec": "AAC",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "french",
+   "name": "France Musique Classique Plus",
+   "stationuuid": "c60a480e-eb93-11e9-a96c-52543be04c81",
+   "tags": "aac,long pieces of classical music,public radio,radio france",
+   "url_resolved": "http://icecast.radiofrance.fr/francemusiqueclassiqueplus-hifi.aac"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 23,
+   "codec": "MP3",
+   "countrycode": "CH",
+   "favicon": "http://www.srf.ch/var/storage/assets/webpack/favicons/srf-apple-touch-icon.png",
+   "language": "",
+   "name": "Radio Suisse Classique",
+   "stationuuid": "209340db-4929-11e8-b1b0-52543be04c81",
+   "tags": "classical",
+   "url_resolved": "https://stream.srg-ssr.ch/m/rsc_fr/mp3_128"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 19,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "french",
+   "name": "Jazzradio.fr Jazz & Classique",
+   "stationuuid": "c5bc6ba3-5adf-4bb6-8982-82d53a682799",
+   "tags": "classic,jazz",
+   "url_resolved": "https://jazz-wr17.ice.infomaniak.ch/jazz-wr17-128.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 18,
+   "codec": "MP3",
+   "countrycode": "CA",
+   "favicon": "",
+   "language": "french",
+   "name": "ICI Musique Classique - Montreal, QC",
+   "stationuuid": "0a488605-22d8-4d0c-9268-8cc2f944b597",
+   "tags": "classical,montreal",
+   "url_resolved": "http://playerservices.streamtheworld.com/api/livestream-redirect/ICI_MusiqueClassique_SRC.mp3"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 15,
+   "codec": "AAC",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "french",
+   "name": "France Musique Classique Easy",
+   "stationuuid": "d8b79519-eb94-11e9-a96c-52543be04c81",
+   "tags": "aac,classical,public radio,radio france",
+   "url_resolved": "http://icecast.radiofrance.fr/francemusiqueeasyclassique-hifi.aac"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 11,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "french",
+   "name": "France Musique | Classique Plus",
+   "stationuuid": "960a7d0c-0601-11e8-ae97-52543be04c81",
+   "tags": "classic,classical",
+   "url_resolved": "http://direct.francemusique.fr/live/francemusiqueclassiqueplus-hifi.mp3"
   }
  ],
  "radio-browser search comercial": [
@@ -1140,6 +1384,8 @@
  "radio-browser search drone zone radio": [],
  "radio-browser search drone zone sur soma fm": [],
  "radio-browser search em espanhol": [],
+ "radio-browser search en portugués": [],
+ "radio-browser search espagnoles": [],
  "radio-browser search euronews": [
   {
    "bitrate": 128,
@@ -1176,6 +1422,128 @@
    "stationuuid": "cdad92e5-3745-4889-a433-8e86efa97602",
    "tags": "news,talk",
    "url_resolved": "http://80.90.86.194:1935/live/inradio/playlist.m3u8"
+  }
+ ],
+ "radio-browser search fip": [
+  {
+   "bitrate": 107,
+   "clickcount": 357,
+   "codec": "AAC",
+   "countrycode": "FR",
+   "favicon": "https://upload.wikimedia.org/wikipedia/fr/thumb/d/d5/FIP_logo_2005.svg/1024px-FIP_logo_2005.svg.png",
+   "language": "french",
+   "name": "FIP",
+   "stationuuid": "7b6aca3d-dfa3-47dd-9f57-820b04c3f339",
+   "tags": "hls,m3u8,musique,public radio,radio france",
+   "url_resolved": "https://stream.radiofrance.fr/fip/fip.m3u8"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 168,
+   "codec": "AAC",
+   "countrycode": "FR",
+   "favicon": "https://www.fip.fr/dist/favicons/logo-120.png",
+   "language": "french",
+   "name": "FIP Jazz",
+   "stationuuid": "5b9ceedf-eb85-11e9-a96c-52543be04c81",
+   "tags": "aac,jazz,public radio,radio france",
+   "url_resolved": "http://icecast.radiofrance.fr/fipjazz-hifi.aac"
+  },
+  {
+   "bitrate": 0,
+   "clickcount": 122,
+   "codec": "UNKNOWN",
+   "countrycode": "FR",
+   "favicon": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/FIP_logo_2021.svg/3840px-FIP_logo_2021.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+   "language": "french",
+   "name": "FIP",
+   "stationuuid": "c38cf023-4ba3-456c-8889-28357ba01b0e",
+   "tags": "eclectic",
+   "url_resolved": "https://stream.radiofrance.fr/fip/fip_hifi.m3u8?id=radiofrance"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 83,
+   "codec": "AAC",
+   "countrycode": "FR",
+   "favicon": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/FIP_logo_2021.svg/960px-FIP_logo_2021.svg.png",
+   "language": "french",
+   "name": "FIP Cultes (hifi + metadata)",
+   "stationuuid": "0fc4d4ba-2f4c-45a1-a0ad-5231acdd408d",
+   "tags": "classics,eclectic,music,radio france",
+   "url_resolved": "http://radio-metadata.fr:8000/fipcultes"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 71,
+   "codec": "AAC",
+   "countrycode": "FR",
+   "favicon": "https://cdn.radiofrance.fr/s3/cruiser-production/2019/06/f5b944ca-9a21-4970-8eed-e711dac8ac15/200x200_fip-rock_ok.jpg",
+   "language": "french",
+   "name": "FIP Rock",
+   "stationuuid": "ddc49aac-eb85-11e9-a96c-52543be04c81",
+   "tags": "aac,public radio,radio france,rock",
+   "url_resolved": "http://icecast.radiofrance.fr/fiprock-hifi.aac"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 58,
+   "codec": "AAC",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "",
+   "name": "FIP (hifi.aac)",
+   "stationuuid": "a349e1e9-2844-443a-973b-09a02fa12c8e",
+   "tags": "misc",
+   "url_resolved": "https://icecast.radiofrance.fr/fip-hifi.aac"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 55,
+   "codec": "AAC",
+   "countrycode": "FR",
+   "favicon": "https://www.fip.fr/dist/favicons/logo-120.png",
+   "language": "french",
+   "name": "FIP Reggae",
+   "stationuuid": "84764bda-eb7e-11e9-a96c-52543be04c81",
+   "tags": "aac,public radio,radio france,reggae",
+   "url_resolved": "http://icecast.radiofrance.fr/fipreggae-hifi.aac"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 52,
+   "codec": "AAC",
+   "countrycode": "FR",
+   "favicon": "https://www.radiofrance.fr/s3/cruiser-production/2022/07/160994f8-296b-4cd8-97a0-34c9111cdd9d/400x400_fip-metal-20222x_2.webp",
+   "language": "",
+   "name": "FIP Metal",
+   "stationuuid": "75b6b22f-f4b7-43ae-aa73-96a7b47eeb4f",
+   "tags": "hard rock,metal,thrash",
+   "url_resolved": "https://icecast.radiofrance.fr/fipmetal-hifi.aac?id=radiofrance"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 51,
+   "codec": "AAC",
+   "countrycode": "FR",
+   "favicon": "https://www.fip.fr/dist/favicons/logo-120.png",
+   "language": "french",
+   "name": "FIP Groove",
+   "stationuuid": "c454908c-eb81-11e9-a96c-52543be04c81",
+   "tags": "aac,groove,public radio,radio france",
+   "url_resolved": "http://icecast.radiofrance.fr/fipgroove-hifi.aac"
+  },
+  {
+   "bitrate": 0,
+   "clickcount": 50,
+   "codec": "UNKNOWN",
+   "countrycode": "FR",
+   "favicon": "https://www.radioactu.com/wp-content/uploads/2025/12/fip-cultes-nouvelle-webradio-traverse-generations.webp",
+   "language": "",
+   "name": "Fip Cultes",
+   "stationuuid": "fad126ad-43cb-406a-91a7-7d441ca04b5e",
+   "tags": "",
+   "url_resolved": "https://stream.radiofrance.fr/fipcultes/fipcultes_hifi.m3u8"
   }
  ],
  "radio-browser search france info": [
@@ -1296,6 +1664,7 @@
   }
  ],
  "radio-browser search internacionais": [],
+ "radio-browser search internacionales": [],
  "radio-browser search jazz": [
   {
    "bitrate": 192,
@@ -1603,7 +1972,624 @@
   }
  ],
  "radio-browser search kexp radio": [],
+ "radio-browser search la": [
+  {
+   "bitrate": 320,
+   "clickcount": 3359,
+   "codec": "MP3",
+   "countrycode": "US",
+   "favicon": "https://icecast.walmradio.com:8443/classic.jpg",
+   "language": "english",
+   "name": "Classic Vinyl HD",
+   "stationuuid": "d1a54d2e-623e-4970-ab11-35f7b56c5ec3",
+   "tags": "1930,1940,1950,1960,beautiful music,big band,classic hits,crooners,easy,easy listening,hd,jazz,light orchestral,lounge,oldies,orchestral,otr,relaxation,strings,swing,unwind,walm",
+   "url_resolved": "https://icecast.walmradio.com:8443/classic"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 1260,
+   "codec": "MP3",
+   "countrycode": "DE",
+   "favicon": "https://www.deutschlandfunk.de/static/img/deutschlandfunk/icons/apple-touch-icon-128x128.png",
+   "language": "german",
+   "name": "Deutschlandfunk | DLF | MP3 128k",
+   "stationuuid": "1c3e8be2-5b14-4933-bad3-87cbc227cba4",
+   "tags": "culture,information,news,public service",
+   "url_resolved": "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3?aggregator=web"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 801,
+   "codec": "MP3",
+   "countrycode": "US",
+   "favicon": "https://somafm.com/img3/groovesalad-400.jpg",
+   "language": "english",
+   "name": "SomaFM Groove Salad (128k MP3)",
+   "stationuuid": "960cf833-0601-11e8-ae97-52543be04c81",
+   "tags": "ambient,chillout,downtempo,groove,lounge,sleep",
+   "url_resolved": "https://ice4.somafm.com/groovesalad-128-mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 733,
+   "codec": "MP3",
+   "countrycode": "TR",
+   "favicon": "https://onlineradio.com.tr/images/50_radio.png",
+   "language": "turkish",
+   "name": "90lar turkey",
+   "stationuuid": "33128b7d-e1b9-46e3-be4d-8515b186a9a2",
+   "tags": "hits 90's,turkish pop",
+   "url_resolved": "http://37.247.98.8/stream/166/"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 657,
+   "codec": "MP3",
+   "countrycode": "US",
+   "favicon": "http://www.yourclassical.org/apple-touch-icon.png",
+   "language": "english",
+   "name": "Your Classical - Relax",
+   "stationuuid": "960ac54b-0601-11e8-ae97-52543be04c81",
+   "tags": "classical,relax",
+   "url_resolved": "http://relax.stream.publicradio.org/relax.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 645,
+   "codec": "MP3",
+   "countrycode": "CA",
+   "favicon": "https://static.wixstatic.com/media/f361b3_1bad7e5fb9a54196b2ac2c2fe71d6e4f~mv2.jpg",
+   "language": "english",
+   "name": " # RdMix Classic Rock 70s 80s 90s",
+   "stationuuid": "7afae7e3-8d06-42f5-b59e-a52d6e09e60e",
+   "tags": "60s,60s and 70s.,70's,70er,70s,80's,80er,80s,90's,90er,90s,blues,blues rock,classic blues,classic hits,classic hits 60s 70a 80s,classic rock,classic rock  50's 60's 70's 80's 90's,classic rock music,classic rock oldies,classic rock oldies soul,classic rock; alternative rock indie,country,entretenimiento,fm,hard rock,high quality audio,hits,local radio,melodic hard rock,music,music 70s 80s 90s,musica,oldies,pop rock,public radio,radio,real classic rock,rhythm and blues,rock,soft rock",
+   "url_resolved": "https://cast1.torontocast.com:4610/stream"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 575,
+   "codec": "MP3",
+   "countrycode": "DE",
+   "favicon": "https://i.ibb.co/jMmvLjz/TOP100-DJ-CHARTS-RADIO.png",
+   "language": "american english,british english,deutsch fränkisch,english,german,swiss german",
+   "name": "# TOP 100 DJ CHARTS - DJ REMIX & CHARTS RADIO @ TikTok Charts, Electronic Music, EDM, House, Deep House, Dance Music, Techno & Hypertechno, Top40, Latin Charts, Reggaeton, Urban, HipHop, Club & Party Radio - & LIVE DJ SETS ",
+   "stationuuid": "5bc44bcd-7481-40e1-b503-bb92b936f4cf",
+   "tags": "#90s,#charts,2000s,2010s,bass house,beachclub,charts,chillout,club,club dance electronic house trance,clubbing,dance music,dance top40,dancehall,deejay,deep house,deep techno,dj,dj mixes,dj remix,dj sets,edm,edm radioshows,electro house,electro techno,electronic dance music,funky house,hotel,house,house techno,house/soulful/deep house,houseparty,hypertechno,latin music,live dj,live music,liveset,lounge,mainstream,mainstream music,mainstream urban,mashup,minimal techno,música urbana,partymix,pop,progressive house,radio,radioshow,reggaeton,remix,remixed,rnb,singlecharts,soulful,soulful house,sundowner,techno,technology,top 40 hits,top charts,top hits,top100,urban",
+   "url_resolved": "https://breakz-high.rautemusik.fm/?ref=radiobrowser-top100-djcharts"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 561,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://los40es00.epimg.net/estaticos/recursosgraficos/v1/img/app/los40_192.png",
+   "language": "spanish",
+   "name": "LOS40 Classic",
+   "stationuuid": "de39fc19-0636-4d05-acbb-2aba2c0d1f7a",
+   "tags": "pop rock",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_CLASSIC.mp3"
+  },
+  {
+   "bitrate": 0,
+   "clickcount": 522,
+   "codec": "MP3",
+   "countrycode": "US",
+   "favicon": "http://www.my-radios.com/favicon.ico",
+   "language": "english",
+   "name": "ROCK FM Classic Rock",
+   "stationuuid": "dc7e3511-79b2-41f5-8b1f-a6e8098fcda4",
+   "tags": "hard rock,metal,rock",
+   "url_resolved": "https://audiotainment-sw.streamabc.net/atsw-classicrock-mp3-128-2538548?"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 462,
+   "codec": "MP3",
+   "countrycode": "TR",
+   "favicon": "",
+   "language": "",
+   "name": "Ankara Havalari",
+   "stationuuid": "8c01f241-6fe8-42b1-afd3-d6abf90ec78e",
+   "tags": "folk",
+   "url_resolved": "http://37.247.98.8/stream/30/;"
+  }
+ ],
+ "radio-browser search la canción la bamba": [],
  "radio-browser search la chanson la vie en rose": [],
+ "radio-browser search la radio": [
+  {
+   "bitrate": 128,
+   "clickcount": 102,
+   "codec": "MP3",
+   "countrycode": "GR",
+   "favicon": "https://www.vanillaradio.com/wp-content/uploads/2016/06/apple-icon-120x120.png",
+   "language": "",
+   "name": "Vanilla Radio Smooth Flavors",
+   "stationuuid": "1e59df64-fe9a-4f40-924b-0659391dbec6",
+   "tags": "",
+   "url_resolved": "https://smooth.vanillaradio.com:8032/live"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 101,
+   "codec": "MP3",
+   "countrycode": "KR",
+   "favicon": "https://ui-avatars.com/api/?name=freefm.lk+-+Korea+South+Sinhala+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+   "language": "korean",
+   "name": "freefm.lk - Korea South Sinhala Radio",
+   "stationuuid": "ec7f2f09-085f-4145-87f3-a47f38425310",
+   "tags": "far-east,kr,south-korea",
+   "url_resolved": "https://stream.zeno.fm/tghzpiblktzvv"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 60,
+   "codec": "MP3",
+   "countrycode": "DE",
+   "favicon": "https://cms.ella-radio.de/wp-content/uploads/2026/06/Ella-Christmas-Jazz_2500x2500.jpg",
+   "language": "german",
+   "name": "Ella Radio - Christmas Jazz",
+   "stationuuid": "b3e9f9d8-6e36-44fe-9f84-80bd616cde68",
+   "tags": "christian,christmas,christmas music,jazz,lounge,smooth jazz",
+   "url_resolved": "https://stream.ella-radio.de/ella-christmas-jazz/mp3-192?ref=radio-browser"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 59,
+   "codec": "MP3",
+   "countrycode": "GR",
+   "favicon": "https://www.vanillaradio.com/wp-content/uploads/2016/04/vanilla-logo-300x100.png",
+   "language": "",
+   "name": "Vanilla Radio Deep Flavors",
+   "stationuuid": "dc5e17c8-fd20-4886-ade1-1a77ed84944e",
+   "tags": "",
+   "url_resolved": "https://stream.vanillaradio.com:8003/live"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 49,
+   "codec": "MP3",
+   "countrycode": "IN",
+   "favicon": "null",
+   "language": "hindi",
+   "name": "Rangeela Radio ",
+   "stationuuid": "f811e82a-823a-4bdb-b29b-68dd3d0b2e08",
+   "tags": "",
+   "url_resolved": "https://rangeelaradio.radioca.st/;"
+  },
+  {
+   "bitrate": 64,
+   "clickcount": 41,
+   "codec": "AAC+",
+   "countrycode": "AR",
+   "favicon": "",
+   "language": "spanish",
+   "name": "La Radio 104.7 FM. Resistencia Chaco. Julio Wajcman",
+   "stationuuid": "caf266c5-948a-4bfd-bc1d-8352703a6019",
+   "tags": "julio wajcman,la radio 104.7,resistencia chaco",
+   "url_resolved": "https://server.laradio.online/proxy/laradio1047"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 36,
+   "codec": "MP3",
+   "countrycode": "IN",
+   "favicon": "https://onlineradiohub.com/wp-content/uploads/2023/08/ujala-radio.jpg",
+   "language": "hindi",
+   "name": "Ujala Radio",
+   "stationuuid": "62b4690d-c4c2-43d6-8a0b-d97445fde445",
+   "tags": "",
+   "url_resolved": "https://stream.ujala.nl/ujala"
+  },
+  {
+   "bitrate": 140,
+   "clickcount": 34,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "french",
+   "name": "La radio de Noël",
+   "stationuuid": "277498e0-6669-11e8-b15b-52543be04c81",
+   "tags": "christmas music",
+   "url_resolved": "http://live1.jupinfo.fr:8000/radiodenoel"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 32,
+   "codec": "MP3",
+   "countrycode": "NL",
+   "favicon": "https://ujala.nl/wp-content/uploads/2017/02/cropped-ujala-logo_los-180x180.png",
+   "language": "hindi",
+   "name": "Ujala Radio",
+   "stationuuid": "961849a8-0601-11e8-ae97-52543be04c81",
+   "tags": "amsterdam-zuidoost,bollywood",
+   "url_resolved": "http://stream2.ujala.nl/stream/2/listen.mp3"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 32,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "https://static.wixstatic.com/media/42a18e_bfdea88082a84b248ae9bed2389e1e51~mv2.png",
+   "language": "french",
+   "name": "La radio du père noël",
+   "stationuuid": "b0fa6e29-0ca1-4204-8b68-9a1050346af2",
+   "tags": "chansons de noël,christmas,enfants,kids,noel,noël",
+   "url_resolved": "https://c26.radioboss.fm:8320/stream"
+  }
+ ],
+ "radio-browser search la radio cadena ser": [],
+ "radio-browser search la radio fip": [],
+ "radio-browser search la radio soma fm": [],
+ "radio-browser search las": [
+  {
+   "bitrate": 320,
+   "clickcount": 3354,
+   "codec": "MP3",
+   "countrycode": "US",
+   "favicon": "https://icecast.walmradio.com:8443/classic.jpg",
+   "language": "english",
+   "name": "Classic Vinyl HD",
+   "stationuuid": "d1a54d2e-623e-4970-ab11-35f7b56c5ec3",
+   "tags": "1930,1940,1950,1960,beautiful music,big band,classic hits,crooners,easy,easy listening,hd,jazz,light orchestral,lounge,oldies,orchestral,otr,relaxation,strings,swing,unwind,walm",
+   "url_resolved": "https://icecast.walmradio.com:8443/classic"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 651,
+   "codec": "MP3",
+   "countrycode": "US",
+   "favicon": "http://www.yourclassical.org/apple-touch-icon.png",
+   "language": "english",
+   "name": "Your Classical - Relax",
+   "stationuuid": "960ac54b-0601-11e8-ae97-52543be04c81",
+   "tags": "classical,relax",
+   "url_resolved": "http://relax.stream.publicradio.org/relax.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 646,
+   "codec": "MP3",
+   "countrycode": "CA",
+   "favicon": "https://static.wixstatic.com/media/f361b3_1bad7e5fb9a54196b2ac2c2fe71d6e4f~mv2.jpg",
+   "language": "english",
+   "name": " # RdMix Classic Rock 70s 80s 90s",
+   "stationuuid": "7afae7e3-8d06-42f5-b59e-a52d6e09e60e",
+   "tags": "60s,60s and 70s.,70's,70er,70s,80's,80er,80s,90's,90er,90s,blues,blues rock,classic blues,classic hits,classic hits 60s 70a 80s,classic rock,classic rock  50's 60's 70's 80's 90's,classic rock music,classic rock oldies,classic rock oldies soul,classic rock; alternative rock indie,country,entretenimiento,fm,hard rock,high quality audio,hits,local radio,melodic hard rock,music,music 70s 80s 90s,musica,oldies,pop rock,public radio,radio,real classic rock,rhythm and blues,rock,soft rock",
+   "url_resolved": "https://cast1.torontocast.com:4610/stream"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 561,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://los40es00.epimg.net/estaticos/recursosgraficos/v1/img/app/los40_192.png",
+   "language": "spanish",
+   "name": "LOS40 Classic",
+   "stationuuid": "de39fc19-0636-4d05-acbb-2aba2c0d1f7a",
+   "tags": "pop rock",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_CLASSIC.mp3"
+  },
+  {
+   "bitrate": 0,
+   "clickcount": 526,
+   "codec": "MP3",
+   "countrycode": "US",
+   "favicon": "http://www.my-radios.com/favicon.ico",
+   "language": "english",
+   "name": "ROCK FM Classic Rock",
+   "stationuuid": "dc7e3511-79b2-41f5-8b1f-a6e8098fcda4",
+   "tags": "hard rock,metal,rock",
+   "url_resolved": "https://audiotainment-sw.streamabc.net/atsw-classicrock-mp3-128-2538548?"
+  },
+  {
+   "bitrate": 0,
+   "clickcount": 412,
+   "codec": "UNKNOWN",
+   "countrycode": "KR",
+   "favicon": "http://www.kbs.co.kr//resources/images/favorite/favorite.png",
+   "language": "korean",
+   "name": "KBS Classic FM",
+   "stationuuid": "c038a859-7be1-11e9-aa30-52543be04c81",
+   "tags": "classical",
+   "url_resolved": "https://1fm.gscdn.kbs.co.kr/1fm_192_2.m3u8?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly8xZm0uZ3NjZG4ua2JzLmNvLmtyLyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTgwNjMxMzN9fX1dfQ__&Key-Pair-Id=APKAICDSGT3Y7IXGJ3TA&Signature=HBk1-ykEVMwm~tRuAAABUeGEgy1dr5HV1ZZqBJcP9kFcxG8yO505Yf17xfKgLPKU2rPU1AsSHkqagakIXuOtgz3WzfKCheA4mMT8Qq-DOUhErEy35XGyxcEjKIJaOwyn6ZQmPYRJJQFTUg59I5Zn0kH~GOYKdfETF2y2uY7lYRzWvTeQogyod6TJBcKPw75TttUcAQog5pHEhzaz~p6NrRzp3vUjoupwU6vw3zXgEE6cvKrkrDAlzCvtZhFMVuEtl7lW-xEdMS1KouTnc1VYFcU6RVoASJa2BQmWIFb9Z3IzdhNLpWDwdYEhuhIxizcizDz6tYfstUYiPRN0471Qdg__"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 370,
+   "codec": "OGG",
+   "countrycode": "US",
+   "favicon": "https://icecast.walmradio.com:8443/classic.jpg",
+   "language": "english",
+   "name": "Classic Vinyl HD Opus",
+   "stationuuid": "6ce8da92-859f-4f96-a5e4-503c1ddfbfbf",
+   "tags": "1930,1940,1950,1960,beautiful music,big band,classic hits,crooners,easy,easy listening,hd,jazz,light orchestral,lounge,oldies,opus,orchestral,otr,relaxation,strings,swing,unwind,walm",
+   "url_resolved": "https://icecast.walmradio.com:8443/classic_opus"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 342,
+   "codec": "AAC",
+   "countrycode": "GB",
+   "favicon": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/bd/a7/bf/bda7bf4f-16e9-6b60-0d87-a39d432b505e/AppIcon-1x_U007emarketing-0-7-0-85-220.png/492x0w.webp",
+   "language": "english",
+   "name": "Classic FM HD",
+   "stationuuid": "bd1c441c-132a-4d48-a3f3-bdb386f4b09a",
+   "tags": "classical",
+   "url_resolved": "https://ice-sov.musicradio.com/ClassicFMHD?hdauth=:2000000000:a290d4b39a16153061d4c743008b9fe8d424a7e5ec6469d40acf51fdcd336e80"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 332,
+   "codec": "MP3",
+   "countrycode": "",
+   "favicon": "https://christmasfm.com/wp-content/uploads/cropped-cfm-hat-512x512-1-180x180.png",
+   "language": "english",
+   "name": "Classical Christmas FM",
+   "stationuuid": "225e51f4-d04a-48a6-9c84-c1b103e8eea1",
+   "tags": "christmas music",
+   "url_resolved": "https://christmasfm.cdnstream1.com/2550_128.mp3?aw_0_1st.playerid=esPlayer&aw_0_1st.skey=1605423292"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 264,
+   "codec": "MP3",
+   "countrycode": "US",
+   "favicon": "http://www.181.fm/favicon.ico",
+   "language": "english",
+   "name": "181.FM - Christmas Classics",
+   "stationuuid": "96301ea7-0601-11e8-ae97-52543be04c81",
+   "tags": "christmas music,waynesboro",
+   "url_resolved": "https://listen.181fm.com/181-xtraditional_128k.mp3"
+  }
+ ],
+ "radio-browser search las noticias": [],
+ "radio-browser search les": [
+  {
+   "bitrate": 0,
+   "clickcount": 239,
+   "codec": "AAC",
+   "countrycode": "US",
+   "favicon": "https://i.iheart.com/v3/re/assets.brands/61d4a04fc786e58c38995162?ops=gravity(%22center%22),contain(360,360)&quality=80",
+   "language": "english",
+   "name": "102.7 KIIS FM Los Angeles",
+   "stationuuid": "2e6fabb2-9a10-4b2a-91ae-25a7d535e247",
+   "tags": "hits,hot adult contemporary,pop,top 40",
+   "url_resolved": "http://stream.revma.ihrhls.com/zc185"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 157,
+   "codec": "MP3",
+   "countrycode": "MX",
+   "favicon": "https://los40es00.epimg.net/estaticos/recursosgraficos/v1/img/app/los40_192.png",
+   "language": "spanish",
+   "name": "Los 40 Principales México",
+   "stationuuid": "86fb3b9a-2b61-11e8-91bf-52543be04c81",
+   "tags": "hits,latin pop,top 40",
+   "url_resolved": "http://14843.live.streamtheworld.com/LOS40_MEXICO_SC"
+  },
+  {
+   "bitrate": 48,
+   "clickcount": 98,
+   "codec": "AAC+",
+   "countrycode": "ZA",
+   "favicon": "http://www.lesedifm.co.za/sabc/wcm/connect/1c966b4c-f8cb-4b55-a426-9b607a8fa32e/index.jpg?MOD=AJPERES&CACHEID=1c966b4c-f8cb-4b55-a426-9b607a8fa32e&cache=none",
+   "language": "",
+   "name": "Lesedi",
+   "stationuuid": "49970d3a-0a50-4655-8dfb-9065b279d662",
+   "tags": "",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/LESEDIAAC_SC"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 78,
+   "codec": "AAC",
+   "countrycode": "MX",
+   "favicon": "https://i.iheart.com/v3/re/assets.streams/6542c38fa019d6dc1648908c",
+   "language": "spanish",
+   "name": " MEGA 96.3 (Los Ángeles) - 96.3 FM - KXOL-FM - Spanish Broadcasting System - Los Ángeles, California, EUA",
+   "stationuuid": "6f740615-39ea-4ac8-957b-b69119bf734b",
+   "tags": "96.3 fm,américa,bachata,california,entretenimiento,español,estación,fm,latin,latin music,latin pop,latin urban,latino,latino urbano,latinoamérica,los angeles,mega,moi merino,música,música en español,música latina,música urbana,norteamérica,pop en español,pop latino,radio,reggaetón,reguetón,salsa,spanish broadcasting system,urban,usa",
+   "url_resolved": "https://liveaudio.lamusica.com/LA_KXOL_icy"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 56,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "https://memeradio.org/favicon_meme.png",
+   "language": "french",
+   "name": "* Meme dans les orties *",
+   "stationuuid": "cff87807-bbd6-44b2-9c17-f96fcfdd78d9",
+   "tags": "electronic",
+   "url_resolved": "https://radio.sk8ter.org:8443/stream"
+  },
+  {
+   "bitrate": 0,
+   "clickcount": 47,
+   "codec": "MP3",
+   "countrycode": "BE",
+   "favicon": "https://www.static.rtbf.be/rtbf/home/images/ico/favicon-info-32x32.png",
+   "language": "french",
+   "name": "La Première - Bruxelles",
+   "stationuuid": "d0f270e4-4512-11ea-a860-52543be04c81",
+   "tags": "",
+   "url_resolved": "http://radios.rtbf.be/laprem1erebxl-128.mp3"
+  },
+  {
+   "bitrate": 192,
+   "clickcount": 41,
+   "codec": "MP3",
+   "countrycode": "DE",
+   "favicon": "https://i.ibb.co/Tq7d6MMp/PIANO-only.png",
+   "language": "english,german",
+   "name": "0R - PIANO CLASSICAL || Klassik, Solopiano, Elegant, Relax, Calm, Instrumental, Melodic, Soft, Meditation, Romantic, Strings, Timeless, Background, Peaceful",
+   "stationuuid": "79839c1c-bfb8-40a4-aed7-f31191cbd015",
+   "tags": "classical,classical piano,instrumental,klassik,orchestral,piano,piano jazz,piano music,solo piano,timeless,timeless music",
+   "url_resolved": "https://0nlineradio.radioho.st/classical-classical-piano?ref=radio-browser26"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 40,
+   "codec": "MP3",
+   "countrycode": "PS",
+   "favicon": "",
+   "language": "",
+   "name": "Ajyal - Palestine",
+   "stationuuid": "8cd9d640-ed84-4584-82e2-36567c23249b",
+   "tags": "",
+   "url_resolved": "https://streamer.mada.ps:8208/ajyal"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 39,
+   "codec": "MP3",
+   "countrycode": "AE",
+   "favicon": "https://play.exclusive.radio/static/assets/img/apple-icon-120x120.png",
+   "language": "english",
+   "name": "Exclusively The Beatles",
+   "stationuuid": "747ab08f-5573-45c7-b9ef-2baffba2eb2a",
+   "tags": "am pop,british invasion,british psychedelia,clasic rock,folk rock,merseybeat,pop rock,psychedelic garage,rock n roll",
+   "url_resolved": "http://streaming.exclusive.radio/er/beatles/icecast.audio"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 39,
+   "codec": "MP3",
+   "countrycode": "DE",
+   "favicon": "http://www.ndr.de/favicon.ico",
+   "language": "german",
+   "name": "NDR Info (Schleswig-Holstein)",
+   "stationuuid": "960c8887-0601-11e8-ae97-52543be04c81",
+   "tags": "culture,information,kultur,local news,news,regional",
+   "url_resolved": "http://icecast.ndr.de/ndr/ndrinfo/schleswigholstein/mp3/128/stream.mp3"
+  }
+ ],
+ "radio-browser search les nouvelles": [],
+ "radio-browser search les nouvelles espagnoles": [],
+ "radio-browser search marca": [
+  {
+   "bitrate": 128,
+   "clickcount": 141,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://www.marca.com/apple-touch-icon-precomposed.png",
+   "language": "",
+   "name": "Radio Marca",
+   "stationuuid": "03c2c0cb-0f42-411c-bfd3-51d74da92609",
+   "tags": "",
+   "url_resolved": "https://www.marca.com/radio/geoblock/getSrcApp.php?dial=Nacional&dist=radiomarcaweb"
+  },
+  {
+   "bitrate": 96,
+   "clickcount": 92,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "http://e00-marca.uecdn.es/favicon.ico",
+   "language": "spanish",
+   "name": "Radio Marca Barcelona",
+   "stationuuid": "963e6e4a-0601-11e8-ae97-52543be04c81",
+   "tags": "sports news",
+   "url_resolved": "http://radioweb.radiomarcabarcelona.com:9000/stream"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 50,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "",
+   "language": "spanish",
+   "name": "Radio Marca Madrid",
+   "stationuuid": "07dbb40c-f3a8-4f45-925d-c16ef08c7293",
+   "tags": "sports",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_NACIONAL_SC"
+  },
+  {
+   "bitrate": 48,
+   "clickcount": 7,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://radiomarcavalladolid.com/wp-content/uploads/2021/08/cropped-unnamed-180x180.png",
+   "language": "spanish",
+   "name": "Marca Valladolid ",
+   "stationuuid": "a5bf8121-0877-405c-b4dc-ca5c4af496fe",
+   "tags": "deportes",
+   "url_resolved": "https://radiomarcavalladolid.streaming-pro.com:6106/radiomarca.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 7,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://www.marca.com/favicon.ico",
+   "language": "spanish",
+   "name": "Radio MARCA Asturias",
+   "stationuuid": "a2493158-5a30-49c0-91dd-bb54fb60795e",
+   "tags": "live sports,local sports,sports,sports news,talk radio",
+   "url_resolved": "https://streaming.enacast.com/radiomarcaasturiasHD.mp3"
+  },
+  {
+   "bitrate": 96,
+   "clickcount": 5,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "",
+   "language": "spanish",
+   "name": "Radio Marca Donostia",
+   "stationuuid": "62574f3f-07f5-4d2c-899d-1c6c0509ca01",
+   "tags": "",
+   "url_resolved": "https://marca-sansebastian.streaming-pro.com:6101/live"
+  },
+  {
+   "bitrate": 96,
+   "clickcount": 4,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://pbs.twimg.com/profile_images/1804122856005021696/IyLrAIpK_200x200.jpg",
+   "language": "spanish",
+   "name": "Todo el deporte en Radio MARCA Elche 101.4 FM",
+   "stationuuid": "09defc57-698e-4ea6-b6eb-e54609b5951a",
+   "tags": "c valenciana,local,spain",
+   "url_resolved": "https://directo.teleelx.es:8000/radio.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 3,
+   "codec": "MP3",
+   "countrycode": "PE",
+   "favicon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfioJ95glSW_OGppwxCSW_ochPL4VfBYBuuyDmc93heA&s=10",
+   "language": "",
+   "name": "Onda Popular (Cajamarca)",
+   "stationuuid": "3017b86a-cfaf-4024-b559-b14397ca916f",
+   "tags": "",
+   "url_resolved": "https://envivo.top:8443/am"
+  },
+  {
+   "bitrate": 320,
+   "clickcount": 2,
+   "codec": "MP3",
+   "countrycode": "PE",
+   "favicon": "https://cdn.onlineradiobox.com/img/l/5/128875.v6.png",
+   "language": "",
+   "name": "Radio Nor Andina 101.9 MHz FM - Cajamarca, Celendín ",
+   "stationuuid": "dd63f132-c614-46f9-8a0e-d17cd29d97cb",
+   "tags": "",
+   "url_resolved": "https://mediastreamm.com/8012/stream/1/"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 2,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "",
+   "language": "",
+   "name": "Radio Marca",
+   "stationuuid": "c0944630-04b4-4b9a-9842-670d19ed36d2",
+   "tags": "country",
+   "url_resolved": "https://sonic.mediatelekom.net/9316/stream"
+  }
+ ],
  "radio-browser search metal detector": [
   {
    "bitrate": 128,
@@ -1661,8 +2647,11 @@
  "radio-browser search mets les nouvelles espagnoles": [],
  "radio-browser search mets radio classique": [],
  "radio-browser search musik von kraftwerk": [],
+ "radio-browser search música de shakira": [],
  "radio-browser search nachrichten aus portugal": [],
  "radio-browser search news in spanish": [],
+ "radio-browser search noticias en portugués": [],
+ "radio-browser search noticias internacionales": [],
  "radio-browser search notícias em espanhol": [],
  "radio-browser search notícias internacionais": [],
  "radio-browser search npr": [
@@ -1971,7 +2960,9 @@
    "url_resolved": "https://stream.radioparadise.com/flacm"
   }
  ],
+ "radio-browser search pon la": [],
  "radio-browser search pon la canción la bamba": [],
+ "radio-browser search pon la radio": [],
  "radio-browser search pon la radio cadena ser": [],
  "radio-browser search pon la radio soma fm": [],
  "radio-browser search pon las": [],
@@ -2091,6 +3082,166 @@
    "stationuuid": "cb748648-c5dc-448b-bf15-33c9ac84c590",
    "tags": "",
    "url_resolved": "https://icecast.radiobremen.de/rb/bremeneins/live/mp3/128/stream.mp3"
+  }
+ ],
+ "radio-browser search radio classique": [
+  {
+   "bitrate": 128,
+   "clickcount": 236,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "",
+   "name": "Radio Classique",
+   "stationuuid": "8890f793-36f4-4218-8f53-3d34a75db66a",
+   "tags": "classical",
+   "url_resolved": "https://radioclassique.ice.infomaniak.ch/radioclassique-high.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 59,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "",
+   "name": "Radio Classique (France)",
+   "stationuuid": "bce19693-5069-4056-9d98-aa0328855c4a",
+   "tags": "",
+   "url_resolved": "https://str0.creacast.com/classique1"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 4,
+   "codec": "MP3",
+   "countrycode": "FR",
+   "favicon": "",
+   "language": "",
+   "name": "IAradio Classique",
+   "stationuuid": "dd500737-cdf1-4411-8a48-c925130893d1",
+   "tags": "classic",
+   "url_resolved": "https://iaradioclassique.ice.infomaniak.ch/iaradioclassique-128.mp3"
+  }
+ ],
+ "radio-browser search radio marca": [
+  {
+   "bitrate": 128,
+   "clickcount": 141,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://www.marca.com/apple-touch-icon-precomposed.png",
+   "language": "",
+   "name": "Radio Marca",
+   "stationuuid": "03c2c0cb-0f42-411c-bfd3-51d74da92609",
+   "tags": "",
+   "url_resolved": "https://www.marca.com/radio/geoblock/getSrcApp.php?dial=Nacional&dist=radiomarcaweb"
+  },
+  {
+   "bitrate": 96,
+   "clickcount": 92,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "http://e00-marca.uecdn.es/favicon.ico",
+   "language": "spanish",
+   "name": "Radio Marca Barcelona",
+   "stationuuid": "963e6e4a-0601-11e8-ae97-52543be04c81",
+   "tags": "sports news",
+   "url_resolved": "http://radioweb.radiomarcabarcelona.com:9000/stream"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 50,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "",
+   "language": "spanish",
+   "name": "Radio Marca Madrid",
+   "stationuuid": "07dbb40c-f3a8-4f45-925d-c16ef08c7293",
+   "tags": "sports",
+   "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOMARCA_NACIONAL_SC"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 7,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://www.marca.com/favicon.ico",
+   "language": "spanish",
+   "name": "Radio MARCA Asturias",
+   "stationuuid": "a2493158-5a30-49c0-91dd-bb54fb60795e",
+   "tags": "live sports,local sports,sports,sports news,talk radio",
+   "url_resolved": "https://streaming.enacast.com/radiomarcaasturiasHD.mp3"
+  },
+  {
+   "bitrate": 96,
+   "clickcount": 5,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "",
+   "language": "spanish",
+   "name": "Radio Marca Donostia",
+   "stationuuid": "62574f3f-07f5-4d2c-899d-1c6c0509ca01",
+   "tags": "",
+   "url_resolved": "https://marca-sansebastian.streaming-pro.com:6101/live"
+  },
+  {
+   "bitrate": 96,
+   "clickcount": 4,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://pbs.twimg.com/profile_images/1804122856005021696/IyLrAIpK_200x200.jpg",
+   "language": "spanish",
+   "name": "Todo el deporte en Radio MARCA Elche 101.4 FM",
+   "stationuuid": "09defc57-698e-4ea6-b6eb-e54609b5951a",
+   "tags": "c valenciana,local,spain",
+   "url_resolved": "https://directo.teleelx.es:8000/radio.mp3"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 2,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "",
+   "language": "",
+   "name": "Radio Marca",
+   "stationuuid": "c0944630-04b4-4b9a-9842-670d19ed36d2",
+   "tags": "country",
+   "url_resolved": "https://sonic.mediatelekom.net/9316/stream"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 1,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "",
+   "language": "spanish",
+   "name": "Radio Marca Zaragoza",
+   "stationuuid": "bbec63fa-36ad-4a3a-a8fd-a25faa113b48",
+   "tags": "",
+   "url_resolved": "https://c6.auracast.net/radio/8020/radio.mp3"
+  },
+  {
+   "bitrate": 70,
+   "clickcount": 1,
+   "codec": "AAC",
+   "countrycode": "ES",
+   "favicon": "https://www.radiomarcalanzarote.com/images/varios/rm.png",
+   "language": "",
+   "name": "Radio Marca Lanzarote",
+   "stationuuid": "521c5a12-bcdd-41e1-bdc4-b04b0e0d194c",
+   "tags": "",
+   "url_resolved": "https://5c0956165db0b.streamlock.net/radio/marca.stream_aac/playlist.m3u8"
+  },
+  {
+   "bitrate": 128,
+   "clickcount": 1,
+   "codec": "MP3",
+   "countrycode": "ES",
+   "favicon": "https://radiomarcahuelva.com/wp-content/uploads/2023/07/radiomarca-huelva-apaisado-300x62.png",
+   "language": "spain",
+   "name": "Radio MARCA Huelva",
+   "stationuuid": "cdaa2167-481d-425c-8220-128905f94fdb",
+   "tags": "live sports",
+   "url_resolved": "https://sonic.mediatelekom.net/8524/stream"
   }
  ],
  "radio-browser search radio paradise": [
@@ -4590,6 +5741,59 @@
   ],
   "year": "2021"
  },
+ "ytmusic get_album MPREb_TMoLPQpdvls": {
+  "artists": [
+   {
+    "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+    "name": "Shakira"
+   }
+  ],
+  "audioPlaylistId": "OLAK5uy_k5TDrC2HCw9Dctfi_3naU1Jzcc-vqujqU",
+  "duration": "41 minutes",
+  "title": "Donde Estan Los Ladrones",
+  "tracks": [
+   {
+    "album": "Donde Estan Los Ladrones",
+    "artists": [
+     {
+      "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+      "name": "Shakira"
+     }
+    ],
+    "duration": "4:28",
+    "title": "Ciega, Sordomuda",
+    "videoId": "B3gbisdtJnA",
+    "videoType": "MUSIC_VIDEO_TYPE_OMV"
+   },
+   {
+    "album": "Donde Estan Los Ladrones",
+    "artists": [
+     {
+      "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+      "name": "Shakira"
+     }
+    ],
+    "duration": "3:31",
+    "title": "Si Te Vas",
+    "videoId": "Ea655Ji3kKE",
+    "videoType": "MUSIC_VIDEO_TYPE_OMV"
+   },
+   {
+    "album": "Donde Estan Los Ladrones",
+    "artists": [
+     {
+      "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+      "name": "Shakira"
+     }
+    ],
+    "duration": "3:32",
+    "title": "Moscas en la Casa",
+    "videoId": "vtsE5L3Powc",
+    "videoType": "MUSIC_VIDEO_TYPE_OMV"
+   }
+  ],
+  "year": "1998"
+ },
  "ytmusic get_album MPREb_X4uWqIO8NmY": {
   "artists": [
    {
@@ -5349,6 +6553,58 @@
    ]
   }
  },
+ "ytmusic get_artist UCDBrvmnCOWWveXOZHDCotoQ": {
+  "name": "Ritchie Valens",
+  "songs": {
+   "results": [
+    {
+     "album": {
+      "id": "MPREb_mab4cRpiago",
+      "name": "Lemon Popsicle The Rock & Roll Years"
+     },
+     "artists": [
+      {
+       "id": "UCDBrvmnCOWWveXOZHDCotoQ",
+       "name": "Ritchie Valens"
+      }
+     ],
+     "title": "La Bamba",
+     "videoId": "B-gtX-_Qbu0",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV"
+    },
+    {
+     "album": {
+      "id": "MPREb_xBGXDGI1iHp",
+      "name": "Ritchie Valens"
+     },
+     "artists": [
+      {
+       "id": "UCDBrvmnCOWWveXOZHDCotoQ",
+       "name": "Ritchie Valens"
+      }
+     ],
+     "title": "We Belong Together",
+     "videoId": "sMhlrKJJAkI",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV"
+    },
+    {
+     "album": {
+      "id": "MPREb_e5gmrg96k6a",
+      "name": "Doo Wop Oldies Intimate Dance Classics, Vol. 5"
+     },
+     "artists": [
+      {
+       "id": "UCDBrvmnCOWWveXOZHDCotoQ",
+       "name": "Richie Valens"
+      }
+     ],
+     "title": "We Belong Together",
+     "videoId": "CoisId2kc4U",
+     "videoType": "MUSIC_VIDEO_TYPE_ATV"
+    }
+   ]
+  }
+ },
  "ytmusic get_artist UCDPoMPUq7-OAyzWEyM7hxWQ": {
   "name": "La Bamba",
   "songs": {
@@ -5975,6 +7231,52 @@
   ],
   "year": "2026"
  },
+ "ytmusic get_playlist VLPL5BbIP1hQaMoLw-o4N-_1F4udUtSHHBnu": {
+  "duration": "28 minutes",
+  "title": "la bamba mix",
+  "tracks": [
+   {
+    "album": null,
+    "artists": [
+     {
+      "id": "UCJ_aRhSTAfRs3efP9qWtJxg",
+      "name": "N. Antonio T. Lezama"
+     }
+    ],
+    "duration": "2:56",
+    "title": "La Bamba. \"Para bailar la bamba\"",
+    "videoId": "kqcIVntQIzc",
+    "videoType": "MUSIC_VIDEO_TYPE_UGC"
+   },
+   {
+    "album": null,
+    "artists": [
+     {
+      "id": "UCIKkz3Tu327NMnrQbE5WX6w",
+      "name": "Los Teen Tops"
+     }
+    ],
+    "duration": "2:50",
+    "title": "Popotitos ((Cover Audio)(Video))",
+    "videoId": "Nr7muW9mvN0",
+    "videoType": "MUSIC_VIDEO_TYPE_OMV"
+   },
+   {
+    "album": null,
+    "artists": [
+     {
+      "id": null,
+      "name": "cobamusc"
+     }
+    ],
+    "duration": "3:14",
+    "title": "Gipsy Kings - Djobi Djoba",
+    "videoId": null,
+    "videoType": null
+   }
+  ],
+  "year": "2024"
+ },
  "ytmusic get_playlist VLPL8QaUotc-A-DpcnJCLNFkJBDfn4xxeYwn": {
   "duration": "2 hours, 19 minutes",
   "title": "La Bamba (1987) Pelicula Completa",
@@ -6072,6 +7374,52 @@
    }
   ],
   "year": "2026"
+ },
+ "ytmusic get_playlist VLPLEH_MKt4utKlywUg3gPrnequB24gIrGiq": {
+  "duration": "5 hours, 12 minutes",
+  "title": "Shakira: Music Videos",
+  "tracks": [
+   {
+    "album": null,
+    "artists": [
+     {
+      "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+      "name": "Shakira"
+     }
+    ],
+    "duration": "4:11",
+    "title": "Estoy Aquí",
+    "videoId": "NmJHH026X0c",
+    "videoType": "MUSIC_VIDEO_TYPE_OMV"
+   },
+   {
+    "album": null,
+    "artists": [
+     {
+      "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+      "name": "Shakira"
+     }
+    ],
+    "duration": "3:57",
+    "title": "Dónde Estás Corazón (Official HD Video)",
+    "videoId": "I67cgXr6L6o",
+    "videoType": "MUSIC_VIDEO_TYPE_OMV"
+   },
+   {
+    "album": null,
+    "artists": [
+     {
+      "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+      "name": "Shakira"
+     }
+    ],
+    "duration": "4:00",
+    "title": "Pies Descalzos, Sueños Blancos",
+    "videoId": "eCna-hsmGUY",
+    "videoType": "MUSIC_VIDEO_TYPE_OMV"
+   }
+  ],
+  "year": "2025"
  },
  "ytmusic get_playlist VLPLKTIJcjjDUU6bMTTNwZVqqgBsvweveAwp": {
   "duration": "1 hour, 3 minutes",
@@ -11030,6 +12378,233 @@
    "year": null
   }
  ],
+ "ytmusic search la canción la bamba None": [
+  {
+   "artists": [
+    {
+     "id": "UC0tiYSs7w8C77K_gboP6psw",
+     "name": "Benny Montero"
+    }
+   ],
+   "duration": "3:13",
+   "resultType": "song",
+   "title": "PARA BAILAR LA BAMBA",
+   "videoId": "wmhG9ujfnzE",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV"
+  }
+ ],
+ "ytmusic search la canción la bamba albums": [
+  {
+   "artists": [
+    {
+     "id": null,
+     "name": "Various Artists"
+    }
+   ],
+   "browseId": "MPREb_X4uWqIO8NmY",
+   "duration": null,
+   "playlistId": "OLAK5uy_k6Pe1Qmg4hviiqlkWRi8sqZbe9N1NzynI",
+   "resultType": "album",
+   "title": "La Bamba",
+   "year": "1999"
+  }
+ ],
+ "ytmusic search la canción la bamba artists": [
+  {
+   "artist": "Ritchie Valens",
+   "browseId": "UCDBrvmnCOWWveXOZHDCotoQ",
+   "resultType": "artist"
+  }
+ ],
+ "ytmusic search la canción la bamba playlists": [
+  {
+   "browseId": "VLPL5BbIP1hQaMoLw-o4N-_1F4udUtSHHBnu",
+   "resultType": "playlist",
+   "title": "la bamba mix"
+  }
+ ],
+ "ytmusic search la canción la bamba songs": [
+  {
+   "album": {
+    "id": "MPREb_dnqNci6HKC7",
+    "name": "PARA BAILAR LA BAMBA"
+   },
+   "artists": [
+    {
+     "id": "UC0tiYSs7w8C77K_gboP6psw",
+     "name": "Benny Montero"
+    }
+   ],
+   "duration": "3:13",
+   "resultType": "song",
+   "title": "PARA BAILAR LA BAMBA",
+   "videoId": "wmhG9ujfnzE",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_lSQHqppl5Pd",
+    "name": "La Bamba (Original Motion Picture Soundtrack)"
+   },
+   "artists": [
+    {
+     "id": "UCH86a822f56vUxqKU7HaZ8g",
+     "name": "Los Lobos"
+    }
+   ],
+   "duration": "2:55",
+   "resultType": "song",
+   "title": "La Bamba",
+   "videoId": "P8PYQvl5HP4",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_jk9Ai7YBcl1",
+    "name": "Santo & Johnny"
+   },
+   "artists": [
+    {
+     "id": "UCaOI2vJzKUo3AVu8aAr_Qpw",
+     "name": "Santo E Johnny"
+    }
+   ],
+   "duration": "2:25",
+   "resultType": "song",
+   "title": "Sleepwalk",
+   "videoId": "iOBgSQsxLHE",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_nvm3AzvycAR",
+    "name": "Lambada - Les originaux No. 1 de l'été (Original 1989)"
+   },
+   "artists": [
+    {
+     "id": "UCtRTAsDTvqjCnmB-2Xw6TZw",
+     "name": "Kaoma"
+    }
+   ],
+   "duration": "3:28",
+   "resultType": "song",
+   "title": "Lambada (Original Version 1989)",
+   "videoId": "WMT5XzXFhUs",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_lSQHqppl5Pd",
+    "name": "La Bamba (Original Motion Picture Soundtrack)"
+   },
+   "artists": [
+    {
+     "id": null,
+     "name": "Howard Huntsberry"
+    }
+   ],
+   "duration": "3:29",
+   "resultType": "song",
+   "title": "Lonely Teardrops",
+   "videoId": "YQreWiYBs3s",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_Lw2rQ9WpmaS",
+    "name": "Veracruz - Serie Musical de México - Conjunto Jarocho Medelíin de Lino Chávez"
+   },
+   "artists": [
+    {
+     "id": "UCUkO7lYHQXogL875xJtQo7g",
+     "name": "Conjunto Jarocho Medellín de Lino Chávez"
+    }
+   ],
+   "duration": "3:06",
+   "resultType": "song",
+   "title": "La Bamba",
+   "videoId": "95T9GzIVZeA",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_nKYrLU44cJi",
+    "name": "La Bomba"
+   },
+   "artists": [
+    {
+     "id": "UCAfWFCrJELflnXmPxu-a7xQ",
+     "name": "King Africa"
+    }
+   ],
+   "duration": "3:20",
+   "resultType": "song",
+   "title": "La Bomba",
+   "videoId": "WCQuf90qf9U",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_SzQckiJvFBP",
+    "name": "Lo Mejor De La Música Mexicana"
+   },
+   "artists": [
+    {
+     "id": "UCUn-RtoeEr2C9xD7SuAWHjg",
+     "name": "Mariachi Vargas de Tecalitlán"
+    }
+   ],
+   "duration": "3:02",
+   "resultType": "song",
+   "title": "La Bamba",
+   "videoId": "DYSJwdd7618",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_ryPOvZwFz9Z",
+    "name": "Lola Beltrán en Concierto: 15 Aniversario, en Vivo en el Palacio de Bellas Artes 1976 y en el Teatro Olympia de Paris"
+   },
+   "artists": [
+    {
+     "id": "UCPUbGLp_Qv7ZU1z5fiOdlRA",
+     "name": "Lola Beltrán"
+    }
+   ],
+   "duration": "2:56",
+   "resultType": "song",
+   "title": "La Bamba",
+   "videoId": "wmopu5-rDSo",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_oer5c3jpzyT",
+    "name": "Classics - Ritchie Valens"
+   },
+   "artists": [
+    {
+     "id": "UCDBrvmnCOWWveXOZHDCotoQ",
+     "name": "Ritchie Valens"
+    }
+   ],
+   "duration": "2:06",
+   "resultType": "song",
+   "title": "La Bamba",
+   "videoId": "bl3vimrO0Oo",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
  "ytmusic search la chanson la vie en rose None": [
   {
    "artists": [
@@ -11261,6 +12836,1380 @@
    "resultType": "song",
    "title": "La vie rose Jihedgroove",
    "videoId": "xgQdWtUPcAI",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search la radio cadena ser songs": [
+  {
+   "album": {
+    "id": "MPREb_1FSVeaAEFVD",
+    "name": "LA MUJER DE ESTA ERA"
+   },
+   "artists": [
+    {
+     "id": "UCzVH2nxoWbSg_r74ti4vdTw",
+     "name": "Oveja Negra Ec"
+    }
+   ],
+   "duration": "3:33",
+   "resultType": "song",
+   "title": "LA MUJER DE ESTA ERA",
+   "videoId": "t59NkfBYJiQ",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_ALfiIbiRodl",
+    "name": "Trap Capos: Season 1"
+   },
+   "artists": [
+    {
+     "id": "UCTDPbxewR8RNvhnOQJWELQw",
+     "name": "Trap Capos"
+    },
+    {
+     "id": "UCYWVGrOjgB0mJgMuy84vQxA",
+     "name": "Noriel"
+    }
+   ],
+   "duration": "5:04",
+   "resultType": "song",
+   "title": "La Paso Cabrón (feat. Gigolo y La Exce, Falsetto y Sammy, Mike Duran & Baby Angel)",
+   "videoId": "b4YkvRWlduU",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_Us3WdSJsdyJ",
+    "name": "Gondwana"
+   },
+   "artists": [
+    {
+     "id": "UCbGLG_-FPGqztyGEg841exA",
+     "name": "Gondwana"
+    }
+   ],
+   "duration": "4:53",
+   "resultType": "song",
+   "title": "Sentimiento Original",
+   "videoId": "MJNHJvLbSmw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_frxmpLWnXuh",
+    "name": "167BPM"
+   },
+   "artists": [
+    {
+     "id": "UC6QXZsAOOweLfhVPbqMyG4g",
+     "name": "Farruko"
+    },
+    {
+     "id": "UCnxrmM_3XXWZJ5IkzyRLEgA",
+     "name": "Louis BPM"
+    },
+    {
+     "id": "UCjR6VYfJ4M0RzNvWkoRa6jA",
+     "name": "Fronti"
+    }
+   ],
+   "duration": "4:38",
+   "resultType": "song",
+   "title": "NERVIOS DE ACERO (Bandido)",
+   "videoId": "ooLVk9OFcUM",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_1BaUqfprQtN",
+    "name": "Cuando El Pueblo"
+   },
+   "artists": [
+    {
+     "id": "UCfaMYNrxz9YuQOYid5vhwmA",
+     "name": "Jorge Daniel Cedeño"
+    }
+   ],
+   "duration": "6:34",
+   "resultType": "song",
+   "title": "Cuando El Pueblo",
+   "videoId": "gwhvl7wcVko",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_qWqCboW9hem",
+    "name": "Cambio de Clima"
+   },
+   "artists": [
+    {
+     "id": "UCH-xlT-Cq4cNCGi54pqdwkg",
+     "name": "Bryant Myers"
+    },
+    {
+     "id": "UCg14kjkRcJWUyvQjjeXFWlQ",
+     "name": "Miky Woodz"
+    }
+   ],
+   "duration": "4:02",
+   "resultType": "song",
+   "title": "No Ando Solo",
+   "videoId": "2id1CjMFDcA",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_omUUoRkU6XU",
+    "name": "Poesía Difusa"
+   },
+   "artists": [
+    {
+     "id": "UCnKsk2SFxEsHCTQmvRWnAHw",
+     "name": "Nach"
+    }
+   ],
+   "duration": "4:54",
+   "resultType": "song",
+   "title": "Ser o No Ser (feat. Lirico)",
+   "videoId": "SgC9o0ycP6c",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_LNbCMiPEs5R",
+    "name": "Olimpo"
+   },
+   "artists": [
+    {
+     "id": "UCHqMn3yv_kft6-kpbiMgDoA",
+     "name": "Neton Vega"
+    },
+    {
+     "id": "UC3UBC2hxTTTfI2g6BOcyhPg",
+     "name": "Fuerza Regida"
+    }
+   ],
+   "duration": "2:30",
+   "resultType": "song",
+   "title": "Olimpo",
+   "videoId": "l26BnzGglFA",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_RJrbGENQiQH",
+    "name": "HOPI SENDÉ"
+   },
+   "artists": [
+    {
+     "id": "UCDxiGGtBV3CQiE-NKLEFgUg",
+     "name": "Ryan Castro"
+    },
+    {
+     "id": "UClpazXmbF5wWxpsK-1XcCyw",
+     "name": "Kapo"
+    },
+    {
+     "id": "UCIVxNX71zSkGMznfOOGX8Gg",
+     "name": "Gangsta"
+    }
+   ],
+   "duration": "3:13",
+   "resultType": "song",
+   "title": "LA VILLA",
+   "videoId": "4ejzzT8_AE0",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_8y3pJiV4KvV",
+    "name": "dame tu amor"
+   },
+   "artists": [
+    {
+     "id": "UCRy4URVtyteRIrnXpKwB3QA",
+     "name": "Las Muñecas de la mafia"
+    }
+   ],
+   "duration": "2:23",
+   "resultType": "song",
+   "title": "dame tu amor",
+   "videoId": "j3DiqONCklQ",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search la radio fip songs": [
+  {
+   "album": {
+    "id": "MPREb_8kTF0k2Df6h",
+    "name": "Les maîtres du jazz manouche: Andre Dedjean"
+   },
+   "artists": [
+    {
+     "id": null,
+     "name": "Andre Dedjean"
+    }
+   ],
+   "duration": "2:42",
+   "resultType": "song",
+   "title": "Fip - Fip - Fip",
+   "videoId": "N_QYIXzGHEs",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_YJwcb7XRmD7",
+    "name": "Musica Nuda - Live à FIP"
+   },
+   "artists": [
+    {
+     "id": "UCL7h_FtcwmkX_KWLdtAZ2Cg",
+     "name": "Petra Magoni"
+    },
+    {
+     "id": "UCF5ecUWESwMCUCiywuaK_8g",
+     "name": "Ferruccio Spinetti"
+    }
+   ],
+   "duration": "5:25",
+   "resultType": "song",
+   "title": "Le due corde vocali (Live à FIP)",
+   "videoId": "OWfPVu36yRg",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_4i7uSewyWKg",
+    "name": "The World Needs a Hero"
+   },
+   "artists": [
+    {
+     "id": "UCW5bkwocGGoeJjHTJZIEAOw",
+     "name": "Megadeth"
+    }
+   ],
+   "duration": "4:26",
+   "resultType": "song",
+   "title": "Dread and the Fugitive Mind",
+   "videoId": "CMmNTexVYfk",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_8upkoSlSV2t",
+    "name": "Musica Nuda 2"
+   },
+   "artists": [
+    {
+     "id": "UCL7h_FtcwmkX_KWLdtAZ2Cg",
+     "name": "Petra Magoni"
+    },
+    {
+     "id": "UCF5ecUWESwMCUCiywuaK_8g",
+     "name": "Ferruccio Spinetti"
+    },
+    {
+     "id": "UCJNaYKacjvYR9dtx0YeDnsQ",
+     "name": "Musica Nuda"
+    }
+   ],
+   "duration": "4:18",
+   "resultType": "song",
+   "title": "Over the Rainbow (live radio)",
+   "videoId": "1581CDHh0mE",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_LPs1KBj85YQ",
+    "name": "Une radio dans la radio"
+   },
+   "artists": [
+    {
+     "id": null,
+     "name": "Thomas Sertillanges and Gilles Davidas"
+    },
+    {
+     "id": null,
+     "name": "Gilles Davidas"
+    }
+   ],
+   "duration": "12:43",
+   "resultType": "song",
+   "title": "Du cinéma pour L’Oreille : Serge Gainsbourg (1976)",
+   "videoId": "eSZE2M5aIdw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_j1B7Ao9O2aT",
+    "name": "Ten Summoner's Tales (Expanded Edition)"
+   },
+   "artists": [
+    {
+     "id": "UCHhKCdsmx9t-PSqlSfa-VKA",
+     "name": "Sting"
+    }
+   ],
+   "duration": "4:40",
+   "resultType": "song",
+   "title": "Shape Of My Heart",
+   "videoId": "RVfGFmBFgoc",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_gr3m8owRqa3",
+    "name": "Live a FIP"
+   },
+   "artists": [
+    {
+     "id": "UCN9yKKpMh3TosxVptm258wA",
+     "name": "Omar Sosa"
+    }
+   ],
+   "duration": "6:12",
+   "resultType": "song",
+   "title": "Dos Caminos",
+   "videoId": "SZ9RdU_txZA",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_7Sxbqgh6MEY",
+    "name": "Get Rich Or Die Tryin'"
+   },
+   "artists": [
+    {
+     "id": "UCOcnYBwT1jb6EHlS0cwhNkA",
+     "name": "50 Cent"
+    }
+   ],
+   "duration": "3:14",
+   "resultType": "song",
+   "title": "In Da Club",
+   "videoId": "_VXUiAJi5KY",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_bT2sjrmOH3F",
+    "name": "FRXV"
+   },
+   "artists": [
+    {
+     "id": "UCALupPL-hg77jyHPY70sYJQ",
+     "name": "Filipe Ret"
+    }
+   ],
+   "duration": "2:17",
+   "resultType": "song",
+   "title": "Amor Livre (Ao Vivo)",
+   "videoId": "vsEBN5_4Xhs",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_zFGBj6QrqBZ",
+    "name": "CHHAD DILA"
+   },
+   "artists": [
+    {
+     "id": "UCOuNj0gpanrQAy-jVdefwvQ",
+     "name": "LEHMBER HUSSAINPURI"
+    },
+    {
+     "id": "UCUlgv_awZ2iQQx_3QSf_a6Q",
+     "name": "SHEERA JASVIR"
+    },
+    {
+     "id": null,
+     "name": "JEETA HERANWALA"
+    }
+   ],
+   "duration": "4:19",
+   "resultType": "song",
+   "title": "CHHAD DILA",
+   "videoId": "9RUEyuetpNs",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search la radio soma fm songs": [
+  {
+   "album": {
+    "id": "MPREb_oofBMY3xva6",
+    "name": "Shape Of My Heart"
+   },
+   "artists": [
+    {
+     "id": "UCw1fFPUf2bhEwNOIq7dpTMw",
+     "name": "AYA MUSIC OFC"
+    }
+   ],
+   "duration": "4:11",
+   "resultType": "song",
+   "title": "Shape Of My Heart",
+   "videoId": "KOdmlV1S1Qk",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_tkqgSKiKpZR",
+    "name": "Soma"
+   },
+   "artists": [
+    {
+     "id": "UCq6Lac8_uHUdqX2ahpUFXNw",
+     "name": "Soma"
+    }
+   ],
+   "duration": "4:09",
+   "resultType": "song",
+   "title": "Roller Coaster",
+   "videoId": "5dpPvu2r5aU",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_SwfjGoAqPTA",
+    "name": "Supera"
+   },
+   "artists": [
+    {
+     "id": "UC4hDIatwxHtxdPbdska3qJA",
+     "name": "Alô Som"
+    }
+   ],
+   "duration": "4:16",
+   "resultType": "song",
+   "title": "Supera",
+   "videoId": "NczRf6mQ2ks",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_KX4MqZA9PBi",
+    "name": "Focus On : Soma Records"
+   },
+   "artists": [
+    {
+     "id": "UCPJsZe3mNUQJXfKlJOmZFNw",
+     "name": "Let's Go Outside"
+    }
+   ],
+   "duration": "7:51",
+   "resultType": "song",
+   "title": "You Make Me Struggle (Zon Remix)",
+   "videoId": "6RKUUhOudOk",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_fU6Ddg613zP",
+    "name": "Radio"
+   },
+   "artists": [
+    {
+     "id": "UC0PYe4OWT_om3Dw3OvFw-dA",
+     "name": "Samaz"
+    }
+   ],
+   "duration": "4:15",
+   "resultType": "song",
+   "title": "Radio",
+   "videoId": "PPRoLNuc7RQ",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_qo2s9Gv1v8R",
+    "name": "THE LITTLE RADIO THAT KNEW HER NAME"
+   },
+   "artists": [
+    {
+     "id": null,
+     "name": "Soraia Botelho"
+    }
+   ],
+   "duration": "5:12",
+   "resultType": "song",
+   "title": "THE LITTLE RADIO THAT KNEW HER NAME",
+   "videoId": "HXL8_ai5k6U",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_TX2KeiVylSj",
+    "name": "21st century dub"
+   },
+   "artists": [
+    {
+     "id": "UC9rPWLKwj6vMs6Huo0K2ObA",
+     "name": "Tony Thomas"
+    }
+   ],
+   "duration": "7:24",
+   "resultType": "song",
+   "title": "growth",
+   "videoId": "ZiNOxPVW1Wk",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_BvbQiVoi1tg",
+    "name": "Djoula"
+   },
+   "artists": [
+    {
+     "id": "UC19Aqg4M6JEvhoNNJlR0CFg",
+     "name": "Bande Koné"
+    }
+   ],
+   "duration": "5:47",
+   "resultType": "song",
+   "title": "Hole",
+   "videoId": "QnPzsdspl1k",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_ygeYRknzg4s",
+    "name": "Nery Som"
+   },
+   "artists": [
+    {
+     "id": "UCS47OUwBIpM08OyMv2LPDTg",
+     "name": "BANDA DANOVA SHOW"
+    },
+    {
+     "id": null,
+     "name": "Melry Dos Teclados"
+    },
+    {
+     "id": "UC6YSKnm-fQzr7zH2RPar3Nw",
+     "name": "JHON KLEBER"
+    }
+   ],
+   "duration": "2:57",
+   "resultType": "song",
+   "title": "Nery Som",
+   "videoId": "Nj_2V_LR-P0",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_fW8iXox6rWf",
+    "name": "Soda Pop (from the Netflix film KPop Demon Hunters)"
+   },
+   "artists": [
+    {
+     "id": "UCIz8Vvt9ux6x7Ryi2sqG1ww",
+     "name": "Saja Boys"
+    },
+    {
+     "id": "UCSnzTpIuETpN_U9oFCrf5UA",
+     "name": "Juan Balvin"
+    },
+    {
+     "id": "UCzjyjF1E8jYSaDiSPWuFEvw",
+     "name": "Nicolás Ginesin"
+    },
+    {
+     "id": "UCxVTbDH0d2eCFfRnZ1CRhpw",
+     "name": "Mathias Rapisarda"
+    }
+   ],
+   "duration": "2:30",
+   "resultType": "song",
+   "title": "Soda Pop (Spanish)",
+   "videoId": "i-h70es9wdw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search la radio songs": [
+  {
+   "album": {
+    "id": "MPREb_CBTFN8X2aqJ",
+    "name": "LA CIUDAD"
+   },
+   "artists": [
+    {
+     "id": "UC6bZ3StEygawlV6sbCsZduQ",
+     "name": "Alleh"
+    },
+    {
+     "id": "UC3R3JNCBhjAXX612yHuJ4Gg",
+     "name": "Yorghaki"
+    }
+   ],
+   "duration": "3:22",
+   "resultType": "song",
+   "title": "la radio",
+   "videoId": "NJMPv-yLg88",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_0kDXwmWlSdD",
+    "name": "Musicultura XXXII Edizione (2021)"
+   },
+   "artists": [
+    {
+     "id": "UC50HGGCnQFTtXTBawFvcsSg",
+     "name": "Mille"
+    }
+   ],
+   "duration": "3:27",
+   "resultType": "song",
+   "title": "La radio",
+   "videoId": "8VX_E8Y1OE8",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_2HuA6ULttfz",
+    "name": "My First Album"
+   },
+   "artists": [
+    {
+     "id": "UC_Lfe6CI0XEHfurvN-X2t4g",
+     "name": "Lolly"
+    }
+   ],
+   "duration": "2:45",
+   "resultType": "song",
+   "title": "Viva La Radio",
+   "videoId": "I4jg0HFyuQw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_RwvcpWMvzjg",
+    "name": "Laura live gira mundial 09"
+   },
+   "artists": [
+    {
+     "id": "UCntqFi4oxous_4tFoNWTfVQ",
+     "name": "Laura Pausini"
+    }
+   ],
+   "duration": "3:44",
+   "resultType": "song",
+   "title": "Con la música en la radio",
+   "videoId": "xmvK4ZRy0E4",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_QawUQSIeBqi",
+    "name": "Strade (Live)"
+   },
+   "artists": [
+    {
+     "id": "UCMaAtzAfQ7v9vZBzRPcPqzg",
+     "name": "Eugenio Finardi"
+    }
+   ],
+   "duration": "1:54",
+   "resultType": "song",
+   "title": "La radio (Live)",
+   "videoId": "eXnppDMObqo",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_wmkEMnB3Ofe",
+    "name": "Prende La Radio"
+   },
+   "artists": [
+    {
+     "id": "UCYMjtAffSfcMWu-8xC5xLXw",
+     "name": "Lucas Sugo"
+    },
+    {
+     "id": "UCaHKkuPyXbOIJ6Nwbs-AjyQ",
+     "name": "La Penúltima"
+    }
+   ],
+   "duration": "3:16",
+   "resultType": "song",
+   "title": "Prende La Radio",
+   "videoId": "bouklYjpezU",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_z0c3l8wcwqo",
+    "name": "De Coleccion"
+   },
+   "artists": [
+    {
+     "id": "UCUtMtjfUzt1haCE7Cpaiv_Q",
+     "name": "Tabare Cardozo"
+    }
+   ],
+   "duration": "3:55",
+   "resultType": "song",
+   "title": "El Tipo de la Radio",
+   "videoId": "drZi60Pc-Ho",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_SX0SHlFkPJ3",
+    "name": "SUBEME LA RADIO"
+   },
+   "artists": [
+    {
+     "id": "UCD-0qTYqRd4t9re9AwRydnQ",
+     "name": "Enrique Iglesias"
+    }
+   ],
+   "duration": "3:28",
+   "resultType": "song",
+   "title": "SUBEME LA RADIO (feat. Descemer Bueno & Zion & Lennox)",
+   "videoId": "0UXjeGUizJE",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_AiMQJ076eDF",
+    "name": "La Radio Pepepepe [Te Empaqueto Mix]"
+   },
+   "artists": [
+    {
+     "id": "UCv3ezLG0h3_qcRV2syDa5nw",
+     "name": "DJ. OSUNA"
+    }
+   ],
+   "duration": "3:55",
+   "resultType": "song",
+   "title": "La Radio Pepepepe (Te Empaqueto Mix) (feat. Manuel Tempaqueto)",
+   "videoId": "QuXeUYqU0tw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_zlAOQGIveyV",
+    "name": "Silence Radio"
+   },
+   "artists": [
+    {
+     "id": "UCc4eTWRbPixJahW8y7lHh-A",
+     "name": "La Fouine"
+    }
+   ],
+   "duration": "2:54",
+   "resultType": "song",
+   "title": "Silence Radio",
+   "videoId": "ha81lCb-Fpg",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search las noticias songs": [
+  {
+   "album": {
+    "id": "MPREb_TJJq6OQZ2fh",
+    "name": "Comentan las noticias"
+   },
+   "artists": [
+    {
+     "id": "UCbcVMKgR1cxsMIj09GuSGmQ",
+     "name": "Spartano Oficial 2"
+    }
+   ],
+   "duration": "3:37",
+   "resultType": "song",
+   "title": "Comentan las noticias",
+   "videoId": "gzyY2DxB1UQ",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_lk67GSXBHpQ",
+    "name": "Voces Que No Pudieron Matar"
+   },
+   "artists": [
+    {
+     "id": "UCeOmCFn5yiX9WbOUeiha-4g",
+     "name": "Sacred Magick 101 ~Sami Garcia~"
+    }
+   ],
+   "duration": "4:53",
+   "resultType": "song",
+   "title": "EL BARRIO NO SALE EN LAS NOTICIAS",
+   "videoId": "Rr-w_E4rcb0",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_WzXMolzExom",
+    "name": "Consultorio 69"
+   },
+   "artists": [
+    {
+     "id": null,
+     "name": "Dr,Lujuria"
+    }
+   ],
+   "duration": "4:14",
+   "resultType": "song",
+   "title": "Por cachonda, saliste en las noticias",
+   "videoId": "5h5dC80w5WE",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_znuHsRPzyTY",
+    "name": "Bailamela Suave Vol. 2"
+   },
+   "artists": [
+    {
+     "id": "UCZ4OPUo4ZCVwSFFgRrHm6kw",
+     "name": "Las Sonideras De Antaño"
+    },
+    {
+     "id": "UCx3VJFjqZWdjwC_abiZulZA",
+     "name": "Sonidero"
+    }
+   ],
+   "duration": "4:10",
+   "resultType": "song",
+   "title": "Ultimas Noticias",
+   "videoId": "z3a45XKEobA",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_4KVT9426u9o",
+    "name": "NOTÍCIAS!"
+   },
+   "artists": [
+    {
+     "id": "UCAbeW6IpgwV8aeEdMqSauLw",
+     "name": "TheTrend"
+    },
+    {
+     "id": "UCyRCC2xkqqUba9gpDEDKi7Q",
+     "name": "Marquiori"
+    }
+   ],
+   "duration": "2:47",
+   "resultType": "song",
+   "title": "NOTÍCIAS!",
+   "videoId": "jK4wLTsHX9Y",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_3TQtsXGVsf2",
+    "name": "Masterpiece: Nuestra Obra Maestra"
+   },
+   "artists": [
+    {
+     "id": "UCJaOXKmuXlR0YW5Ljj4c4rg",
+     "name": "Rakim & Ken-y"
+    }
+   ],
+   "duration": "3:46",
+   "resultType": "song",
+   "title": "Down",
+   "videoId": "MUqtcxE78GA",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_NtM7jarWlHc",
+    "name": "Lanzarote me despeina el tupé"
+   },
+   "artists": [
+    {
+     "id": "UCuPiZNjFacydlDrKUKnbWAQ",
+     "name": "Alejandro Swing"
+    }
+   ],
+   "duration": "2:35",
+   "resultType": "song",
+   "title": "Menos las noticias en mi Smart TV",
+   "videoId": "Ljg447_u8p4",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_iZgFWLzpNpL",
+    "name": "Notícias De Última Hora"
+   },
+   "artists": [
+    {
+     "id": "UCzmN0xND7XYXHURXkiULLHw",
+     "name": "JN Music"
+    }
+   ],
+   "duration": "2:09",
+   "resultType": "song",
+   "title": "Breaking News",
+   "videoId": "fDOwkNyKo1U",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_TMoLPQpdvls",
+    "name": "Donde Estan Los Ladrones"
+   },
+   "artists": [
+    {
+     "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+     "name": "Shakira"
+    }
+   ],
+   "duration": "3:31",
+   "resultType": "song",
+   "title": "Si Te Vas",
+   "videoId": "MlKFvEqXLxY",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_2to0PKKabqS",
+    "name": "Canciones de la Gente"
+   },
+   "artists": [
+    {
+     "id": "UCrGco8alnfjvLFuVMJN77CQ",
+     "name": "Homenaje a PTT"
+    },
+    {
+     "id": null,
+     "name": "Claudia Lizardo"
+    }
+   ],
+   "duration": "3:46",
+   "resultType": "song",
+   "title": "Las Noticias",
+   "videoId": "VFR7FYCN2_o",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search les nouvelles espagnoles songs": [
+  {
+   "album": {
+    "id": "MPREb_k1CJwWPWz1e",
+    "name": "Ferré Flamenco"
+   },
+   "artists": [
+    {
+     "id": "UCr8GJHtvBEBbm-_PviA9FEw",
+     "name": "Sapho"
+    }
+   ],
+   "duration": "5:12",
+   "resultType": "song",
+   "title": "Le bateau espagnol",
+   "videoId": "cOUHJT-Xebc",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_3rcbuIi3N4J",
+    "name": "KONGOLESE SOUS BBL"
+   },
+   "artists": [
+    {
+     "id": "UC4d0QCjObDdjnutbp5fVpCw",
+     "name": "Theodora"
+    },
+    {
+     "id": "UCbCA6Krn_PJLt4_yCLUcXqA",
+     "name": "Jeez Suave"
+    }
+   ],
+   "duration": "2:45",
+   "resultType": "song",
+   "title": "KONGOLESE SOUS BBL",
+   "videoId": "FpAkKxmIYVA",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_rvDfCKGEy41",
+    "name": "Le Petit Pêcheur"
+   },
+   "artists": [
+    {
+     "id": "UCg62obFJaCcg3d3g28SwQ_g",
+     "name": "Manon Lisa"
+    }
+   ],
+   "duration": "2:09",
+   "resultType": "song",
+   "title": "Le Petit Pêcheur",
+   "videoId": "mOUdsRP41qY",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_2E1vdVGS8qS",
+    "name": "KYKY2BONDY"
+   },
+   "artists": [
+    {
+     "id": "UCGknrJk5kJypRpbWdqQOhXQ",
+     "name": "Hamza"
+    }
+   ],
+   "duration": "2:18",
+   "resultType": "song",
+   "title": "KYKY2BONDY",
+   "videoId": "fpTKm2jd6O8",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_b6ybM0qdMtC",
+    "name": "Destinée Supremacy"
+   },
+   "artists": [
+    {
+     "id": "UCY7MKTmE_knveIpCPwdJv1w",
+     "name": "Aya Nakamura"
+    }
+   ],
+   "duration": "2:31",
+   "resultType": "song",
+   "title": "La pétasse",
+   "videoId": "8mPQkkYn7Wg",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_ioZOmdFQ1ea",
+    "name": "Grand Garçon"
+   },
+   "artists": [
+    {
+     "id": "UCajHQrZkOC6_wJ1r3QRvMtg",
+     "name": "PLK"
+    }
+   ],
+   "duration": "2:49",
+   "resultType": "song",
+   "title": "Pocahontas",
+   "videoId": "7Kouia1rYzg",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_gLT00eU1NwF",
+    "name": "Dans L’espoir Et Le Noir"
+   },
+   "artists": [
+    {
+     "id": "UCH_CAxbhxhjGJ3VlyyHF_Ng",
+     "name": "Pitch00mix"
+    }
+   ],
+   "duration": "4:00",
+   "resultType": "song",
+   "title": "Kache Nan Je’w",
+   "videoId": "6Z1mv9VgumM",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_XwIpipo14da",
+    "name": "Mon amour"
+   },
+   "artists": [
+    {
+     "id": "UCpmnjW2IF-AND0U051wEqGQ",
+     "name": "Slimane"
+    }
+   ],
+   "duration": "3:01",
+   "resultType": "song",
+   "title": "Mon amour",
+   "videoId": "VCzc5C6Gu5M",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_mGTUlFHF2VV",
+    "name": "Sexy Nana"
+   },
+   "artists": [
+    {
+     "id": "UCY7MKTmE_knveIpCPwdJv1w",
+     "name": "Aya Nakamura"
+    },
+    {
+     "id": "UCOBSsvA4X0FyWIZLtAe63Sw",
+     "name": "La Rvfleuze"
+    }
+   ],
+   "duration": "2:37",
+   "resultType": "song",
+   "title": "Sexy Nana",
+   "videoId": "ygyno6J_AyQ",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_51BxY7CPIzy",
+    "name": "Oublie-la"
+   },
+   "artists": [
+    {
+     "id": "UCcNlvie9ycUVIhCVTJYrsCw",
+     "name": "Nada"
+    }
+   ],
+   "duration": "2:55",
+   "resultType": "song",
+   "title": "Oublie-la (feat. Jul) (feat. JUL)",
+   "videoId": "3q3hPu-Db4A",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search les nouvelles songs": [
+  {
+   "album": {
+    "id": "MPREb_c08VbiTPfoQ",
+    "name": "2069'"
+   },
+   "artists": [
+    {
+     "id": "UCajHQrZkOC6_wJ1r3QRvMtg",
+     "name": "PLK"
+    }
+   ],
+   "duration": "3:00",
+   "resultType": "song",
+   "title": "Nouvelles",
+   "videoId": "Dx3mRuh8vRY",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_IGgtkw5cZcA",
+    "name": "Les Nouvelles Amazones"
+   },
+   "artists": [
+    {
+     "id": null,
+     "name": "Foumilayo"
+    }
+   ],
+   "duration": "3:16",
+   "resultType": "song",
+   "title": "Les Nouvelles Amazones",
+   "videoId": "ByBmJZ8nXt4",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_V81RDaw7Duj",
+    "name": "Leçon de vie"
+   },
+   "artists": [
+    {
+     "id": "UCtrBWbomOahzb_qtUS1ryCQ",
+     "name": "Pierre Perret"
+    }
+   ],
+   "duration": "3:08",
+   "resultType": "song",
+   "title": "Les antisémites",
+   "videoId": "RvD_jGa8H_Q",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_cmv2KaF3aSb",
+    "name": "Bienvenue!"
+   },
+   "artists": [
+    {
+     "id": "UC_tcubxEwSduhhoerZeQg7g",
+     "name": "Clovis Crawfish and the All-Star Bayou Band"
+    }
+   ],
+   "duration": "1:47",
+   "resultType": "song",
+   "title": "Les nouvelles maisons (feat. Sarah Gauthier Roy)",
+   "videoId": "Xza937GVXqA",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_mYBkvzjvwtD",
+    "name": "Les premières années (Inédits)"
+   },
+   "artists": [
+    {
+     "id": "UC5HkadWk0RD4wrML3bX_ylA",
+     "name": "Interprètes Divers"
+    }
+   ],
+   "duration": "12:05",
+   "resultType": "song",
+   "title": "Les nouvelles musicales, entracte radiodiffusé en direct",
+   "videoId": "SgL4ZP4ERO8",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_VzFze8wpSjp",
+    "name": "À ce soir"
+   },
+   "artists": [
+    {
+     "id": "UCW4pzDENcP7D_cFwnVKwqkg",
+     "name": "Zekrom"
+    }
+   ],
+   "duration": "0:22",
+   "resultType": "song",
+   "title": "Les nouvelles enceintes du V (Interlude)",
+   "videoId": "Ad9QqKJyg9w",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_qrdVctHTdpn",
+    "name": "My Life 2"
+   },
+   "artists": [
+    {
+     "id": "UCkOsJE4J4Ygn2EsM5A6ifWg",
+     "name": "Ice the Man"
+    }
+   ],
+   "duration": "3:12",
+   "resultType": "song",
+   "title": "Les nouvelles technologies",
+   "videoId": "p6N0wDCySmw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_u76UGxStGYG",
+    "name": "Pour un final de défilé qui réveille l’audience: Musique house fashion pour les nouvelles collections de mode"
+   },
+   "artists": [
+    {
+     "id": "UCNaZojd1dJshikDR0xRfUng",
+     "name": "Colette Lafemme"
+    }
+   ],
+   "duration": "3:50",
+   "resultType": "song",
+   "title": "Les nouvelles collections de mode",
+   "videoId": "GQd981v0gZo",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_jeCCt0gp4ll",
+    "name": "SUSPENDU (GOSPEL)"
+   },
+   "artists": [
+    {
+     "id": "UCreZao8aJTWQlsmaNELxURw",
+     "name": "Tim Storm"
+    }
+   ],
+   "duration": "2:50",
+   "resultType": "song",
+   "title": "SUSPENDU (GOSPEL)",
+   "videoId": "LTYsz3Jmc0o",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_SHyozzJxdkX",
+    "name": "Nouvelles"
+   },
+   "artists": [
+    {
+     "id": "UCLzQ2BHz7l1Mm5Iv7z8HtZQ",
+     "name": "SeverusR"
+    }
+   ],
+   "duration": "1:22",
+   "resultType": "song",
+   "title": "Nouvelles",
+   "videoId": "7pYxICpxYho",
    "videoType": "MUSIC_VIDEO_TYPE_ATV",
    "year": null
   }
@@ -12446,6 +15395,237 @@
    "year": null
   }
  ],
+ "ytmusic search música de shakira None": [
+  {
+   "artists": [
+    {
+     "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+     "name": "Shakira"
+    }
+   ],
+   "resultType": "artist"
+  }
+ ],
+ "ytmusic search música de shakira albums": [
+  {
+   "artists": [
+    {
+     "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+     "name": "Shakira"
+    }
+   ],
+   "browseId": "MPREb_TMoLPQpdvls",
+   "duration": null,
+   "playlistId": "OLAK5uy_k5TDrC2HCw9Dctfi_3naU1Jzcc-vqujqU",
+   "resultType": "album",
+   "title": "Donde Estan Los Ladrones",
+   "year": "1998"
+  }
+ ],
+ "ytmusic search música de shakira artists": [
+  {
+   "artist": "Shakira",
+   "browseId": "UCo6JijJGA3IvIiPsawDK3Ww",
+   "resultType": "artist"
+  }
+ ],
+ "ytmusic search música de shakira playlists": [
+  {
+   "browseId": "VLPLEH_MKt4utKlywUg3gPrnequB24gIrGiq",
+   "resultType": "playlist",
+   "title": "Shakira: Music Videos"
+  }
+ ],
+ "ytmusic search música de shakira songs": [
+  {
+   "album": {
+    "id": "MPREb_NVl6S3DHnR0",
+    "name": "Pies Descalzos"
+   },
+   "artists": [
+    {
+     "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+     "name": "Shakira"
+    }
+   ],
+   "duration": "4:11",
+   "resultType": "song",
+   "title": "Quiero",
+   "videoId": "GfenBxT15fA",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_NVl6S3DHnR0",
+    "name": "Pies Descalzos"
+   },
+   "artists": [
+    {
+     "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+     "name": "Shakira"
+    }
+   ],
+   "duration": "4:02",
+   "resultType": "song",
+   "title": "Un Poco de Amor",
+   "videoId": "cKSEM06liZQ",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_VLiC8qJRDOj",
+    "name": "Cama Incendiada (2019 Remasterizado)"
+   },
+   "artists": [
+    {
+     "id": "UCtSeeqnGJM5ngqJWZ1vQygw",
+     "name": "Maná"
+    }
+   ],
+   "duration": "4:34",
+   "resultType": "song",
+   "title": "Mi Verdad [2019 Remasterizado] (feat. Shakira)",
+   "videoId": "tzHfcuoom1M",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_DDt87AIuTAo",
+    "name": "Don't Wait Up"
+   },
+   "artists": [
+    {
+     "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+     "name": "Shakira"
+    }
+   ],
+   "duration": "3:25",
+   "resultType": "song",
+   "title": "Don't Wait Up",
+   "videoId": "ZWpGjcEAXwk",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_hUcvRrXXy76",
+    "name": "Zootopia (Original Motion Picture Soundtrack / Japanese version)"
+   },
+   "artists": [
+    {
+     "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+     "name": "Shakira"
+    },
+    {
+     "id": "UC0L4FNvqduCM49XPjb8dZHQ",
+     "name": "Disney"
+    }
+   ],
+   "duration": "3:17",
+   "resultType": "song",
+   "title": "Try Everything",
+   "videoId": "jZY7f6iSjaM",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_X8kNEY7QRlm",
+    "name": "B'Day (Deluxe Edition)"
+   },
+   "artists": [
+    {
+     "id": "UCoPQ_TWm8JZ5nJv4a5BzSWA",
+     "name": "Beyoncé"
+    },
+    {
+     "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+     "name": "Shakira"
+    }
+   ],
+   "duration": "3:20",
+   "resultType": "song",
+   "title": "Beautiful Liar",
+   "videoId": "MiSnhcolFGk",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_Khb198Sg7QE",
+    "name": "Fijación Oral Volumen 1 (Expanded Edition)"
+   },
+   "artists": [
+    {
+     "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+     "name": "Shakira"
+    }
+   ],
+   "duration": "4:26",
+   "resultType": "song",
+   "title": "Dia Especial (feat. Gustavo Cerati)",
+   "videoId": "mRdd75HoH6w",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_xdphKbyI6tR",
+    "name": "Las Mujeres Ya No Lloran"
+   },
+   "artists": [
+    {
+     "id": "UCo6JijJGA3IvIiPsawDK3Ww",
+     "name": "Shakira"
+    }
+   ],
+   "duration": "2:37",
+   "resultType": "song",
+   "title": "Nassau",
+   "videoId": "63mB5cSVAkw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_hxlvyPzMuvO",
+    "name": "Envolver"
+   },
+   "artists": [
+    {
+     "id": "UCI99G32byWj1aH13pbxnTEw",
+     "name": "Anitta"
+    }
+   ],
+   "duration": "3:14",
+   "resultType": "song",
+   "title": "Envolver",
+   "videoId": "qu1_lRJ-hPA",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_FZqMTepNYa0",
+    "name": "FIVE (Deluxe Edition)"
+   },
+   "artists": [
+    {
+     "id": "UC1amDmVt3wHmB7zKpkmf3rg",
+     "name": "Prince Royce"
+    }
+   ],
+   "duration": "3:17",
+   "resultType": "song",
+   "title": "Deja vu",
+   "videoId": "ZM7jD6TmPh4",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
  "ytmusic search nachrichten aus portugal songs": [
   {
    "album": {
@@ -12796,6 +15976,382 @@
    "resultType": "song",
    "title": "Janice STFU",
    "videoId": "x30_IHP1x3s",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search noticias en portugués songs": [
+  {
+   "album": {
+    "id": "MPREb_7REQ4fZEO4w",
+    "name": "CNN Portugal"
+   },
+   "artists": [
+    {
+     "id": "UCqlID272CuNAJzc-OZBS96Q",
+     "name": "Rodrigo Leal"
+    }
+   ],
+   "duration": "1:21",
+   "resultType": "song",
+   "title": "CNNPT21 NOTICIASSEMFIM",
+   "videoId": "PFmcColoRVI",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_iPb5yhPLgGz",
+    "name": "Tvi Banda Sonora Original"
+   },
+   "artists": [
+    {
+     "id": "UC_x_tZVI444E13OpJF9Cj8Q",
+     "name": "TVI"
+    }
+   ],
+   "duration": "0:11",
+   "resultType": "song",
+   "title": "Separador Tvi 24 Light 4",
+   "videoId": "kZSzOLzBjjk",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_7REQ4fZEO4w",
+    "name": "CNN Portugal"
+   },
+   "artists": [
+    {
+     "id": "UCqlID272CuNAJzc-OZBS96Q",
+     "name": "Rodrigo Leal"
+    }
+   ],
+   "duration": "1:07",
+   "resultType": "song",
+   "title": "CNNPT21 JORNALCNNSFIM",
+   "videoId": "7ocXnMWvwr0",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_HUoRY2thrs8",
+    "name": "Olá, eu sou o Pedro, anuncio compramos o seu carro - Remix"
+   },
+   "artists": [
+    {
+     "id": "UCtWujc5RhJN0ioQEdzJTb_Q",
+     "name": "Letras do Zé Mudo"
+    }
+   ],
+   "duration": "1:08",
+   "resultType": "song",
+   "title": "Olá, eu sou o Pedro (Remix)Drill",
+   "videoId": "MkgXlz2ZRQk",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_NTCIsabob6g",
+    "name": "Balanço de Amor"
+   },
+   "artists": [
+    {
+     "id": "UCRlC-U1EeqnnLXfVWCRbuTg",
+     "name": "Leo Middea"
+    },
+    {
+     "id": "UC-Exk4K7MCgqgpcHxVIx9zg",
+     "name": "Curandeira"
+    },
+    {
+     "id": "UCp1LRtmZcnTNv_JFaXyRONg",
+     "name": "Béesau"
+    }
+   ],
+   "duration": "3:20",
+   "resultType": "song",
+   "title": "Balanço de Amor",
+   "videoId": "VEKpWc-WQDQ",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_Ktt58jUNzYw",
+    "name": "Roberto Carlos (1973 Remasterizado)"
+   },
+   "artists": [
+    {
+     "id": "UCpC_4efXPXjOgJeGd96ODSg",
+     "name": "Roberto Carlos"
+    }
+   ],
+   "duration": "4:39",
+   "resultType": "song",
+   "title": "El Día Que Me Quieras (Versão Remasterizada)",
+   "videoId": "f-cwehhI2Hw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_5LByI4BQAdc",
+    "name": "Carnaval"
+   },
+   "artists": [
+    {
+     "id": "UCRlC-U1EeqnnLXfVWCRbuTg",
+     "name": "Leo Middea"
+    }
+   ],
+   "duration": "2:51",
+   "resultType": "song",
+   "title": "Carnaval",
+   "videoId": "B7Boj8WifL0",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_8VuKHHEdiiN",
+    "name": "Chiquitita"
+   },
+   "artists": [
+    {
+     "id": "UCK4TheP6UuTy6shEGbqI-uQ",
+     "name": "RITMOX"
+    }
+   ],
+   "duration": "5:12",
+   "resultType": "song",
+   "title": "Chiquitita",
+   "videoId": "0OLmNHeOh2A",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_rW4R4w08NS6",
+    "name": "Eu Tava Aqui Pensando"
+   },
+   "artists": [
+    {
+     "id": "UC485aPeO1Lg9z959dby-ntw",
+     "name": "Boom Vibes Music"
+    }
+   ],
+   "duration": "2:24",
+   "resultType": "song",
+   "title": "Eu Tava Aqui Pensando",
+   "videoId": "tdnICmEfzJs",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_di4NcR03R3D",
+    "name": "Leandro & Leonardo - México"
+   },
+   "artists": [
+    {
+     "id": "UCKZ2xYGxHDn8aGKSaspystA",
+     "name": "Leandro & Leonardo"
+    },
+    {
+     "id": "UCl--I9LWkrtZvbbc2TagU2Q",
+     "name": "Continental"
+    }
+   ],
+   "duration": "3:59",
+   "resultType": "song",
+   "title": "Temporal de amor",
+   "videoId": "3Rik4-6ikRg",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search noticias internacionales songs": [
+  {
+   "album": {
+    "id": "MPREb_PJh0CEOib8f",
+    "name": "Noticias Internacionales"
+   },
+   "artists": [
+    {
+     "id": "UCstN19QZX174iLKCEH4Zq0Q",
+     "name": "Dj Zampler Music"
+    }
+   ],
+   "duration": "2:28",
+   "resultType": "song",
+   "title": "Noticias Internacionales",
+   "videoId": "4WJru4R_SV0",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_zdIZ9T5gXVz",
+    "name": "Éxitos Internacionales"
+   },
+   "artists": [
+    {
+     "id": "UCPY3gtyJp0sljs1OrNznRQw",
+     "name": "Los 3 Sudamericanos"
+    }
+   ],
+   "duration": "2:46",
+   "resultType": "song",
+   "title": "Balada del Soldado",
+   "videoId": "cZ__mJU3c0U",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_0MWuj6rxben",
+    "name": "Se Busca Adoradores"
+   },
+   "artists": [
+    {
+     "id": "UCJz0nRLbp_BCAjh9OjCVr0g",
+     "name": "José Arismendi Comando GAF"
+    }
+   ],
+   "duration": "5:08",
+   "resultType": "song",
+   "title": "He Venido a Tu Presencia",
+   "videoId": "TZ3NUShhPxI",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_6f1Xk0EUVV2",
+    "name": "Cocinando (Sereno)"
+   },
+   "artists": [
+    {
+     "id": "UCM8tRqc5Ij4pQynn1pkseUA",
+     "name": "Moderno Música para Cocinar"
+    }
+   ],
+   "duration": "1:51",
+   "resultType": "song",
+   "title": "Musica (Magico)",
+   "videoId": "TAb4rNnV0Rs",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_37pcPzIqZGz",
+    "name": "Éxitos Internacionales"
+   },
+   "artists": [
+    {
+     "id": "UCrkNEWD-9XFDz0y8N76tO0A",
+     "name": "Enrique Guzmán"
+    }
+   ],
+   "duration": "2:28",
+   "resultType": "song",
+   "title": "Eres Tú (Truly True)",
+   "videoId": "5mpVOJq2Su4",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_6bpQcEEPVR1",
+    "name": "Internacionales !!! - Volumen 7"
+   },
+   "artists": [
+    {
+     "id": "UCkH84UxelLHMw_5xIEe4njQ",
+     "name": "Leandro Samuel Benitez y Su Grupo"
+    }
+   ],
+   "duration": "3:32",
+   "resultType": "song",
+   "title": "Mboraijhu Asy [Guarania]",
+   "videoId": "tBY-6OyNaeY",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_T6dWHmMH6kQ",
+    "name": "129 Aniversario Vol.9. Música de Guatemala para los Latinos (En Vivo)"
+   },
+   "artists": [
+    {
+     "id": "UC3GGkY-mmqsljLUPU2AYWQg",
+     "name": "Internacionales Conejos"
+    }
+   ],
+   "duration": "9:17",
+   "resultType": "song",
+   "title": "Tropicumbias del Recuerdo # 6: Ya Encontre la Cadenita / La Bamba / La Colegiala / Ligia (En Vivo)",
+   "videoId": "elwLOD6e940",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_0vvXSsXrekV",
+    "name": "El Fin de los Inicuos"
+   },
+   "artists": [
+    {
+     "id": "UC2-4eFLYlBKVSmCU1ciEujA",
+     "name": "V8"
+    }
+   ],
+   "duration": "3:41",
+   "resultType": "song",
+   "title": "No Enloquecere",
+   "videoId": "pOU902mGQzM",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_hvShdCVz65r",
+    "name": "Dire Straits"
+   },
+   "artists": [
+    {
+     "id": "UCA37MBUzQgLbUHoUQgl-p0g",
+     "name": "Dire Straits"
+    }
+   ],
+   "duration": "5:49",
+   "resultType": "song",
+   "title": "Sultans Of Swing",
+   "videoId": "cF3OWCYLLVQ",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_KgItJW84OxC",
+    "name": "Slippery When Wet"
+   },
+   "artists": [
+    {
+     "id": "UCCL-yoaPLR-7bxZM1xlcQcQ",
+     "name": "Bon Jovi"
+    }
+   ],
+   "duration": "4:10",
+   "resultType": "song",
+   "title": "Livin' On A Prayer",
+   "videoId": "YBdyc1WDlBQ",
    "videoType": "MUSIC_VIDEO_TYPE_ATV",
    "year": null
   }
@@ -13985,6 +17541,192 @@
    "resultType": "song",
    "title": "Last Christmas",
    "videoId": "GJvGf_ifiKw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search pon la radio songs": [
+  {
+   "album": {
+    "id": "MPREb_SX0SHlFkPJ3",
+    "name": "SUBEME LA RADIO"
+   },
+   "artists": [
+    {
+     "id": "UCD-0qTYqRd4t9re9AwRydnQ",
+     "name": "Enrique Iglesias"
+    }
+   ],
+   "duration": "3:28",
+   "resultType": "song",
+   "title": "SUBEME LA RADIO (feat. Descemer Bueno & Zion & Lennox)",
+   "videoId": "0UXjeGUizJE",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_ydTgFPO4EKK",
+    "name": "Celebration (Deluxe Version)"
+   },
+   "artists": [
+    {
+     "id": "UCo4CrqhIV_tSOGdDWfVyCsg",
+     "name": "Madonna"
+    }
+   ],
+   "duration": "4:03",
+   "resultType": "song",
+   "title": "La Isla Bonita",
+   "videoId": "NpuzR5PRfy0",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_qdKeydcKuxJ",
+    "name": "Insane (From \"Hazbin Hotel\")"
+   },
+   "artists": [
+    {
+     "id": "UCyUXgOMUuy-29Vuwf3tifJQ",
+     "name": "Laharl Square"
+    }
+   ],
+   "duration": "2:44",
+   "resultType": "song",
+   "title": "Insane (From \"Hazbin Hotel\")",
+   "videoId": "psRqvowrnkw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_ONSmOOFQO0L",
+    "name": "Gabriela"
+   },
+   "artists": [
+    {
+     "id": "UCX9kfYB9t0tnd6DYUC2iuKg",
+     "name": "KATSEYE"
+    }
+   ],
+   "duration": "3:18",
+   "resultType": "song",
+   "title": "Gabriela",
+   "videoId": "G-fCOEZnnTs",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_z1gK6x2CdPh",
+    "name": "BREAK EVEN"
+   },
+   "artists": [
+    {
+     "id": "UCNVIo0UJXTdEnsRkCB9Q03w",
+     "name": "ILLIT"
+    }
+   ],
+   "duration": "2:24",
+   "resultType": "song",
+   "title": "Pop",
+   "videoId": "M2Tb2kjzzxo",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_2Sg6zn4b7n2",
+    "name": "Amor Prohibido (Remasterizado 2024/30th Anniversary)"
+   },
+   "artists": [
+    {
+     "id": "UCrlW6bQHVVtdz-uhJuaHISw",
+     "name": "Selena"
+    }
+   ],
+   "duration": "3:27",
+   "resultType": "song",
+   "title": "El Chico Del Apartamento 512 (Remasterizado 2024/30th Anniversary)",
+   "videoId": "vEKHblD-w-Y",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_XLbJEEU4CpR",
+    "name": "Spider-Man: Into the Spider-Verse (Soundtrack From & Inspired by the Motion Picture)"
+   },
+   "artists": [
+    {
+     "id": "UCyD3XWRK9ko-izf2nBSFitw",
+     "name": "Post Malone"
+    },
+    {
+     "id": "UCOrhSH-BVuBUAKk_rWRJFqQ",
+     "name": "Swae Lee"
+    }
+   ],
+   "duration": "2:39",
+   "resultType": "song",
+   "title": "Sunflower (Spider-Man: Into the Spider-Verse)",
+   "videoId": "r7Rn4ryE_w8",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_Z5m1HoQcIAg",
+    "name": "Good Girl Gone Bad: Reloaded"
+   },
+   "artists": [
+    {
+     "id": "UCvWtix2TtWGe9kffqnwdaMw",
+     "name": "Rihanna"
+    }
+   ],
+   "duration": "4:28",
+   "resultType": "song",
+   "title": "Don't Stop The Music",
+   "videoId": "C75J03JXz24",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_cj2Tkt5AZ7X",
+    "name": "50 Hits"
+   },
+   "artists": [
+    {
+     "id": "UCvJRlwYJQywTpXMpTIG__RQ",
+     "name": "Monkey Black"
+    }
+   ],
+   "duration": "3:33",
+   "resultType": "song",
+   "title": "El Locotron",
+   "videoId": "ui2tnuAnD7Y",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_oizVAY2ZaPg",
+    "name": "Hermoso Momento (Radio Edit)"
+   },
+   "artists": [
+    {
+     "id": "UCz-NPH8vSHSElmVkdZ6B9bg",
+     "name": "Kairo Worship"
+    }
+   ],
+   "duration": "7:06",
+   "resultType": "song",
+   "title": "Hermoso Momento (Radio Edit)",
+   "videoId": "0mwA2C2hvaE",
    "videoType": "MUSIC_VIDEO_TYPE_ATV",
    "year": null
   }
@@ -15364,6 +19106,418 @@
    "resultType": "song",
    "title": "Traumfabrik (live-haftig Radio Bremen 1991)",
    "videoId": "0AB5dC9A_tI",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search radio classique songs": [
+  {
+   "album": {
+    "id": "MPREb_bseExh1PnGk",
+    "name": "50 Most Famous Classical Music Masterpieces"
+   },
+   "artists": [
+    {
+     "id": "UCyTnUReB5s38R-ZKlb2wyVg",
+     "name": "Frédéric Chopin"
+    },
+    {
+     "id": "UCmeFxYk5BSbJGWN9OgTAIhw",
+     "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+     "id": "UCnsAooIr-Dsr8zJOCSadQcA",
+     "name": "Ludwig van Beethoven"
+    },
+    {
+     "id": "UCYF-kUGaQToLHQomu8gXIYQ",
+     "name": "Minh Râu"
+    }
+   ],
+   "duration": "3:01:18",
+   "resultType": "song",
+   "title": "50 Most Famous Classical Music Masterpieces",
+   "videoId": "ESGUUlDsz74",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_NAj9K6kRb9a",
+    "name": "La Compilation Radio-Classique"
+   },
+   "artists": [
+    {
+     "id": "UCCmbeC8TQsGhuSaaKrgIQZw",
+     "name": "Quatuor Alcan"
+    },
+    {
+     "id": "UCyfVmh0_CxWFkaGVAFF43DA",
+     "name": "Antonin Dvorak"
+    }
+   ],
+   "duration": "3:16",
+   "resultType": "song",
+   "title": "Bagatelles : I. Allegretto scherzando",
+   "videoId": "BXNaOeLfZjk",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_NAj9K6kRb9a",
+    "name": "La Compilation Radio-Classique"
+   },
+   "artists": [
+    {
+     "id": "UCP6RHZJV1UxX0ujLiVgM4kg",
+     "name": "Ensemble Amati"
+    },
+    {
+     "id": "UCKX_yQkKBNrqnCNrpM19e0Q",
+     "name": "Tomaso Albinoni"
+    }
+   ],
+   "duration": "9:29",
+   "resultType": "song",
+   "title": "Adagio in G Minor",
+   "videoId": "Bz2yHnanBeg",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_LOsLSHsWUZW",
+    "name": "La Folie Vivaldi (Radio Classique)"
+   },
+   "artists": [
+    {
+     "id": "UCykLqBGHP7UCF7N7TVkCFWA",
+     "name": "Ottavio Dantone"
+    },
+    {
+     "id": "UCgxn_fiPtuHCZDXQpBW2_Tg",
+     "name": "Antonio Vivaldi"
+    }
+   ],
+   "duration": "3:07",
+   "resultType": "song",
+   "title": "Tito Manlio, RV 738-A, Act I. Scene VIII: III. Aria Orribile lo Scempio",
+   "videoId": "wX-nevrs2zQ",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_LOsLSHsWUZW",
+    "name": "La Folie Vivaldi (Radio Classique)"
+   },
+   "artists": [
+    {
+     "id": "UC6ODGk8WMC254BpCoMzLbeA",
+     "name": "Rinaldo Alessandrini"
+    },
+    {
+     "id": "UCgxn_fiPtuHCZDXQpBW2_Tg",
+     "name": "Antonio Vivaldi"
+    }
+   ],
+   "duration": "1:56",
+   "resultType": "song",
+   "title": "Gloria (Gloria in excelsis Deo)",
+   "videoId": "aexYuq9IK2k",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_LFBrz163mbO",
+    "name": "Festival Offenbach"
+   },
+   "artists": [
+    {
+     "id": "UCCrgalGUJjgVlGMyVJTdRsA",
+     "name": "John Eliot Gardiner"
+    },
+    {
+     "id": "UCSqLBhP6kw_54pjRRAbiYXA",
+     "name": "Jacques Offenbach"
+    }
+   ],
+   "duration": "2:42",
+   "resultType": "song",
+   "title": "Les Brigands, Act 2: \"Jadis vous n'aviez qu'une patrie\" (Gloria Cassis, Chorus) (feat. Jean-Luc Viala)",
+   "videoId": "eyLDDXzDsds",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_NAj9K6kRb9a",
+    "name": "La Compilation Radio-Classique"
+   },
+   "artists": [
+    {
+     "id": "UCgxn_fiPtuHCZDXQpBW2_Tg",
+     "name": "Antonio Vivaldi"
+    },
+    {
+     "id": "UC5X2H4oCqV2CSa5d1VTyTcA",
+     "name": "Angèle Dubeau"
+    },
+    {
+     "id": "UCy6DeRnvDp14XHLyo20oy9g",
+     "name": "La Pietà"
+    }
+   ],
+   "duration": "2:03",
+   "resultType": "song",
+   "title": "Sinfonia per archi R.V. 146 in G Major : I. Allegro",
+   "videoId": "ACSafbAHGYk",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_NAj9K6kRb9a",
+    "name": "La Compilation Radio-Classique"
+   },
+   "artists": [
+    {
+     "id": "UCgxn_fiPtuHCZDXQpBW2_Tg",
+     "name": "Antonio Vivaldi"
+    },
+    {
+     "id": "UC5X2H4oCqV2CSa5d1VTyTcA",
+     "name": "Angèle Dubeau"
+    },
+    {
+     "id": "UCy6DeRnvDp14XHLyo20oy9g",
+     "name": "La Pietà"
+    }
+   ],
+   "duration": "0:54",
+   "resultType": "song",
+   "title": "Sinfonia per archi R.V. 146 in G Major : III. Allegro",
+   "videoId": "znn4gRrUO1Q",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_lYaUhAsOWea",
+    "name": "Classic"
+   },
+   "artists": [
+    {
+     "id": "UCsmtOZ61F3uGPfB6Aa6PTrA",
+     "name": "Adrian Gurvitz"
+    }
+   ],
+   "duration": "4:55",
+   "resultType": "song",
+   "title": "Classic",
+   "videoId": "y0DGmRBy8sM",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_CF57j2kW8o3",
+    "name": "Classic Cocaine Set 1"
+   },
+   "artists": [
+    {
+     "id": "UCo7lf-TkBJN-wl6U3i87sLQ",
+     "name": "RTTWLR"
+    }
+   ],
+   "duration": "5:04",
+   "resultType": "song",
+   "title": "Minimal Techno Classic Cocaine Set 1 (Feel Good Mix)",
+   "videoId": "ZUUbfkmihKc",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  }
+ ],
+ "ytmusic search radio marca songs": [
+  {
+   "album": {
+    "id": "MPREb_imNKobeHVxL",
+    "name": "Bounce Energy Hear Me Out"
+   },
+   "artists": [
+    {
+     "id": "UCqOfavRnn42ttdX2ToqlzJQ",
+     "name": "Lady Radiator"
+    }
+   ],
+   "duration": "5:15",
+   "resultType": "song",
+   "title": "Box Turtle, Magnificent Isn't She",
+   "videoId": "v19r-Kn5L-o",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_26hA3GS5xNg",
+    "name": "MATADORA"
+   },
+   "artists": [
+    {
+     "id": "UCC7eWxdLtKNQee83MY7-TrA",
+     "name": "DJ Asul"
+    }
+   ],
+   "duration": "1:29",
+   "resultType": "song",
+   "title": "MATADORA",
+   "videoId": "uzcUJcqGQPw",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_mSXFFTDhQo3",
+    "name": "Tu Cárcel"
+   },
+   "artists": [
+    {
+     "id": "UC6tpfy938GjsTWZspnTfBrg",
+     "name": "Los Bukis"
+    }
+   ],
+   "duration": "3:40",
+   "resultType": "song",
+   "title": "Tu Cárcel",
+   "videoId": "Dfp2t9-U8fY",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_drDbnLOypTi",
+    "name": "No Caminho do Milagre - Ao Vivo"
+   },
+   "artists": [
+    {
+     "id": "UCN4QgEUYyQ_DedQ91pBSiYg",
+     "name": "Davi Sacer"
+    }
+   ],
+   "duration": "4:18",
+   "resultType": "song",
+   "title": "Marca da Promessa",
+   "videoId": "4J8ife09rMo",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_PkxKe404ID4",
+    "name": "The Greatest Hits Collection"
+   },
+   "artists": [
+    {
+     "id": "UC9KL_2sn3_nuCB0l0w8jV5A",
+     "name": "Alan Jackson"
+    }
+   ],
+   "duration": "3:52",
+   "resultType": "song",
+   "title": "I'll Try",
+   "videoId": "EybcmW71qpg",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_sPqW56t7a6A",
+    "name": "Laura Pausini: 25 Aniversario (Spanish Version)"
+   },
+   "artists": [
+    {
+     "id": "UCntqFi4oxous_4tFoNWTfVQ",
+     "name": "Laura Pausini"
+    }
+   ],
+   "duration": "4:00",
+   "resultType": "song",
+   "title": "La soledad",
+   "videoId": "BcJJsZ6Uwl8",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_Jo8o2lDbn5P",
+    "name": "Pense Com O Coração"
+   },
+   "artists": [
+    {
+     "id": "UCf-Jk9E74XXK2doDsKtp0Gw",
+     "name": "Cleiton & Camargo"
+    }
+   ],
+   "duration": "4:31",
+   "resultType": "song",
+   "title": "Quando Um Grande Amor Se Faz",
+   "videoId": "cYIJx4dhmtE",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_RXqQWqRokkm",
+    "name": "Luz Do Desejo"
+   },
+   "artists": [
+    {
+     "id": "UCZiDcLKIPsFnza9er0SQPfA",
+     "name": "Exaltasamba"
+    }
+   ],
+   "duration": "3:40",
+   "resultType": "song",
+   "title": "Telegrama",
+   "videoId": "qbcdz-chTz4",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_9sJyLxgw0QA",
+    "name": "Hounds Of Love"
+   },
+   "artists": [
+    {
+     "id": "UCvwgfsD0OaWx0HJRExrE6uQ",
+     "name": "Kate Bush"
+    }
+   ],
+   "duration": "4:59",
+   "resultType": "song",
+   "title": "Running Up That Hill (A Deal With God)",
+   "videoId": "D1Fw6CbGAX4",
+   "videoType": "MUSIC_VIDEO_TYPE_ATV",
+   "year": null
+  },
+  {
+   "album": {
+    "id": "MPREb_Ah65sF39JH4",
+    "name": "Zezé Di Camargo & Luciano 2003"
+   },
+   "artists": [
+    {
+     "id": "UCFDwz2_-kmt3V_SGiDU7Wuw",
+     "name": "Zezé Di Camargo & Luciano"
+    }
+   ],
+   "duration": "3:50",
+   "resultType": "song",
+   "title": "Pra Mudar a Minha Vida",
+   "videoId": "J0Ocv8s3UOE",
    "videoType": "MUSIC_VIDEO_TYPE_ATV",
    "year": null
   }
