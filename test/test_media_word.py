@@ -62,6 +62,8 @@ class TestMediaWord(unittest.TestCase):
             ("pt-PT", "a rádio", {None}),
             ("pt-PT", "a rádio comercial", {"a rádio comercial", "comercial"}),
             ("it-IT", "la radio", {None}),
+            ("nl-NL", "de radio", {None}),
+            ("de-DE", "das radio", {None}),
             ("it-IT", "la la la", {"la la la"}),
         ]:
             with self.subTest(phrase):
@@ -92,6 +94,10 @@ class TestMediaWord(unittest.TestCase):
         for lang, phrase, asked in [
             ("en-US", "a movie", []), ("en-US", "an audiobook", []), ("en-US", "a podcast", []),
             ("en-US", "a game", []), ("en-US", "", [None]),
+            ("fr-FR", "un film", []), ("nl-NL", "een film", []), ("pt-PT", "um filme", []),
+            ("de-DE", "einen film", []), ("it-IT", "un film", []), ("es-ES", "una película", []),
+            ("ca-ES", "una pel·lícula", []), ("fr-FR", "un film de guerre", ["un film de guerre"]),
+            ("fr-FR", "la vie en rose", ["la vie en rose"]), ("it-IT", "la la la", ["la la la"]),
         ]:
             with self.subTest(phrase):
                 provider = Stations()

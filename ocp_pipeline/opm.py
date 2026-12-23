@@ -1399,7 +1399,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         return cls._voc_cache[lang]
 
     def _is_bare_media_request(self, phrase: str, lang: str,
-                               media_type: MediaType = MediaType.GENERIC) -> bool:
+                               media_type: MediaType = MediaType.GENERIC,
+                               articles: bool = False) -> bool:
         """True when ``phrase`` names a media type and nothing else.
 
         "play some music" asks for music, it does not ask for a track called
@@ -1413,21 +1414,22 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
         For radio and news the articles go too: a station or a feed answers a
         request without a title. For the other types they stay, because a music
-        service answers "une chanson" and has no answer without a title.
+        service answers "une chanson" and has no answer without a title. With
+        ``articles`` they go for every type.
         """
         phrase = (phrase or "").strip()
         if not phrase:
             return True
         # strip_samples anchors on whole words and removes the longest sample
         # first, so "music" inside "music box" is not taken on its own
-        if media_type not in MEDIA_WORD_FILES:
+        if not articles and media_type not in MEDIA_WORD_FILES:
             return not strip_samples(phrase, self._voc_words(lang)).strip()
         phrase = normalize_for_match(phrase)  # the lists have "radio", not "rádio"
         rest = strip_samples(phrase, [normalize_for_match(w) for w in self._voc_words(lang)])
         if rest == phrase:
             return False  # no media word: "la la la" is a title
-        articles = _locale_words(LOCALE_DIR, "put_link.voc", lang)
-        return not strip_samples(rest, [normalize_for_match(w) for w in articles]).strip()
+        links = _locale_words(LOCALE_DIR, "put_link.voc", lang)
+        return not strip_samples(rest, [normalize_for_match(w) for w in links]).strip()
 
     @staticmethod
     def _without_media_word(phrase: str, media_type: MediaType, lang: str) -> str:
@@ -1594,7 +1596,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         # type and the free-text query via the local bridge.
         # (signals, points taken off its results)
         signals = self._provider_signals(phrase, media_type, lang)
-        if not signals.title and phrase and media_type == MediaType.GENERIC:
+        if phrase and media_type == MediaType.GENERIC and \
+                self._is_bare_media_request(phrase, lang, articles=True):
             # "a movie" without a movie provider: the classifier only knows the
             # types that are served, so ask it about all of them
             wanted, _ = self.classify_media(phrase, lang, valid_labels=list(MediaType))
