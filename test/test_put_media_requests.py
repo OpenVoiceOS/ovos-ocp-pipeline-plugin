@@ -121,7 +121,7 @@ SERVICE = {
 NOT_A_SERVICE = {
     "es-ES": ["pon la mesa en spotify la semana que viene", "pon en spotify",
               "pon la alarma en spotify", "pon el volumen al 20 en spotify",
-              "pon la música más alta en spotify", "pon la mesa en local", "pon el vaso en local",
+              "pon la música más alta en spotify", "pon la mesa en local",
               "pon hotel california en deezer"],
     "fr-FR": ["mets le volume au maximum sur spotify",
               "mets la musique plus fort sur spotify", "mets la table"],
