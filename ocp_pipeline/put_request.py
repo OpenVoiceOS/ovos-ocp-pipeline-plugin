@@ -48,6 +48,21 @@ def starts_with_media_word(phrase: str, lang: str, media_words: List[str]) -> bo
                     phrase) is not None
 
 
+def is_put_control(utterance: str, lang: str, media_words: List[str]) -> bool:
+    """True for "pon la música más alta" and "mets la chanson suivante".
+
+    They change the volume or the track, so they hold nothing to search. A
+    request with any other word is not one of them: "pon la canción la noche
+    anterior" has the title "la noche anterior".
+    """
+    control = _voc_pattern("put_control", lang)
+    phrase = strip_put_verb(utterance, lang)
+    if not control or not phrase or not control.search(phrase):
+        return False
+    rest = control.sub(" ", phrase)
+    return not strip_samples(rest, [*media_words, *_RESOURCES.voc_list("put_link", lang)]).strip()
+
+
 def put_request_media(utterance: str, lang: str,
                       ner: AhocorasickNER) -> Optional[str]:
     """The media that a "put" request names, None without media evidence."""

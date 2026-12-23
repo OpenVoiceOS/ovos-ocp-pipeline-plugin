@@ -117,6 +117,27 @@ TITLES = {
     "fr-FR": {"joue mets de l'huile": "mets de l'huile"},
 }
 
+# the volume and the player are the task of other skills
+CONTROL = {
+    "es-ES": ["pon la música más alta", "pon la música un poco más baja",
+              "pon la canción anterior", "pon la siguiente canción"],
+    "fr-FR": ["mets la musique plus fort", "mets la musique un peu moins fort",
+              "mets la chanson suivante", "mets la musique en pause"],
+    "gl-ES": ["pon a música máis alta", "pon a canción seguinte"],
+    "eu-ES": ["jarri musika ozenago", "jarri hurrengo abestia"],
+    "ca-ES": ["posa la música més alta", "posa la cançó següent"],
+    "it-IT": ["metti la musica più alta", "metti la canzone precedente"],
+    "pt-PT": ["põe a música mais alta", "põe a música seguinte"],
+    "pt-BR": ["coloca a música mais baixa", "coloca a próxima música"],
+}
+
+# request -> text to search: a control word is only a part of the name
+NOT_CONTROL = {
+    "es-ES": {"pon más música": "pon más música",
+              "pon la canción la noche anterior": "la canción la noche anterior"},
+    "fr-FR": {"mets la chanson plus fort que tout": "la chanson plus fort que tout"},
+}
+
 NOT_MEDIA = {
     "it-IT": ["metti il volume a venti", "metti la luminosità a 50",
               "metti la cucina a 22 gradi", "mettimi un timer di 1 ora",
@@ -261,6 +282,19 @@ class TestPutMediaRequests(unittest.TestCase):
 
     def test_the_verb_before_a_media_word_is_not_search_text(self):
         self._assert_searches(MEDIA_WORD)
+
+    def test_a_request_for_the_volume_or_another_track_is_not_media(self):
+        for names in (AhocorasickNER(), _registered_names()):
+            self.ocp.ner = names
+            for lang, rows in CONTROL.items():
+                for utterance in rows:
+                    with self.subTest(lang=lang, utterance=utterance,
+                                      names=len(names.automaton)):
+                        self.assertIsNone(self._match(utterance, lang) or
+                                          self.ocp.match_low([utterance], lang))
+
+    def test_a_control_word_in_a_name_is_searched(self):
+        self._assert_searches(NOT_CONTROL)
 
     def test_a_title_stays_whole(self):
         for lang, rows in TITLES.items():

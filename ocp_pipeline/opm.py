@@ -27,7 +27,7 @@ from ovos_utils.xdg_utils import xdg_data_home
 from ovos_config.meta import get_xdg_base
 from ahocorasick_ner import AhocorasickNER
 from ocp_pipeline.legacy import LegacyCommonPlay
-from ocp_pipeline.put_request import put_request_media, starts_with_media_word, strip_put_verb
+from ocp_pipeline.put_request import is_put_control, put_request_media, starts_with_media_word, strip_put_verb
 from ocp_pipeline.context_classify import (
     ContextAwareClassifier,
     build_ner_list,
@@ -611,6 +611,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         lang = standardize_lang(lang)
 
         utterance = utterances[0].lower()
+        if is_put_control(utterance, lang, self._voc_words(lang)):
+            return None
         # "metti i queen" carries no media word, only a known name
         put_media = None if self._is_other_sound(utterance, lang) else \
             put_request_media(utterance, lang, self.ner)
@@ -666,6 +668,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             return None
 
         lang = standardize_lang(lang)
+        if is_put_control(utterance, lang, self._voc_words(lang)):
+            return None
 
         # content filter: blocked content (adult by default) never routes
         blocked, reason = self.is_blocked_content(utterance, lang)
