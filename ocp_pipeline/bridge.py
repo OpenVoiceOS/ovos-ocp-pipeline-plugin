@@ -208,6 +208,20 @@ def fallback_confidence(release: "Release",
         score = (score + a_score) / 2
     return max(0.0, min(1.0, score))
 
+# scores for "play the radio" and "play the news": there is no name to compare,
+# so the kind of programme decides. 0.5 is the default min_score of the pipeline.
+UNNAMED_RADIO = 0.6
+UNNAMED_OTHER_KIND = 0.5
+
+
+def unnamed_confidence(release: "Release", media_type: OCPMediaType, conf: float) -> float:
+    """``conf`` for a radio or news request without a name: the kind asked for ranks first."""
+    is_news = release.work.programme_format == ProgrammeFormat.NEWS
+    if is_news != (media_type == OCPMediaType.NEWS):
+        return min(conf, UNNAMED_OTHER_KIND)
+    return conf if is_news else max(conf, UNNAMED_RADIO)
+
+
 def release_to_ocp_result(release: "Release", provider_id: str,
                           media_type: Optional[OCPMediaType] = None,
                           signals: Optional["Signals"] = None) -> dict:
@@ -243,6 +257,9 @@ def release_to_ocp_result(release: "Release", provider_id: str,
     conf = release.match_confidence or 0.0
     if not conf:
         conf = fallback_confidence(release, signals)
+    if signals is not None and not signals.title and \
+            media_type in (OCPMediaType.RADIO, OCPMediaType.NEWS):
+        conf = unnamed_confidence(release, media_type, conf)
     match_conf = int(round(max(0.0, min(1.0, conf)) * 100))
 
     return {

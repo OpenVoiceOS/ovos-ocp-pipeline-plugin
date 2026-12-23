@@ -6,7 +6,7 @@ from mediavocab.taxonomy import ProgrammeFormat
 from ovos_utils.fakebus import FakeBus
 from ovos_utils.ocp import MediaType
 
-from ocp_pipeline.bridge import media_type_to_signals
+from ocp_pipeline.bridge import media_type_to_signals, release_to_ocp_result
 from ocp_pipeline.opm import SHORT_PHRASE_PENALTY, OCPPipelineMatcher
 
 
@@ -84,6 +84,21 @@ class TestMediaWord(unittest.TestCase):
                                 uri="http://tsf", match_confidence=len("tsf jazz") / len(signals.title))]
         self.assertEqual(search("tsf jazz radio", MediaType.RADIO, "en-US", Fuzzy()),
                          {"TSF Jazz": 100 - SHORT_PHRASE_PENALTY})
+
+    def test_an_unnamed_request_gets_the_kind_asked_for(self):
+        def result(media_type, programme_format, confidence):
+            release = Release(work=Work(title="x", media_type=MVMediaType.RADIO,
+                                        programme_format=programme_format),
+                              uri="http://x", match_confidence=confidence)
+            return release_to_ocp_result(release, "p", media_type=media_type,
+                                         signals=media_type_to_signals(media_type, ""))["match_confidence"]
+        news = ProgrammeFormat.NEWS
+        # "play the radio": any station, also one without a score, beats any news feed
+        self.assertEqual([result(MediaType.RADIO, None, c) for c in (0.0, 0.5, 1.0)], [60, 60, 100])
+        self.assertEqual([result(MediaType.RADIO, news, c) for c in (0.5, 0.7)], [50, 50])
+        # "play the news": a news feed beats any other station
+        self.assertEqual([result(MediaType.NEWS, None, c) for c in (0.0, 0.6, 1.0)], [0, 50, 50])
+        self.assertEqual([result(MediaType.NEWS, news, c) for c in (0.55, 0.7)], [55, 70])
 
     def test_only_news_has_the_news_format(self):
         news = media_type_to_signals(MediaType.NEWS, "npr")
