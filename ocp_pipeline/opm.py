@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from os.path import join, dirname, isdir
 from threading import RLock
-from typing import Tuple, Optional, Dict, List, Union, Any
+from typing import Tuple, Optional, Dict, List, Union, Any, Set
 
 from ovos_bus_client.apis.ocp import ClassicAudioServiceInterface
 from ovos_bus_client.apis.ocp import OCPInterface, OCPQuery
@@ -166,6 +166,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
         self.search_lock = RLock()
         self.ocp_sessions = {}  # session_id: PlaybackCapabilities
+        self._silent_players: Set[str] = set()  # sessions whose player does not list its backends
 
         self.skill_aliases = {
             # "skill_id": ["names"]
@@ -233,6 +234,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         self.add_event("ovos.common_play.play_search", self.handle_play_search)
         self.add_event('ovos.common_play.status.response', self.handle_player_state_update)
         self.add_event('ovos.common_play.track.state', self.handle_track_state_update)
+        self.add_event("ovos.common_play.list_backends.response", self._handle_player_backends)
+        self.add_event("ovos.common_play.SEI.get.response", self._handle_player_extractors)
 
         self.add_event('ovos.common_play.register_keyword', self.handle_skill_keyword_register)
         self.add_event('ovos.common_play.deregister_keyword', self.handle_skill_keyword_deregister)
@@ -1192,6 +1195,41 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         return False
 
     # search
+    def _handle_player_backends(self, message: Message):
+        # also an answer that came too late
+        self._silent_players.discard(SessionManager.get(message).session_id)
+
+    def _handle_player_extractors(self, message: Message):
+        # ovos-media sends this when it starts
+        self._silent_players.clear()
+
+    def _audio_schemes(self, player: OCPPlayerProxy, message: Optional[Message] = None,
+                       timeout=1) -> Set[str]:
+        """The address schemes ("spotify") that the audio backends of the player accept.
+
+        The answer is not kept: a backend for a remote device reports no scheme
+        while that is offline, and no message tells it. A player that does not
+        answer is not asked again before it starts or answers late.
+        """
+        if player.session_id in self._silent_players:
+            return set()
+        backends = {}
+        ev = threading.Event()
+
+        def handle_m(m):
+            if SessionManager.get(m).session_id == player.session_id:
+                backends.update(m.data)
+                ev.set()
+
+        self.bus.on("ovos.common_play.list_backends.response", handle_m)
+        message = message or dig_for_message() or Message("")
+        self.bus.emit(message.forward("ovos.common_play.list_backends"))
+        if not ev.wait(timeout):
+            self._silent_players.add(player.session_id)
+            LOG.warning(f"The player did not list its backends in {timeout} seconds")
+        self.bus.remove("ovos.common_play.list_backends.response", handle_m)
+        return {scheme for info in backends.values() for scheme in info["supported_uris"]}
+
     def _player_sync(self, player: OCPPlayerProxy, message: Optional[Message] = None, timeout=1) -> OCPPlayerProxy:
 
         if not self.config.get("legacy"):  # force legacy audio in config
@@ -1283,6 +1321,10 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             # TODO - also check inside playlists
             bad_seis = [r for r in results if isinstance(r, MediaEntry) and
                         not any(r.uri.startswith(sei) for sei in valid_starts)]
+            if player.ocp_available and any(r.playback == PlaybackType.AUDIO for r in bad_seis):
+                schemes = self._audio_schemes(player, message)
+                bad_seis = [r for r in bad_seis if r.playback != PlaybackType.AUDIO or
+                            r.uri.split(":")[0] not in schemes]
 
             results = [r for r in results if r not in bad_seis]
             plugs = set([s.uri.split('//')[0] for s in bad_seis if '//' in s.uri])
