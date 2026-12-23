@@ -134,6 +134,8 @@ To turn the in-process search off altogether and go back to bus skills alone, se
 
 Both searches run for every query that does not name a specific skill, and they run at the same time, so a search costs the slower of the two rather than both added together. Their results are pooled and ranked together. A provider answer never displaces a skill answer: the only thing dropped is a provider entry pointing at a URI a skill already offered.
 
+For a radio or news request, a provider is also asked without the media word at the start or end of the phrase: "TSF Jazz radio" is searched as "TSF Jazz radio" and as "TSF Jazz". A result of the full phrase ranks above an equal result of the short one, so "Radio Paradise" stays the first choice for that name. The words come from the keyword files of the media classifier, in the language of the request.
+
 A provider may declare the media types it serves. When a request names a type, only the providers that claim that type are asked, and a provider that claims nothing is asked but ranked last: its answer plays when nothing else answered, and never wins against a provider or skill that claims the type. A request that names no type asks everything and ranks everything on merit.
 
 ## Related projects

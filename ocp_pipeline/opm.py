@@ -4,6 +4,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError, as_completed
 from urllib.parse import urlsplit, urlunsplit
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from os.path import join, dirname, isdir
 from threading import RLock
@@ -18,7 +19,7 @@ from ovos_config import Configuration
 from ovos_plugin_manager.ocp import available_extractors
 from ovos_plugin_manager.templates.pipeline import IntentHandlerMatch, ConfidenceMatcherPipeline, PipelinePlugin
 from ovos_spec_tools import standardize_lang, closest_lang, voc_match
-from ovos_spec_tools.resources import read_resource_file, strip_samples
+from ovos_spec_tools.resources import normalize_for_match, read_resource_file, strip_samples
 from ovos_utils.log import LOG, deprecated, log_deprecation
 from ovos_utils.fakebus import FakeBus
 from ovos_utils.ocp import MediaType, PlaybackType, PlaybackMode, PlayerState, OCP_ID, \
@@ -56,10 +57,47 @@ MAX_PROVIDER_RESULTS = 50
 # below the floor instead (see `_demote_undeclared_providers`).
 UNDECLARED_PROVIDER_MAX_CONFIDENCE = 50
 
+# the classifier's keyword files with the words that only say what is wanted
+# ("tsf jazz radio"), for the media types whose names seldom contain them
+MEDIA_WORD_FILES = {MediaType.RADIO: "RadioKeyword.voc",
+                    MediaType.NEWS: "NewsKeyword.voc"}
+
+# taken off a result that was found without the media word: the same match for
+# the full phrase ("radio paradise") ranks above it ("paradise")
+SHORT_PHRASE_PENALTY = 5
+
+
+@lru_cache(maxsize=None)
+def _locale_words(root: str, filename: str, lang: str) -> List[str]:
+    """The words of one ``.voc`` file for ``lang``, or none without the file."""
+    match = closest_lang(lang, [d for d in os.listdir(root) if isdir(join(root, d))])
+    path = Path(root, match or "", filename)
+    return read_resource_file(path) if match and path.is_file() else []
+
+
+def _strip_edges(phrase: str, samples: List[str]) -> str:
+    """``phrase`` without any of ``samples`` at its start and at its end."""
+    words = phrase.split()
+    plain = [normalize_for_match(w) for w in words]
+    samples = sorted((normalize_for_match(x).split() for x in samples), key=len, reverse=True)
+    start, end = 0, len(words)
+    while start < end:
+        for sample in samples:
+            n = len(sample)
+            if n and plain[start:end][:n] == sample:
+                start += n
+                break
+            if n and plain[start:end][-n:] == sample:
+                end -= n
+                break
+        else:
+            break
+    return " ".join(words[start:end])
+
 
 def _error_text(error: Exception) -> str:
     """Class and first line of ``error``, cut before a URL: a query can hold an API key."""
-    message = (str(error).splitlines() or [""])[0]
+    message = (str(error).splitlines() or [""])[0][:200]  # the pattern is slow on a long word
     message = re.split(r"\S*(?:://|\burl:|\?\S*=)", message, maxsplit=1)[0]
     return f"{type(error).__name__}: {message}".rstrip(" :")
 
@@ -1308,7 +1346,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         cls._voc_cache[lang] = sorted(words, key=len, reverse=True)
         return cls._voc_cache[lang]
 
-    def _is_bare_media_request(self, phrase: str, lang: str) -> bool:
+    def _is_bare_media_request(self, phrase: str, lang: str,
+                               media_type: MediaType = MediaType.GENERIC) -> bool:
         """True when ``phrase`` names a media type and nothing else.
 
         "play some music" asks for music, it does not ask for a track called
@@ -1319,18 +1358,46 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         and fillers this plugin ships for the language, with the spec tools'
         whole-word stripper, and see if anything is left. A real title always
         leaves a remainder.
+
+        For radio and news the articles go too: a station or a feed answers a
+        request without a title. For the other types they stay, because a music
+        service answers "une chanson" and has no answer without a title.
         """
         phrase = (phrase or "").strip()
         if not phrase:
             return True
         # strip_samples anchors on whole words and removes the longest sample
         # first, so "music" inside "music box" is not taken on its own
-        return not strip_samples(phrase, self._voc_words(lang)).strip()
+        if media_type not in MEDIA_WORD_FILES:
+            return not strip_samples(phrase, self._voc_words(lang)).strip()
+        phrase = normalize_for_match(phrase)  # the lists have "radio", not "rádio"
+        rest = strip_samples(phrase, [normalize_for_match(w) for w in self._voc_words(lang)])
+        if rest == phrase:
+            return False  # no media word: "la la la" is a title
+        articles = _locale_words(LOCALE_DIR, "put_link.voc", lang)
+        return not strip_samples(rest, [normalize_for_match(w) for w in articles]).strip()
+
+    @staticmethod
+    def _without_media_word(phrase: str, media_type: MediaType, lang: str) -> str:
+        """``phrase`` without the media word at its start or end: "tsf jazz radio" -> "tsf jazz".
+
+        Empty when there is no such word, or nothing else.
+        """
+        if media_type not in MEDIA_WORD_FILES:
+            return ""
+        from ovos_media_classifier.keyword import _LOCALE_DIR as CLF_LOCALE_DIR
+        # only some languages have a Filler.voc; put_link.voc has the articles
+        fillers = [*_locale_words(LOCALE_DIR, "Filler.voc", lang),
+                   *_locale_words(LOCALE_DIR, "put_link.voc", lang)]
+        words = _locale_words(CLF_LOCALE_DIR, MEDIA_WORD_FILES[media_type], lang)
+        phrase = _strip_edges(phrase or "", fillers)
+        short = _strip_edges(phrase, words)
+        return "" if short == phrase else _strip_edges(short, fillers)
 
     def _provider_signals(self, phrase: str, media_type: MediaType,
                           lang: str):
         """Provider-ready query ``Signals`` for a classified request."""
-        title = "" if self._is_bare_media_request(phrase, lang) else phrase
+        title = "" if self._is_bare_media_request(phrase, lang, media_type) else phrase
         if not title and phrase:
             LOG.debug(f"'{phrase}' is a bare {media_type} request, asking "
                       f"MediaProviders to browse instead of match a title")
@@ -1473,26 +1540,44 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
         # Build a minimal provider-ready Signals from the classified media
         # type and the free-text query via the local bridge.
+        # (signals, points taken off its results)
         signals = self._provider_signals(phrase, media_type, lang)
+        if not signals.title and phrase and media_type == MediaType.GENERIC:
+            # "a movie" without a movie provider: the classifier only knows the
+            # types that are served, so ask it about all of them
+            wanted, _ = self.classify_media(phrase, lang, valid_labels=list(MediaType))
+            if wanted != MediaType.GENERIC:
+                LOG.debug(f"no MediaProvider serves {wanted}")
+                return []
+        searches = [(signals, 0)]
+        short = self._without_media_word(phrase, media_type, lang)
+        if short:
+            searches.append((media_type_to_signals(media_type, short), SHORT_PHRASE_PENALTY))
         context = self._build_query_context(lang, message=message)
 
         LOG.debug(f"dispatching to {len(targets)} MediaProviders: {list(targets)}")
         max_timeout = self.config.get("max_timeout", 15)
 
         results: RawResultsList = []
-        executor = ThreadPoolExecutor(max_workers=len(targets))
+        short_results: RawResultsList = []
+        failed = set()  # a provider that fails in both searches is logged once
+        executor = ThreadPoolExecutor(max_workers=len(targets) * len(searches))
         try:
             futures = {
-                executor.submit(p.search, signals, lang=lang, **context): name
+                executor.submit(p.search, signals, lang=lang, **context):
+                    (name, signals, penalty)
                 for name, p in targets.items()
+                for signals, penalty in searches
             }
             try:
                 for fut in as_completed(futures, timeout=max_timeout):
-                    name = futures[fut]
+                    name, signals, penalty = futures[fut]
                     try:
                         releases = list(fut.result() or [])
                     except Exception as e:
-                        LOG.error(f"MediaProvider '{name}' search failed: {_error_text(e)}")
+                        if name not in failed:
+                            LOG.error(f"MediaProvider '{name}' search failed: {_error_text(e)}")
+                        failed.add(name)
                         continue
                     if len(releases) > MAX_PROVIDER_RESULTS:
                         LOG.debug(f"MediaProvider '{name}' returned "
@@ -1505,13 +1590,16 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                             # not the fold of the Release's own -- the fold is
                             # not injective (NEWS -> RADIO -> RADIO) and
                             # filter_results would drop the result.
-                            results.append(release_to_ocp_result(
+                            result = release_to_ocp_result(
                                 release, name, media_type=media_type,
-                                signals=signals))
+                                signals=signals)
+                            result["match_confidence"] = max(
+                                0, result["match_confidence"] - penalty)
+                            (short_results if penalty else results).append(result)
                         except Exception:
                             LOG.exception(f"failed to bridge result from '{name}'")
             except FuturesTimeoutError:
-                pending = [n for f, n in futures.items() if not f.done()]
+                pending = sorted({n for f, (n, _, _) in futures.items() if not f.done()})
                 LOG.warning(f"MediaProvider search timed out after "
                             f"{max_timeout}s, dropping: {pending}")
         finally:
@@ -1519,6 +1607,16 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             # thread, which would re-introduce the very stall the timeout
             # exists to prevent.
             executor.shutdown(wait=False, cancel_futures=True)
+
+        # both searches can find the same stream: it keeps the better score
+        found = {(r["skill_id"], r["uri"]): r for r in results}
+        for r in short_results:
+            twin = found.get((r["skill_id"], r["uri"]))
+            if twin is None:
+                results.append(r)
+            else:
+                twin["match_confidence"] = max(twin["match_confidence"],
+                                               r["match_confidence"])
         LOG.debug(f"MediaProviders returned {len(results)} results")
         return results
 

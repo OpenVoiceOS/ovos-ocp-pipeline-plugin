@@ -25,6 +25,7 @@ import mediavocab
 from mediavocab import MediaType as MVMediaType
 from mediavocab import Release, Signals
 from mediavocab.taxonomy import PlaybackType as MVPlaybackType
+from mediavocab.taxonomy import ProgrammeFormat
 
 # ovos_utils.ocp.MediaType -> mediavocab.MediaType, best-effort. mediavocab
 # is a coarser/cleaner taxonomy, so several legacy buckets fold onto a
@@ -143,7 +144,8 @@ def media_type_to_signals(media_type: OCPMediaType, query: str,
     query.
 
     ``GENERIC`` (and anything with no mediavocab equivalent) stays
-    typeless so providers self-select via their own routing.
+    typeless so providers self-select via their own routing. NEWS and RADIO
+    are both the medium RADIO; the programme format tells them apart.
     """
     kwargs = {"title": query or None}
     if artist:
@@ -152,6 +154,8 @@ def media_type_to_signals(media_type: OCPMediaType, query: str,
     if mv_type is not None:
         kwargs["medium"] = mv_type
         kwargs["playback_type"] = mediavocab.infer_playback_type(mv_type)
+    if media_type == OCPMediaType.NEWS:
+        kwargs["programme_format"] = ProgrammeFormat.NEWS
     return Signals.as_query(**kwargs)
 
 def _first_credit_name(release: "Release") -> str:
@@ -204,6 +208,20 @@ def fallback_confidence(release: "Release",
         score = (score + a_score) / 2
     return max(0.0, min(1.0, score))
 
+# scores for "play the radio" and "play the news": there is no name to compare,
+# so the kind of programme decides. 0.5 is the default min_score of the pipeline.
+UNNAMED_RADIO = 0.6
+UNNAMED_OTHER_KIND = 0.5
+
+
+def unnamed_confidence(release: "Release", media_type: OCPMediaType, conf: float) -> float:
+    """``conf`` for a radio or news request without a name: the kind asked for ranks first."""
+    is_news = release.work.programme_format == ProgrammeFormat.NEWS
+    if is_news != (media_type == OCPMediaType.NEWS):
+        return min(conf, UNNAMED_OTHER_KIND)
+    return conf if is_news else max(conf, UNNAMED_RADIO)
+
+
 def release_to_ocp_result(release: "Release", provider_id: str,
                           media_type: Optional[OCPMediaType] = None,
                           signals: Optional["Signals"] = None) -> dict:
@@ -239,6 +257,9 @@ def release_to_ocp_result(release: "Release", provider_id: str,
     conf = release.match_confidence or 0.0
     if not conf:
         conf = fallback_confidence(release, signals)
+    if signals is not None and not signals.title and \
+            media_type in (OCPMediaType.RADIO, OCPMediaType.NEWS):
+        conf = unnamed_confidence(release, media_type, conf)
     match_conf = int(round(max(0.0, min(1.0, conf)) * 100))
 
     return {
