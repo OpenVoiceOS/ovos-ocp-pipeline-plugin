@@ -150,15 +150,14 @@ TITLES = {
 
 # the volume and the player are the task of other skills
 CONTROL = {
-    "es-ES": ["pon la música al máximo", "pon la música a tope", "pon la música mas alta", "pon la música en silencio",
+    "es-ES": ["pon la música al máximo", "pon la música a tope", "pon la música mas alta",
               "pon la música más alta", "pon la música un poco más baja",
               "pon la canción anterior", "pon la siguiente canción"],
     "fr-FR": ["mets la musique au maximum", "mets la musique en sourdine",
               "mets la musique plus fort", "mets la musique un peu moins fort",
               "mets la chanson suivante", "mets la musique en pause"],
     "gl-ES": ["pon a música máis alta", "pon a canción seguinte"],
-    "eu-ES": ["jarri musika pausan",
-              "jarri musika ozenago", "jarri hurrengo abestia"],
+    "eu-ES": ["jarri musika ozenago", "jarri hurrengo abestia"],
     "ca-ES": ["posa la música més alta", "posa la cançó següent"],
     "it-IT": ["metti la musica più alta", "metti la canzone precedente"],
     "pt-PT": ["põe a música mais alta", "põe a música seguinte"],
