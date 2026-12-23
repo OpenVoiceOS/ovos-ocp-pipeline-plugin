@@ -1,6 +1,6 @@
 """A "put" request is a play request only when something in it names media.
 
-"metti", "posa", "põe" and "coloca" also set lights, alarms, timers and the
+"metti", "posa", "põe", "coloca", "pon", "mets" and "jarri" also set lights, alarms, timers and the
 volume, so the bare verb is not a play template. The medium stage accepts the
 verb with a name that a skill registered, with a genre, or in a "put to play"
 construction, and it keeps titles that contain the verb whole.
@@ -20,7 +20,8 @@ REGISTERED = {
                   "Diguem no", "Boig per tu", "Barco negro"],
     "artist_name": ["Queen", "Andrea Bocelli", "Lucio Battisti", "Raimon",
                     "Lluís Llach", "Els Pets", "Madredeus", "Mariza",
-                    "Tom Jobim"],
+                    "Tom Jobim", "Shakira", "Édith Piaf", "Luar na Lubre",
+                    "Berri Txarrak"],
     "radio_station": ["Antena 3", "Catalunya Ràdio"],
 }
 
@@ -46,6 +47,14 @@ KNOWN_NAME = {
               "põe os madredeus": "madredeus",
               "põe a antena 3": "antena 3"},
     "pt-BR": {"bota tom jobim": "tom jobim"},
+    "es-ES": {"pon shakira": "shakira",
+              "ponme algo de shakira": "shakira",
+              "puedes poner a shakira": "shakira"},
+    "fr-FR": {"mets édith piaf": "édith piaf",
+              "mets-moi un peu d'édith piaf": "édith piaf",
+              "tu peux mettre édith piaf": "édith piaf"},
+    "gl-ES": {"pon luar na lubre": "luar na lubre"},
+    "eu-ES": {"jarri berri txarrak": "berri txarrak"},
 }
 
 # request -> registered name, text to search: the name is only a part of a
@@ -84,6 +93,15 @@ MEDIA_WORD = {
               "põe as notícias": "as notícias"},
     "pt-BR": {"coloca uma música": "uma música",
               "põe um filme": "um filme"},
+    "es-ES": {"pon radio marca": "radio marca",
+              "pon la radio cadena ser": "la radio cadena ser",
+              "pon música de shakira": "música de shakira",
+              "ponme una canción": "una canción"},
+    "fr-FR": {"mets radio classique": "radio classique",
+              "mets la radio fip": "la radio fip",
+              "mets-moi une chanson": "une chanson"},
+    "gl-ES": {"pon a radio galega": "a radio galega"},
+    "eu-ES": {"jarri musika": "musika"},
 }
 
 # request -> a title that the search text must not cut
@@ -95,6 +113,8 @@ TITLES = {
               "podem escoltar boig per tu": "boig per tu"},
     "pt-PT": {"toca põe-te a pau": "põe-te a pau"},
     "pt-BR": {"toque põe a cara no sol": "põe a cara no sol"},
+    "es-ES": {"reproducir ponte en mi lugar": "ponte en mi lugar"},
+    "fr-FR": {"joue mets de l'huile": "mets de l'huile"},
 }
 
 NOT_MEDIA = {
@@ -139,6 +159,18 @@ NOT_MEDIA = {
               "bota pra tocar o despertador às sete",
               "coloca pra tocar anitta amanhã", "coloca pra tocar outra",
               "coloca pra tocar do começo"],
+    "es-ES": ["pon la luz",
+              "pon una alarma a las 7", "pon un temporizador de 10 minutos",
+              "pon a marta al teléfono", "pon a shakira al teléfono",
+              "pon leche en la lista de la compra", "pon la mesa"],
+    "fr-FR": ["mets la lumière", "mets le volume à 50",
+              "mets une alarme à 7 heures", "mets un minuteur de 10 minutes",
+              "mets édith piaf au téléphone",
+              "mets du lait sur la liste de courses", "mets la table",
+              "mets-toi au travail"],
+    "gl-ES": ["pon a luz", "pon o volume ao 50", "pon unha alarma ás 7"],
+    "eu-ES": ["jarri argia", "jarri bolumena 50ean",
+              "jarri alarma bat"],
 }
 
 

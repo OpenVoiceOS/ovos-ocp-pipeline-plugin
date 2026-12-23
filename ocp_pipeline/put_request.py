@@ -69,7 +69,9 @@ def _known_media(phrase: str, lang: str, ner: AhocorasickNER) -> Optional[str]:
             spans = [(e["start"], e["end"] + 1) for e in ner.tag(phrase)]
         except Exception as e:  # a skill registers names on another thread
             LOG.error(f"failed to extract media entities: ({e})")
-    spans += [m.span() for m in _voc_pattern("music_genre", lang).finditer(phrase)]
+    genre = _voc_pattern("music_genre", lang)
+    if genre:
+        spans += [m.span() for m in genre.finditer(phrase)]
     if not spans:
         return None
     rest = phrase
