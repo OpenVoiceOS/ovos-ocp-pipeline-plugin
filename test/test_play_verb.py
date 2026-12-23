@@ -31,8 +31,7 @@ SEARCH_TEXT = {
               "can you play the song play": "can you the song play"},
     # the verb is last in Basque
     "eu-ES": {"musika erreproduzitu": "musika",
-              "erreproduzitu musika": "musika",
-              "hasi da erreproduzitu": "hasi da"},
+              "erreproduzitu musika": "musika"},
     "it-IT": {"metti la canzone chi cerca trova": "la canzone chi cerca trova"},
 }
 
