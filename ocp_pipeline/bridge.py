@@ -25,6 +25,7 @@ import mediavocab
 from mediavocab import MediaType as MVMediaType
 from mediavocab import Release, Signals
 from mediavocab.taxonomy import PlaybackType as MVPlaybackType
+from mediavocab.taxonomy import ProgrammeFormat
 
 # ovos_utils.ocp.MediaType -> mediavocab.MediaType, best-effort. mediavocab
 # is a coarser/cleaner taxonomy, so several legacy buckets fold onto a
@@ -143,7 +144,8 @@ def media_type_to_signals(media_type: OCPMediaType, query: str,
     query.
 
     ``GENERIC`` (and anything with no mediavocab equivalent) stays
-    typeless so providers self-select via their own routing.
+    typeless so providers self-select via their own routing. NEWS and RADIO
+    are both the medium RADIO; the programme format tells them apart.
     """
     kwargs = {"title": query or None}
     if artist:
@@ -152,6 +154,8 @@ def media_type_to_signals(media_type: OCPMediaType, query: str,
     if mv_type is not None:
         kwargs["medium"] = mv_type
         kwargs["playback_type"] = mediavocab.infer_playback_type(mv_type)
+    if media_type == OCPMediaType.NEWS:
+        kwargs["programme_format"] = ProgrammeFormat.NEWS
     return Signals.as_query(**kwargs)
 
 def _first_credit_name(release: "Release") -> str:
