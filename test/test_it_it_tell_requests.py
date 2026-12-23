@@ -55,26 +55,30 @@ class TestTellRequests(unittest.TestCase):
         # release the skill while the interpreter is still up
         del cls.ocp
 
-    def _match_high(self, utterance):
-        for name, engine in self.engines.items():
-            with self.subTest(utterance=utterance, engine=name), \
-                    patch.dict(OCPPipelineMatcher.intent_matchers, {"it-IT": engine}):
-                yield self.ocp.match_high([utterance], "it-IT")
+    def _match_high(self, utterance, engine):
+        with patch.dict(OCPPipelineMatcher.intent_matchers,
+                        {"it-IT": self.engines[engine]}):
+            return self.ocp.match_high([utterance], "it-IT")
 
     def test_a_request_for_another_skill_is_not_a_play_request(self):
-        for utterance in OTHER_SKILLS:
-            for match in self._match_high(utterance):
-                self.assertIsNone(match)
+        for engine in self.engines:
+            for utterance in OTHER_SKILLS:
+                with self.subTest(utterance=utterance, engine=engine):
+                    self.assertIsNone(self._match_high(utterance, engine))
 
     def test_a_fairy_tale_is_searched_by_its_title(self):
-        for utterance, title in FAIRY_TALES.items():
-            for match in self._match_high(utterance):
-                self.assertEqual(match.match_type, "ocp:play")
-                self.assertEqual(match.match_data["query"], title)
+        for engine in self.engines:
+            for utterance, title in FAIRY_TALES.items():
+                with self.subTest(utterance=utterance, engine=engine):
+                    match = self._match_high(utterance, engine)
+                    self.assertEqual(match.match_type, "ocp:play")
+                    self.assertEqual(match.match_data["query"], title)
 
     def test_the_play_verb_still_matches(self):
-        for match in self._match_high("riproduci bella ciao"):
-            self.assertEqual(match.match_type, "ocp:play")
+        for engine in self.engines:
+            with self.subTest(engine=engine):
+                match = self._match_high("riproduci bella ciao", engine)
+                self.assertEqual(match.match_type, "ocp:play")
 
 
 if __name__ == "__main__":
