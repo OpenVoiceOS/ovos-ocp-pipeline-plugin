@@ -266,7 +266,9 @@ class TestPutMediaRequests(unittest.TestCase):
         matchers = patch.object(OCPPipelineMatcher, "intent_matchers", {})
         matchers.start()
         cls.addClassCleanup(matchers.stop)
-        with patch.object(opm, "Configuration", lambda: config):
+        # no thread that reads the names of the installed providers
+        with patch.object(opm, "Configuration", lambda: config), \
+                patch.object(OCPPipelineMatcher, "_read_known_names"):
             cls.ocp = OCPPipelineMatcher(config={})
         cls.ocp.skill_aliases["test"] = ["Test Skill"]
         cls.ocp.media2skill = {m: ["Test Skill"] for m in MediaType}
