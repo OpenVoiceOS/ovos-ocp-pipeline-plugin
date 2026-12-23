@@ -2013,6 +2013,7 @@ class MycroftCPSLegacyPipeline(PipelinePlugin, OVOSAbstractApplication):
         if not _is_initialised(self):
             return
         self.mycroft_cps.shutdown()
+        self.default_shutdown()  # remove events registered via self.add_event
 
     def default_shutdown(self):
         if not _is_initialised(self):
