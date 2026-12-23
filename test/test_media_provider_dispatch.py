@@ -525,6 +525,22 @@ class TestNamedService(unittest.TestCase):
                 self.assertEqual(self._best(phrase, lang), "spotify")
         self.assertEqual(self._best("wonderwall on music assistant", "en-US"), "music_assistant")
 
+    def test_the_named_provider_wins_with_a_lower_score(self):
+        """Scores of real requests."""
+        for phrase, scores in (("green door by the testers on youtube", {"music_assistant": 86, "youtube": 80}),
+                               ("blue lamp on tunein", {"spotify": 81, "tunein": 77})):
+            named = phrase.split()[-1]
+            providers = {name: _provider(name, releases=[
+                _release("x", MVMediaType.MUSIC, f"https://{name}/1", score / 100)])
+                for name, score in scores.items()}
+            for provider in providers.values():
+                provider.SERVED_MEDIA = {MVMediaType.MUSIC}
+            p = _make_pipeline(media_providers=providers)
+            _wire_search(p, _bus_track("https://skill/1", "x", confidence=40))
+            with self.subTest(phrase=phrase):
+                results = p._search(phrase, MediaType.MUSIC, "en-US", message=_message())
+                self.assertEqual({r["skill_id"] for r in results}, {named})
+
     def test_the_others_answer_when_the_named_provider_has_nothing(self):
         self.assertEqual(self._best("wonderwall on spotify", "en-US", spotify=None), "youtube")
 
