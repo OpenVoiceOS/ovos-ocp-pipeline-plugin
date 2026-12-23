@@ -58,6 +58,8 @@ class TestMediaWord(unittest.TestCase):
         for lang, phrase, titles in [
             ("en-US", "the radio", {None}),
             ("pt-PT", "a rádio", {None}),
+            ("pt-PT", "a música", {None}),
+            ("pt-PT", "a rádio comercial", {"a rádio comercial", "comercial"}),
             ("it-IT", "la radio", {None}),
             ("it-IT", "la la la", {"la la la"}),
         ]:
