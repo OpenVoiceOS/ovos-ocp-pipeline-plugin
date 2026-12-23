@@ -19,7 +19,7 @@ class TestBackendSchemes(unittest.TestCase):
         """The addresses that are left, and how often the player was asked."""
         message = Message("", {}, {"session": {"session_id": "s"}})
         p = OCPPipelineMatcher.__new__(OCPPipelineMatcher)
-        p.bus, p.config = FakeBus(), {}
+        p.bus, p.config, p._silent_players = FakeBus(), {}, set()
         p.get_player = MagicMock(return_value=OCPPlayerProxy(
             session_id="s", available_extractors=["youtube//"], ocp_available=ocp))
         asked = []
@@ -65,6 +65,45 @@ class TestBackendSchemes(unittest.TestCase):
     def test_without_ovos_media_nothing_changes(self):
         kept = self.kept("spotify:track:1", spotify_backend("spotify"), ocp=False)
         self.assertEqual(kept, ([], 0))
+
+
+class TestSilentPlayer(unittest.TestCase):
+    def setUp(self):
+        self.p = p = OCPPipelineMatcher.__new__(OCPPipelineMatcher)
+        p.bus, p._silent_players = FakeBus(), set()
+        p.bus.on("ovos.common_play.list_backends.response", p._handle_player_backends)
+        p.bus.on("ovos.common_play.SEI.get.response", p._handle_player_extractors)
+        self.asked = []
+        p.bus.on("ovos.common_play.list_backends", self.asked.append)
+        self.player = OCPPlayerProxy(session_id="s", available_extractors=[], ocp_available=True)
+
+    def schemes(self):
+        return self.p._audio_schemes(self.player, Message("", {}, {"session": {"session_id": "s"}}),
+                                     timeout=0.05)
+
+    def test_it_is_asked_once(self):
+        self.assertEqual([self.schemes(), self.schemes(), self.schemes()], [set()] * 3)
+        self.assertEqual(len(self.asked), 1)
+
+    def test_it_is_asked_again_after_a_late_answer(self):
+        self.schemes()
+        self.p.bus.emit(self.asked[0].response(spotify_backend("spotify")))
+        self.schemes()
+        self.assertEqual(len(self.asked), 2)
+
+    def test_it_is_asked_again_when_it_starts(self):
+        self.schemes()
+        self.p.bus.emit(Message("ovos.common_play.SEI.get.response", {"SEI": []}))
+        self.schemes()
+        self.assertEqual(len(self.asked), 2)
+
+    def test_a_device_that_goes_offline_is_noticed(self):
+        device = ["spotify"]
+        self.p.bus.on("ovos.common_play.list_backends",
+                      lambda m: self.p.bus.emit(m.response(spotify_backend(*device))))
+        online = self.schemes()
+        device.clear()
+        self.assertEqual((online - self.schemes()), {"spotify"})
 
 
 if __name__ == "__main__":
