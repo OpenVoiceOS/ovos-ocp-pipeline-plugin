@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.7a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.7a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.7a1...1.6.7a2)
+
+**Merged pull requests:**
+
+- test: no provider test reaches a real site through an open connection [\#255](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/255) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.7a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.7a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.6a1...1.6.7a1)
+
 ## [1.6.6a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.6a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.5a1...1.6.6a1)
