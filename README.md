@@ -136,6 +136,8 @@ Both searches run for every query that does not name a specific skill, and they 
 
 For a radio or news request, a provider is also asked without the media word at the start or end of the phrase: "TSF Jazz radio" is searched as "TSF Jazz radio" and as "TSF Jazz". A result of the full phrase ranks above an equal result of the short one, so "Radio Paradise" stays the first choice for that name. The words come from the keyword files of the media classifier, in the language of the request.
 
+When a request names an installed provider at its end, after a preposition ("wonderwall on spotify"), only the results of that provider count, also when another one has a better match. When the named provider has no result, the best result of the others plays, and the user is not told. "local" and "news" do not count as names, because they are ordinary words.
+
 A provider may declare the media types it serves. When a request names a type, only the providers that claim that type are asked, and a provider that claims nothing is asked but ranked last: its answer plays when nothing else answered, and never wins against a provider or skill that claims the type. A request that names no type asks everything and ranks everything on merit.
 
 ## Related projects
