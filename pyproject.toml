@@ -54,6 +54,9 @@ test = [
     "ovos-media-provider-local>=0.0.1a4",
     "ovos-media-provider-news>=0.0.1a4",
     "ovos-media-provider-somafm>=0.0.1a4",
+    # test/test_media_sentences.py runs these with recorded answers
+    "ovos-media-provider-pyradios>=0.0.1a4; python_version >= '3.11'",
+    "ovos-media-provider-youtube-music>=0.0.1a3; python_version >= '3.11'",
     # for asserting emitted results against the media service's own decoder
     "ovos-media>=2.1.1a1",
     # test/test_locale_registration.py registers every shipped locale under

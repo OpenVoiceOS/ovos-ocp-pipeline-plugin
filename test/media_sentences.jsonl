@@ -1,0 +1,63 @@
+{"skill": "somafm", "lang": "en-US", "utterance": "play soma fm", "expect": "", "works": false}
+{"skill": "somafm", "lang": "en-US", "utterance": "play soma fm radio", "expect": "", "works": false}
+{"skill": "somafm", "lang": "en-US", "utterance": "play groove salad on soma fm", "expect": "Groove Salad", "works": false}
+{"skill": "somafm", "lang": "en-US", "utterance": "play the metal detector radio station", "expect": "Metal Detector", "works": false}
+{"skill": "somafm", "lang": "en-US", "utterance": "play secret agent on soma fm", "expect": "Secret Agent", "works": false}
+{"skill": "somafm", "lang": "en-US", "utterance": "play drone zone radio", "expect": "Drone Zone", "works": false}
+{"skill": "somafm", "lang": "pt-PT", "utterance": "toca soma fm", "expect": "", "works": false}
+{"skill": "somafm", "lang": "pt-PT", "utterance": "toca groove salad na soma fm", "expect": "Groove Salad", "works": false}
+{"skill": "somafm", "lang": "es-ES", "utterance": "pon la radio soma fm", "expect": "", "works": false}
+{"skill": "somafm", "lang": "es-ES", "utterance": "pon groove salad en soma fm", "expect": "Groove Salad", "works": false}
+{"skill": "somafm", "lang": "fr-FR", "utterance": "mets la radio soma fm", "expect": "", "works": false}
+{"skill": "somafm", "lang": "fr-FR", "utterance": "joue drone zone sur soma fm", "expect": "Drone Zone", "works": false}
+{"skill": "somafm", "lang": "de-DE", "utterance": "spiele soma fm", "expect": "", "works": false}
+{"skill": "somafm", "lang": "de-DE", "utterance": "spiele groove salad auf soma fm", "expect": "Groove Salad", "works": false}
+{"skill": "pyradios", "lang": "en-US", "utterance": "play tsf jazz radio", "expect": "TSF Jazz", "works": false}
+{"skill": "pyradios", "lang": "en-US", "utterance": "play tsf jazz on pyradios", "expect": "TSF Jazz", "works": false}
+{"skill": "pyradios", "lang": "en-US", "utterance": "play radio paradise", "expect": "Radio Paradise", "works": false}
+{"skill": "pyradios", "lang": "en-US", "utterance": "play kexp radio", "expect": "KEXP", "works": false}
+{"skill": "pyradios", "lang": "en-US", "utterance": "play the classic fm radio station", "expect": "Classic FM", "works": false}
+{"skill": "pyradios", "lang": "en-US", "utterance": "play bbc radio 4", "expect": "BBC Radio 4", "works": false}
+{"skill": "pyradios", "lang": "pt-PT", "utterance": "toca rádio renascença", "expect": "Renascença", "works": false}
+{"skill": "pyradios", "lang": "pt-PT", "utterance": "toca rádio comercial", "expect": "Comercial", "works": false}
+{"skill": "pyradios", "lang": "pt-PT", "utterance": "toca rádio antena 3", "expect": "Antena 3", "works": false}
+{"skill": "pyradios", "lang": "es-ES", "utterance": "pon radio marca", "expect": "Marca", "works": false}
+{"skill": "pyradios", "lang": "es-ES", "utterance": "pon la radio cadena ser", "expect": "SER", "works": false}
+{"skill": "pyradios", "lang": "fr-FR", "utterance": "joue france info radio", "expect": "France Info", "works": false}
+{"skill": "pyradios", "lang": "fr-FR", "utterance": "mets radio classique", "expect": "Classique", "works": false}
+{"skill": "pyradios", "lang": "fr-FR", "utterance": "mets la radio fip", "expect": "FIP", "works": false}
+{"skill": "pyradios", "lang": "de-DE", "utterance": "spiele radio bremen", "expect": "Bremen", "works": false}
+{"skill": "pyradios", "lang": "de-DE", "utterance": "spiele bayern 3 radio", "expect": "Bayern 3", "works": false}
+{"skill": "pyradios", "lang": "de-DE", "utterance": "spiele jazz radio", "expect": "Jazz Radio", "works": false}
+{"skill": "news", "lang": "en-US", "utterance": "play the news", "expect": "NPR", "works": true}
+{"skill": "news", "lang": "en-US", "utterance": "play npr news", "expect": "NPR", "works": true}
+{"skill": "news", "lang": "en-US", "utterance": "play bbc news", "expect": "BBC", "works": false}
+{"skill": "news", "lang": "en-US", "utterance": "play euronews", "expect": "EuroNews", "works": false}
+{"skill": "news", "lang": "en-US", "utterance": "play portuguese news", "expect": "RTP", "works": false}
+{"skill": "news", "lang": "en-US", "utterance": "play news in spanish", "expect": "RNE", "works": false}
+{"skill": "news", "lang": "en-US", "utterance": "play catalan news", "expect": "CCMA", "works": false}
+{"skill": "news", "lang": "en-US", "utterance": "play world news", "expect": "EuroNews", "works": false}
+{"skill": "news", "lang": "pt-PT", "utterance": "toca as notícias", "expect": "RTP", "works": true}
+{"skill": "news", "lang": "pt-PT", "utterance": "toca notícias em espanhol", "expect": "RNE", "works": false}
+{"skill": "news", "lang": "pt-PT", "utterance": "toca notícias internacionais", "expect": "EuroNews", "works": false}
+{"skill": "news", "lang": "es-ES", "utterance": "pon las noticias", "expect": "RNE", "works": true}
+{"skill": "news", "lang": "es-ES", "utterance": "pon noticias en portugués", "expect": "RTP", "works": false}
+{"skill": "news", "lang": "es-ES", "utterance": "pon noticias internacionales", "expect": "EuroNews", "works": false}
+{"skill": "news", "lang": "fr-FR", "utterance": "mets les nouvelles", "expect": "EuroNews", "works": true}
+{"skill": "news", "lang": "fr-FR", "utterance": "mets les nouvelles espagnoles", "expect": "RNE", "works": false}
+{"skill": "news", "lang": "de-DE", "utterance": "spiele die nachrichten", "expect": "", "works": true}
+{"skill": "news", "lang": "de-DE", "utterance": "spiele nachrichten aus portugal", "expect": "RTP", "works": false}
+{"skill": "news", "lang": "de-DE", "utterance": "spiele weltnachrichten", "expect": "EuroNews", "works": false}
+{"skill": "youtube_music", "lang": "en-US", "utterance": "play zz top", "expect": "ZZ Top", "works": false}
+{"skill": "youtube_music", "lang": "en-US", "utterance": "play frank sinatra on youtube music", "expect": "Frank Sinatra", "works": false}
+{"skill": "youtube_music", "lang": "en-US", "utterance": "play bohemian rhapsody by queen", "expect": "Bohemian Rhapsody", "works": true}
+{"skill": "youtube_music", "lang": "en-US", "utterance": "play the album the dark side of the moon", "expect": "Pink Floyd", "works": false}
+{"skill": "youtube_music", "lang": "en-US", "utterance": "play some music by pink floyd", "expect": "Pink Floyd", "works": false}
+{"skill": "youtube_music", "lang": "pt-PT", "utterance": "toca amália rodrigues", "expect": "Amália", "works": false}
+{"skill": "youtube_music", "lang": "pt-PT", "utterance": "toca a música grândola vila morena", "expect": "Grândola", "works": true}
+{"skill": "youtube_music", "lang": "es-ES", "utterance": "pon la canción la bamba", "expect": "Bamba", "works": true}
+{"skill": "youtube_music", "lang": "es-ES", "utterance": "pon música de shakira", "expect": "Shakira", "works": false}
+{"skill": "youtube_music", "lang": "fr-FR", "utterance": "joue la chanson la vie en rose", "expect": "Vie en rose", "works": true}
+{"skill": "youtube_music", "lang": "fr-FR", "utterance": "mets édith piaf", "expect": "Piaf", "works": false}
+{"skill": "youtube_music", "lang": "de-DE", "utterance": "spiele das lied 99 luftballons", "expect": "Luftballons", "works": true}
+{"skill": "youtube_music", "lang": "de-DE", "utterance": "spiele musik von kraftwerk", "expect": "Kraftwerk", "works": true}
