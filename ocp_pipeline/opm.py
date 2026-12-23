@@ -958,16 +958,18 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
     def handle_stop_intent(self, message: Message):
         player = self.get_player(message)
-        if not player.ocp_available:
+        ocp_available = player.ocp_available
+        # stored before the stop is sent: ovos.common_play.stop is also the
+        # stop topic of OCP itself, which calls stop_session again
+        player.player_state = PlayerState.STOPPED
+        player.skill_id = None
+        self.update_player_proxy(player)
+        if not ocp_available:
             LOG.info("Requesting Legacy AudioService to stop")
             self.legacy_api.stop(source_message=message)
         else:
             LOG.info("Requesting OCP to stop")
             self.ocp_api.stop(source_message=message)
-        player = self.get_player(message)
-        player.player_state = PlayerState.STOPPED
-        player.skill_id = None
-        self.update_player_proxy(player)
 
     # the stop pipeline (OVOS-STOP-1): a bare "stop" while OCP plays
     def can_stop(self, message: Message) -> bool:
