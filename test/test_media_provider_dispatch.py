@@ -232,6 +232,7 @@ class TestProviderExceptionIsolation(unittest.TestCase):
             (ValueError("bad reply of /find?key=SECRET"), "ValueError: bad reply of"),
             (ValueError("no result\nhttps://api.x/?key=SECRET"), "ValueError: no result"),
             (KeyError(), "KeyError"),
+            (ValueError("x" * 20000), "ValueError: " + "x" * 200),
         ]:
             with self.subTest(text), patch("ocp_pipeline.opm.LOG") as log:
                 p = _make_pipeline(media_providers={
@@ -240,6 +241,15 @@ class TestProviderExceptionIsolation(unittest.TestCase):
                 log.error.assert_called_once_with(
                     f"MediaProvider 'boom.provider' search failed: {text}")
                 log.exception.assert_not_called()
+
+    def test_a_provider_that_fails_in_both_searches_is_logged_once(self):
+        provider = _provider("boom.provider", raises=RuntimeError("boom"))
+        p = _make_pipeline(media_providers={"boom.provider": provider})
+        with patch("ocp_pipeline.opm.LOG") as log:
+            p._search_providers("tsf jazz radio", MediaType.RADIO, "en-us")
+        self.assertEqual(provider.search.call_count, 2)
+        log.error.assert_called_once_with(
+            "MediaProvider 'boom.provider' search failed: RuntimeError: boom")
 
     def test_an_answer_that_is_no_list_leaves_the_other_results(self):
         bad = MagicMock()
