@@ -37,11 +37,13 @@
     "niet casten naar audio",
     "geen audiospeler",
     "alleen video",
-    "alleen video"
+    "alleen video",
+    "niet naar audio casten"
   ],
   "AudioKeyword.voc": [
     "audio",
-    "geluid"
+    "geluid",
+    "Geluid"
   ],
   "HentaiKeyword.voc": [
     "hentai"
@@ -54,7 +56,8 @@
     "zoek",
     "lees",
     "speel",
-    "start"
+    "start",
+    "(speel | play)"
   ],
   "audio_only.voc": [
     "alleen audio",
@@ -67,14 +70,18 @@
     "nieuws"
   ],
   "GameKeyword.voc": [
-    "spel"
+    "spel",
+    "Spelletje"
   ],
   "ADKeyword.voc": [
     "audiobeschrijving",
-    "filmbeschrijving"
+    "filmbeschrijving",
+    "audio descriptie",
+    "film beschrijving"
   ],
   "TrailerKeyword.voc": [
-    "trailer"
+    "trailer",
+    "Trailer"
   ],
   "MovieKeyword.voc": [
     "film",
@@ -82,7 +89,8 @@
   ],
   "CartoonKeyword.voc": [
     "tekenfilm",
-    "tekenfilms"
+    "tekenfilms",
+    "cartoons"
   ],
   "VideoKeyword.voc": [
     "video"
@@ -103,12 +111,14 @@
   ],
   "BWKeyword.voc": [
     "zwart en wit",
-    "monochroom"
+    "monochroom",
+    "zwart wit"
   ],
   "AdultKeyword.voc": [
     "porno",
     "18 jaar en ouder",
-    "pornografie"
+    "pornografie",
+    "18 plus"
   ],
   "RadioKeyword.voc": [
     "radio",
@@ -116,21 +126,27 @@
   ],
   "AudioDramaKeyword.voc": [
     "drama",
-    "theater"
+    "theater",
+    "Toneel"
   ],
   "Resume.voc": [
     "ga verder",
-    "ga verder"
+    "ga verder",
+    "hervat"
   ],
   "ComicBookKeyword.voc": [
     "geanimeerde strip",
     "strip",
-    "visueel verhaal"
+    "visueel verhaal",
+    "Animatie",
+    "Strip",
+    "plaatjes verhaal"
   ],
   "TVKeyword.voc": [
     "TV",
     "televisie",
-    "zender"
+    "zender",
+    "kanaal"
   ],
   "AnimeKeyword.voc": [
     "anime"
@@ -147,7 +163,10 @@
     "lees",
     "luisterboek",
     "luisterboeken",
-    "vertel"
+    "vertel",
+    "Lees",
+    "audioboek",
+    "audioboeken"
   ],
   "SilentKeyword.voc": [
     "stom"
