@@ -29,7 +29,6 @@ dependencies = [
     "ovos-utils>=0.3.5,<1.0.0",
     "ovos-plugin-manager>=2.8.0a1",
     "ahocorasick-ner>=0.1.1,<1.0.0",
-    "langcodes",
     # 1.13.0a2 is the floor, not 1.5.0a1 or 0.16.1a2: every release before it
     # expands every language in a locale tree when a LocaleResources is
     # constructed. For this package, 13 languages, that is 6.1 s of work per
@@ -54,6 +53,9 @@ test = [
     "ovos-media-provider-local>=0.0.1a4",
     "ovos-media-provider-news>=0.0.1a4",
     "ovos-media-provider-somafm>=0.0.1a4",
+    # test/test_media_sentences.py runs these with recorded answers
+    "ovos-media-provider-pyradios>=0.0.1a4; python_version >= '3.11'",
+    "ovos-media-provider-youtube-music>=0.0.1a3; python_version >= '3.11'",
     # for asserting emitted results against the media service's own decoder
     "ovos-media>=2.1.1a1",
     # test/test_locale_registration.py registers every shipped locale under

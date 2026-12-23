@@ -46,8 +46,8 @@
     "öffne (Medien|Musik|GUI|Video) (Player|Katalog|Skills|Menü|Wiedergabe)"
   ],
   "featured.intent": [
-    "(öffne|zeige|zeige an) (vorgestellte|) {Medien} (Katalog|Sammlung|Wiedergabeliste)",
-    "(öffnen | zeigen | anzeigen) vorgestellte {Medien}"
+    "(öffne|zeige|zeige an) (vorgestellte|) {media} (Katalog|Sammlung|Wiedergabeliste)",
+    "(öffnen | zeigen | anzeigen) vorgestellte {media}"
   ],
   "play_favorites.intent": [
     "(spiele|starte) meine (liebsten|schönsten) (Titel|Lied|Lieder|Musik|Jam|Jams)",
