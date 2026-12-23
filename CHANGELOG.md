@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.14a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.14a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.13a2...1.5.14a1)
+
+**Merged pull requests:**
+
+- fix: a closed legacy pipeline stops handling music matches [\#219](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/219) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.13a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.13a2) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.13a1...1.5.13a2)
@@ -328,10 +336,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.19a3...1.1.19a4)
 
-**Merged pull requests:**
-
-- chore\(deps\): update dependency python to 3.14 [\#111](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/111) ([renovate[bot]](https://github.com/apps/renovate))
-
 ## [1.1.19a3](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.19a3) (2025-12-19)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.19a2...1.1.19a3)
@@ -348,10 +352,6 @@
 ## [1.1.19a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.19a1) (2025-12-18)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.18...1.1.19a1)
-
-**Merged pull requests:**
-
-- chore: Configure Renovate [\#110](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/110) ([renovate[bot]](https://github.com/apps/renovate))
 
 ## [1.1.18](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.18) (2025-11-05)
 
