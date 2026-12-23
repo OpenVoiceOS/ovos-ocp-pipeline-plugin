@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.13a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.13a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.13a1...1.5.13a2)
+
+**Merged pull requests:**
+
+- test: ask the provider plugins what the search skills answer [\#213](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/213) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.13a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.13a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.12a1...1.5.13a1)
@@ -349,17 +357,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.18a4...1.1.18)
 
-**Merged pull requests:**
-
-- Release 1.1.18a4 [\#109](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/109) ([github-actions[bot]](https://github.com/apps/github-actions))
-
 ## [1.1.18a4](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.18a4) (2025-11-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.18a3...1.1.18a4)
-
-**Merged pull requests:**
-
-- Update ovos-plugin-manager version range [\#108](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/108) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.1.18a3](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.18a3) (2025-10-24)
 
