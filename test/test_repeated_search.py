@@ -2,6 +2,7 @@
 skills, and all skills again with MediaType.GENERIC. The real OCPQuery runs
 here on a bus with no GUI service."""
 import unittest
+from functools import partial
 from threading import Lock
 
 from ovos_bus_client.message import Message
@@ -27,19 +28,28 @@ class TestRepeatedSearch(unittest.TestCase):
         self.pipeline.skill_aliases = {"named": ["named"], "other": ["other"]}
         self.pipeline.media2skill = {m: ["named", "other"] for m in MediaType}
 
-    def skill(self, skill_id, answers):
-        """A skill that finds *answers*, {(topic, media type): uri}."""
-        def search(message):
-            uri = answers.get((message.msg_type, message.data["question_type"]))
-            data = {"skill_id": skill_id}
-            self.bus.emit(message.forward("ovos.common_play.skill.search_start", data))
-            self.bus.emit(message.forward(f"{QUERY}.response", {
-                **data, "phrase": message.data["phrase"], "searching": False,
-                "results": [{"uri": uri, "match_confidence": 50}] if uri else []}))
-            self.bus.emit(message.forward("ovos.common_play.skill.search_end", data))
+    def skills(self, **answers):
+        """Skills that find *answers*, {(topic, media type): uri} for each one.
+        They work at the same time, so all of them start before one ends."""
+        def search(message, names=tuple(answers)):
+            data = message.data
+            for name in names:
+                self.reply(message, "skill.search_start", name)
+            for name in names:
+                uri = answers[name].get((message.msg_type, data["question_type"]))
+                self.reply(message, "query.response", name, phrase=data["phrase"],
+                           searching=False,
+                           results=[{"uri": uri, "match_confidence": 50}] if uri else [])
+            for name in names:
+                self.reply(message, "skill.search_end", name)
 
         self.bus.on(QUERY, search)
-        self.bus.on(f"{QUERY}.{skill_id}", search)
+        for name in answers:
+            self.bus.on(f"{QUERY}.{name}", partial(search, names=(name,)))
+
+    def reply(self, message, topic, skill_id, **data):
+        self.bus.emit(message.forward(f"ovos.common_play.{topic}",
+                                      {"skill_id": skill_id, **data}))
 
     def search(self, skills):
         results = self.pipeline._execute_query("jazz", media_type=MediaType.MUSIC,
@@ -54,16 +64,14 @@ class TestRepeatedSearch(unittest.TestCase):
         return sum(m.msg_type == "gui.status.request" for m in self.sent)
 
     def test_global_search_after_an_empty_named_skill(self):
-        self.skill("named", {})
-        self.skill("other", {(QUERY, MediaType.MUSIC): "other.mp3"})
+        self.skills(named={}, other={(QUERY, MediaType.MUSIC): "other.mp3"})
         self.assertEqual(self.search(["named"]), ["other.mp3"])
         self.assertEqual(self.queries(), [(f"{QUERY}.named", MediaType.MUSIC),
                                           (QUERY, MediaType.MUSIC)])
         self.assertLessEqual(self.gui_requests(), 1)
 
     def test_generic_search_after_two_empty_searches(self):
-        self.skill("named", {})
-        self.skill("other", {(QUERY, MediaType.GENERIC): "other.mp3"})
+        self.skills(named={}, other={(QUERY, MediaType.GENERIC): "other.mp3"})
         self.assertEqual(self.search(["named"]), ["other.mp3"])
         self.assertEqual(self.queries(), [(f"{QUERY}.named", MediaType.MUSIC),
                                           (QUERY, MediaType.MUSIC),
@@ -71,9 +79,8 @@ class TestRepeatedSearch(unittest.TestCase):
         self.assertLessEqual(self.gui_requests(), 1)
 
     def test_a_result_of_a_named_skill_is_kept_once(self):
-        self.skill("named", {(f"{QUERY}.named", MediaType.MUSIC): "named.mp3",
-                             (QUERY, MediaType.MUSIC): "again.mp3"})
-        self.skill("other", {})
+        self.skills(named={(f"{QUERY}.named", MediaType.MUSIC): "named.mp3",
+                           (QUERY, MediaType.MUSIC): "again.mp3"}, other={})
         self.assertEqual(self.search(["named", "other"]), ["named.mp3"])
         self.assertEqual(self.queries(), [(f"{QUERY}.named", MediaType.MUSIC),
                                           (f"{QUERY}.other", MediaType.MUSIC)])
