@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.6.4a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.4a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.3a1...1.6.4a1)
+
+**Merged pull requests:**
+
+- fix: stop a request for a type that nobody serves in every language [\#239](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/239) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: report the end of each OCP intent handler [\#237](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/237) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.3a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.3a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.2a2...1.6.3a1)
+
+**Merged pull requests:**
+
+- fix: store the stopped state before the stop is sent [\#235](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/235) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.2a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.2a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.2a1...1.6.2a2)
+
+**Merged pull requests:**
+
+- chore: remove the GitLocalize leftovers [\#228](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/228) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.2a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.2a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.1a1...1.6.2a1)
@@ -284,10 +309,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.23a1...1.1.24a1)
 
-**Merged pull requests:**
-
-- fix: default config values [\#123](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/123) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.1.23a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.23a1) (2026-06-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.22a1...1.1.23a1)
@@ -328,27 +349,13 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.21a1...1.1.21a2)
 
-**Merged pull requests:**
-
-- chore\(ovos-ocp-pipeline-plugin\): allow ovos-workshop\<9.0.0 [\#129](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/129) ([JarbasAl](https://github.com/JarbasAl))
-- chore\(ovos\_ocp\_pipeline\_plugin\): allow ovos-workshop\<9.0.0 [\#128](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/128) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.1.21a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.21a1) (2026-04-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.20a1...1.1.21a1)
 
-**Merged pull requests:**
-
-- fix\(i18n\): normalize locale folders to canonical BCP-47 [\#127](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/127) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.1.20a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.20a1) (2026-03-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.19a6...1.1.20a1)
-
-**Merged pull requests:**
-
-- fix: rename bare lang code locale directories [\#125](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/125) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
-- Complete French OCP media vocab [\#124](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/124) ([goldyfruit](https://github.com/goldyfruit))
 
 ## [1.1.19a6](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.19a6) (2026-01-19)
 
