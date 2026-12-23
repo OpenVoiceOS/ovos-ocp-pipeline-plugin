@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from os.path import join, dirname, isdir
 from threading import RLock
-from typing import Tuple, Optional, Dict, List, Union, Any
+from typing import Tuple, Optional, Dict, List, Union, Any, Set
 
 from ovos_bus_client.apis.ocp import ClassicAudioServiceInterface
 from ovos_bus_client.apis.ocp import OCPInterface, OCPQuery
@@ -1150,6 +1150,27 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         return False
 
     # search
+    def _audio_schemes(self, player: OCPPlayerProxy, message: Optional[Message] = None,
+                       timeout=3) -> Set[str]:
+        """The address schemes ("spotify") that the audio backends of the player accept.
+
+        Not cached: a backend for a remote device reports none while that is offline.
+        """
+        backends = {}
+        ev = threading.Event()
+
+        def handle_m(m):
+            if SessionManager.get(m).session_id == player.session_id:
+                backends.update(m.data)
+                ev.set()
+
+        self.bus.on("ovos.common_play.list_backends.response", handle_m)
+        message = message or dig_for_message() or Message("")
+        self.bus.emit(message.forward("ovos.common_play.list_backends"))
+        ev.wait(timeout)
+        self.bus.remove("ovos.common_play.list_backends.response", handle_m)
+        return {scheme for info in backends.values() for scheme in info["supported_uris"]}
+
     def _player_sync(self, player: OCPPlayerProxy, message: Optional[Message] = None, timeout=1) -> OCPPlayerProxy:
 
         if not self.config.get("legacy"):  # force legacy audio in config
@@ -1241,6 +1262,10 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             # TODO - also check inside playlists
             bad_seis = [r for r in results if isinstance(r, MediaEntry) and
                         not any(r.uri.startswith(sei) for sei in valid_starts)]
+            if player.ocp_available and any(r.playback == PlaybackType.AUDIO for r in bad_seis):
+                schemes = self._audio_schemes(player, message)
+                bad_seis = [r for r in bad_seis if r.playback != PlaybackType.AUDIO or
+                            r.uri.split(":")[0] not in schemes]
 
             results = [r for r in results if r not in bad_seis]
             plugs = set([s.uri.split('//')[0] for s in bad_seis if '//' in s.uri])
