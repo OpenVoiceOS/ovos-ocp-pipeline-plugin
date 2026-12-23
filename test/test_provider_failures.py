@@ -3,6 +3,7 @@
 Each provider is loaded through its entry point and asked by the real pipeline, next to
 a provider that always answers. Only the network below the provider is replaced.
 """
+import gc
 import socket
 import sys
 import threading
@@ -49,26 +50,39 @@ class Always:
 
 
 class Network:
-    """Every host lookup fails, at once or after :attr:`released`."""
+    """Every lookup and connection fails, at once or after :attr:`released`."""
 
     def __init__(self, slow):
         self.slow = slow
-        self.lookups = 0
+        self.attempts = 0
         self.released = threading.Event()
 
-    def lookup(self, *_, **__):
-        self.lookups += 1
+    def fail(self, *_, **__):
+        self.attempts += 1
         if self.slow:
             self.released.wait(60)
         raise socket.gaierror("no network")
+
+
+def drop_open_connections():
+    """Shut down each open connection, so that a client that kept one must connect again."""
+    for sock in [o for o in gc.get_objects() if isinstance(o, socket.socket)]:
+        if sock.fileno() != -1 and sock.family in (socket.AF_INET, socket.AF_INET6):
+            try:
+                sock.getpeername()  # fails for a server that listens
+                sock.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass  # not connected
 
 
 @pytest.fixture
 def network(request):
     net = Network(request.param == "slow")
     before = set(threading.enumerate())
-    with patch("socket.getaddrinfo", net.lookup), patch("socket.gethostbyname_ex", net.lookup), \
+    with patch("socket.getaddrinfo", net.fail), patch("socket.gethostbyname_ex", net.fail), \
+            patch("socket.socket.connect", net.fail), patch("socket.socket.connect_ex", net.fail), \
             patch("tutubo.ytmus._YTMUS", None):
+        drop_open_connections()
         yield net
         net.released.set()
         for thread in set(threading.enumerate()) - before:
@@ -131,7 +145,7 @@ def test_without_a_network(name, network):
         titles, seconds = ask(name, *ALL[name])
     assert "Good Song" in titles
     assert seconds < TIMEOUT + 1
-    assert bool(network.lookups) == (name in ONLINE)  # the provider did try
+    assert bool(network.attempts) == (name in ONLINE)  # the provider did try
 
 
 @pytest.mark.parametrize("network", ["offline"], indirect=True)
@@ -140,4 +154,4 @@ def test_spotify_without_a_key(network):
                side_effect=KeyError("ocp_spotify")):
         titles, _ = ask("spotify", {}, MediaType.MUSIC)
     assert titles == ["Good Song"]
-    assert network.lookups == 0
+    assert network.attempts == 0
