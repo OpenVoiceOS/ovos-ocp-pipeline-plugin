@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.6.0a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.0a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.15a2...1.6.0a1)
+
+**Merged pull requests:**
+
+- fix\(locale\): remove "pon", "mets" and "jarri" from the search text [\#214](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/214) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(providers\): find stations and news without the media word [\#211](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/211) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.5.15a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.15a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.15a1...1.5.15a2)
+
 ## [1.5.15a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.15a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.14a1...1.5.15a1)
@@ -336,10 +349,6 @@
 ## [1.1.19a5](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.19a5) (2025-12-20)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.19a4...1.1.19a5)
-
-**Merged pull requests:**
-
-- chore\(deps\): update dependency ovos-workshop to v8 [\#119](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/119) ([renovate[bot]](https://github.com/apps/renovate))
 
 ## [1.1.19a4](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.19a4) (2025-12-19)
 
