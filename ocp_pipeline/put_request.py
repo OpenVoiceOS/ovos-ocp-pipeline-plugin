@@ -2,16 +2,17 @@
 
 The same verbs set lights, timers and the volume, so the verb alone is not a
 play request. It needs media evidence: a name that a skill registered as a
-media keyword, a music genre, or a "put to play" construction. A locale
+media keyword, a music genre, a "put to play" construction, or the name of a
+media service ("pon hotel california en spotify"). A locale
 without a ``put.voc`` has no such requests.
 """
 import re
 from functools import lru_cache
 from os.path import dirname, join
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from ahocorasick_ner import AhocorasickNER
-from ovos_spec_tools.resources import LocaleResources, strip_samples
+from ovos_spec_tools.resources import LocaleResources, normalize_for_match, strip_samples
 from ovos_utils.log import LOG
 
 _RESOURCES = LocaleResources(join(dirname(__file__), "locale"))
@@ -31,6 +32,11 @@ def _voc_pattern(base_name: str, lang: str) -> Optional[re.Pattern]:
     return re.compile(r"(?<!\w)" + _alternatives(samples) + r"(?!\w)")
 
 
+@lru_cache(maxsize=None)
+def _plain_voc(base_name: str, lang: str) -> List[str]:
+    return [normalize_for_match(s) for s in _RESOURCES.voc_list(base_name, lang)]
+
+
 def strip_put_verb(utterance: str, lang: str) -> Optional[str]:
     """The text after a leading "put" verb, None when there is no such verb."""
     verb = _voc_pattern("put", lang)
@@ -48,28 +54,60 @@ def starts_with_media_word(phrase: str, lang: str, media_words: List[str]) -> bo
                     phrase) is not None
 
 
-def is_put_control(utterance: str, lang: str, media_words: List[str]) -> bool:
+def is_put_control(utterance: str, lang: str, media_words: List[str],
+                   services: List[str]) -> bool:
     """True for "pon la música más alta" and "mets la chanson suivante".
 
     They change the volume or the track, so they hold nothing to search. A
     request with any other word is not one of them: "pon la canción la noche
-    anterior" has the title "la noche anterior".
+    anterior" has the title "la noche anterior". "Metti radio alta" is not one
+    either: without an article, "Radio Alta" is a name.
     """
-    control = _voc_pattern("put_control", lang)
     phrase = strip_put_verb(utterance, lang)
-    if not control or not phrase or not control.search(phrase):
+    if not phrase:
         return False
-    rest = control.sub(" ", phrase)
-    return not strip_samples(rest, [*media_words, *_RESOURCES.voc_list("put_link", lang)]).strip()
+    phrase, _ = _split_service(phrase, lang, services)
+    if starts_with_media_word(phrase, lang, _RESOURCES.voc_list("volume", lang)):
+        return True
+    phrase = normalize_for_match(phrase)  # "mas alta" is "más alta"
+    media_words = [normalize_for_match(w) for w in media_words]
+    rest = strip_samples(phrase, _plain_voc("put_control", lang))
+    if not re.match(_alternatives(media_words) + r"(?!\w)", phrase):
+        rest = strip_samples(rest, _plain_voc("put_level", lang))
+    if rest == phrase:
+        return False
+    return not strip_samples(rest, [*media_words, *_plain_voc("put_link", lang)]).strip()
 
 
-def put_request_media(utterance: str, lang: str,
-                      ner: AhocorasickNER) -> Optional[str]:
+def put_request_media(utterance: str, lang: str, ner: AhocorasickNER,
+                      services: List[str]) -> Optional[str]:
     """The media that a "put" request names, None without media evidence."""
     phrase = strip_put_verb(utterance, lang)
     if not phrase:
         return None
-    return _known_media(phrase, lang, ner) or _put_to_play(phrase, lang)
+    media = _known_media(phrase, lang, ner) or _put_to_play(phrase, lang)
+    if media:
+        return media
+    name, service = _split_service(phrase, lang, services)
+    if not name or not service:
+        return None
+    # the provider needs the name of the service: it ranks its own results first
+    return f"{_put_to_play(name, lang) or name} {service}"
+
+
+def _split_service(phrase: str, lang: str, services: List[str]) -> Tuple[str, str]:
+    """("hotel california", "en spotify") of "hotel california en spotify".
+
+    The second text is empty when ``phrase`` does not end with a service.
+    """
+    link = _RESOURCES.voc_list("service_link", lang)
+    if not link or not services:
+        return phrase, ""
+    # speech to text can write "sound cloud" and "soma fm"
+    names = "|".join(r"\s?".join(map(re.escape, s.replace(" ", "")))
+                     for s in sorted(services, key=len, reverse=True))
+    match = re.search(rf"(?:^|\s)({_alternatives(link)}\s+(?:{names}))$", phrase)
+    return (phrase[:match.start()].strip(), match[1]) if match else (phrase, "")
 
 
 def _known_media(phrase: str, lang: str, ner: AhocorasickNER) -> Optional[str]:

@@ -104,6 +104,37 @@ MEDIA_WORD = {
     "eu-ES": {"jarri musika": "musika"},
 }
 
+# the providers are installed: request -> the text a provider must search for
+SERVICE = {
+    "es-ES": {"pon hotel california en spotify": "hotel california en spotify",
+              "ponme bailando en music assistant": "bailando en music assistant",
+              "pon groove salad en soma fm": "groove salad en soma fm"},
+    "fr-FR": {"mets édith piaf sur youtube": "édith piaf sur youtube",
+              "tu peux mettre édith piaf sur you tube": "édith piaf sur you tube"},
+    "it-IT": {"metti volare su spotify": "volare su spotify"},
+    "ca-ES": {"posa l'estaca a spotify": "l'estaca a spotify"},
+    "gl-ES": {"pon a rianxeira en spotify": "a rianxeira en spotify"},
+    "pt-PT": {"mete barco negro no spotify": "barco negro no spotify"},
+    "pt-BR": {"põe pra tocar aquarela no spotify": "aquarela no spotify"},
+}
+
+NOT_A_SERVICE = {
+    "es-ES": ["pon la mesa en spotify la semana que viene", "pon en spotify",
+              "pon la alarma en spotify", "pon el volumen al 20 en spotify",
+              "pon la música más alta en spotify", "pon la mesa en local", "pon el vaso en local",
+              "pon hotel california en deezer"],
+    "fr-FR": ["mets le volume au maximum sur spotify",
+              "mets la musique plus fort sur spotify", "mets la table"],
+    "pt-PT": ["mete a música mais alta no spotify", "mete a mesa",
+              "põe o portão no local"],
+}
+
+# the short imperative: request -> the text a provider must search for
+IMPERATIVE = {
+    "de-DE": {"spiel wonderwall": "wonderwall"},
+    "es-ES": {"reproduce hotel california": "hotel california"},
+}
+
 # request -> a title that the search text must not cut
 TITLES = {
     "it-IT": {"riproduci metti una sera a cena": "metti una sera a cena",
@@ -119,12 +150,15 @@ TITLES = {
 
 # the volume and the player are the task of other skills
 CONTROL = {
-    "es-ES": ["pon la música más alta", "pon la música un poco más baja",
+    "es-ES": ["pon la música al máximo", "pon la música a tope", "pon la música mas alta", "pon la música en silencio",
+              "pon la música más alta", "pon la música un poco más baja",
               "pon la canción anterior", "pon la siguiente canción"],
-    "fr-FR": ["mets la musique plus fort", "mets la musique un peu moins fort",
+    "fr-FR": ["mets la musique au maximum", "mets la musique en sourdine",
+              "mets la musique plus fort", "mets la musique un peu moins fort",
               "mets la chanson suivante", "mets la musique en pause"],
     "gl-ES": ["pon a música máis alta", "pon a canción seguinte"],
-    "eu-ES": ["jarri musika ozenago", "jarri hurrengo abestia"],
+    "eu-ES": ["jarri musika pausan",
+              "jarri musika ozenago", "jarri hurrengo abestia"],
     "ca-ES": ["posa la música més alta", "posa la cançó següent"],
     "it-IT": ["metti la musica più alta", "metti la canzone precedente"],
     "pt-PT": ["põe a música mais alta", "põe a música seguinte"],
@@ -133,6 +167,7 @@ CONTROL = {
 
 # request -> text to search: a control word is only a part of the name
 NOT_CONTROL = {
+    "it-IT": {"metti radio alta": "radio alta"},
     "es-ES": {"pon más música": "pon más música",
               "pon la canción la noche anterior": "la canción la noche anterior"},
     "fr-FR": {"mets la chanson plus fort que tout": "la chanson plus fort que tout"},
@@ -207,7 +242,7 @@ class TestPutMediaRequests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        langs = list(NOT_MEDIA)
+        langs = [*NOT_MEDIA, "de-DE"]
         config = {"lang": langs[0], "secondary_langs": langs[1:]}
         # the matchers are class state: keep them out of the other test modules
         matchers = patch.object(OCPPipelineMatcher, "intent_matchers", {})
@@ -295,6 +330,19 @@ class TestPutMediaRequests(unittest.TestCase):
 
     def test_a_control_word_in_a_name_is_searched(self):
         self._assert_searches(NOT_CONTROL)
+
+    def test_the_name_of_a_service_is_media_evidence(self):
+        services = dict.fromkeys(("spotify", "youtube", "music_assistant", "somafm",
+                                  "local", "news"))
+        with patch.object(self.ocp, "media_providers", services):
+            self._assert_searches(SERVICE)
+            for lang, rows in NOT_A_SERVICE.items():
+                for utterance in rows:
+                    with self.subTest(lang=lang, utterance=utterance):
+                        self.assertIsNone(self._match(utterance, lang))
+
+    def test_the_short_imperative_is_a_play_request(self):
+        self._assert_searches(IMPERATIVE)
 
     def test_a_title_stays_whole(self):
         for lang, rows in TITLES.items():

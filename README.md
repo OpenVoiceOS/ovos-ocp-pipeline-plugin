@@ -9,7 +9,7 @@ The plugin exposes two entry points under the `opm.pipeline` group:
 
 `OCPPipelineMatcher` also classifies media type, such as music, movie, or podcast. It extracts named entities with `ahocorasick-ner`, using per-language vocabulary files and optional user-supplied entity CSVs (the `entity_csvs` config option). It tracks player state per session through an `OCPPlayerProxy`, kept in sync with `ovos.common_play.status` and `track.state` bus events.
 
-In it-IT, ca-ES, pt-PT and pt-BR, the everyday verb for "play" also means "put" ("metti", "posa", "põe", "coloca"). The medium stage takes such a request only with media evidence: a name that a skill registered with `ovos.common_play.register_keyword` ("metti i queen"), a music genre ("posa jazz"), a "put to play" phrase ("põe pra tocar aquarela") or a media word ("metti un film"). A locale takes part when it has a `put.voc`; `ocp_pipeline/put_request.py` holds the rules. A registered name with fewer than five characters ("ABBA", "U2", "Muse") is not evidence, because the name matcher ignores short names.
+In it-IT, ca-ES, pt-PT and pt-BR, the everyday verb for "play" also means "put" ("metti", "posa", "põe", "coloca"). The medium stage takes such a request only with media evidence: a name that a skill registered with `ovos.common_play.register_keyword` ("metti i queen"), a music genre ("posa jazz"), a "put to play" phrase ("põe pra tocar aquarela") a media word ("metti un film") or, at the end, the name of an installed provider ("metti volare su spotify"). A locale takes part when it has a `put.voc`; `ocp_pipeline/put_request.py` holds the rules. A registered name with fewer than five characters ("ABBA", "U2", "Muse") is not evidence, because the name matcher ignores short names.
 
 ## Architecture
 

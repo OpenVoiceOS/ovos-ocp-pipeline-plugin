@@ -62,6 +62,9 @@ UNDECLARED_PROVIDER_MAX_CONFIDENCE = 50
 MEDIA_WORD_FILES = {MediaType.RADIO: "RadioKeyword.voc",
                     MediaType.NEWS: "NewsKeyword.voc"}
 
+# providers with an ordinary word as their name: "in local" is not a service
+NOT_A_SERVICE_NAME = ("local", "news")
+
 # taken off a result that was found without the media word: the same match for
 # the full phrase ("radio paradise") ranks above it ("paradise")
 SHORT_PHRASE_PENALTY = 5
@@ -520,6 +523,11 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         return any(voc_match(utterance, voc, lang, locale=LOCALE_DIR)
                    for voc in ("Alerts", "SoundIntents", "Parrot"))
 
+    def _service_names(self) -> List[str]:
+        """The names of the installed providers, as a request says them: "music assistant"."""
+        return [name.replace("_", " ").lower() for name in self.media_providers
+                if name not in NOT_A_SERVICE_NAME]
+
     def _search_text(self, utterance: str, lang: str) -> str:
         """``utterance`` without its play verb.
 
@@ -660,11 +668,11 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         lang = standardize_lang(lang)
 
         utterance = utterances[0].lower()
-        if is_put_control(utterance, lang, self._voc_words(lang)):
+        if is_put_control(utterance, lang, self._voc_words(lang), self._service_names()):
             return None
         # "metti i queen" carries no media word, only a known name
         put_media = None if self._is_other_sound(utterance, lang) else \
-            put_request_media(utterance, lang, self.ner)
+            put_request_media(utterance, lang, self.ner, self._service_names())
         # is this a OCP query ?
         is_ocp, bconf = (True, 0.7) if put_media else self.is_ocp_query(utterance, lang)
 
@@ -717,7 +725,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             return None
 
         lang = standardize_lang(lang)
-        if is_put_control(utterance, lang, self._voc_words(lang)):
+        if is_put_control(utterance, lang, self._voc_words(lang), self._service_names()):
             return None
 
         # content filter: blocked content (adult by default) never routes
