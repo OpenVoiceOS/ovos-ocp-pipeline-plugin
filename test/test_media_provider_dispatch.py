@@ -498,5 +498,42 @@ class TestPerProviderResultCap(unittest.TestCase):
                          [f"Track {i}" for i in range(MAX_PROVIDER_RESULTS)])
 
 
+class TestNamedService(unittest.TestCase):
+    """The provider that the request names wins against a better match elsewhere."""
+
+    def _best(self, phrase, lang, spotify=75):
+        found = {"spotify": spotify, "youtube": 100, "local": 90, "music_assistant": 60}
+        p = _make_pipeline(media_providers={
+            name: _provider(name, releases=[
+                _release("Wonderwall", MVMediaType.MUSIC, f"https://{name}/1", conf / 100)] if conf else [])
+            for name, conf in found.items()})
+        for provider in p.media_providers.values():
+            provider.SERVED_MEDIA = {MVMediaType.MUSIC}
+        _wire_search(p, _bus_track("https://skill/1", "Wonderwall", confidence=95))
+        results = p._search(phrase, MediaType.MUSIC, lang, message=_message())
+        return max(results, key=lambda r: r["match_confidence"])["skill_id"]
+
+    def test_the_named_provider_wins(self):
+        for lang, phrase in {"en-US": "wonderwall on spotify",
+                             "es-ES": "wonderwall en spotify",
+                             "pt-PT": "wonderwall no Spotify",
+                             "de-DE": "wonderwall auf spotify",
+                             "nl-NL": "wonderwall op spotify",
+                             "da-DK": "wonderwall på spotify",
+                             "fr-FR": "wonderwall sur spotify"}.items():
+            with self.subTest(lang=lang):
+                self.assertEqual(self._best(phrase, lang), "spotify")
+        self.assertEqual(self._best("wonderwall on music assistant", "en-US"), "music_assistant")
+
+    def test_the_others_answer_when_the_named_provider_has_nothing(self):
+        self.assertEqual(self._best("wonderwall on spotify", "en-US", spotify=None), "youtube")
+
+    def test_the_best_match_wins_without_the_name_of_a_service_at_the_end(self):
+        for phrase in ("wonderwall", "spotify sessions", "on spotify tonight",
+                       "wonderwall spotify", "wonderwall on local", "wonderwall on deezer"):
+            with self.subTest(phrase=phrase):
+                self.assertEqual(self._best(phrase, "en-US"), "youtube")
+
+
 if __name__ == "__main__":
     unittest.main()

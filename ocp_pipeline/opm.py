@@ -29,7 +29,7 @@ from ovos_utils.xdg_utils import xdg_data_home
 from ovos_config.meta import get_xdg_base
 from ahocorasick_ner import AhocorasickNER
 from ocp_pipeline.legacy import LegacyCommonPlay
-from ocp_pipeline.put_request import is_put_control, put_request_media, starts_with_media_word, strip_put_verb
+from ocp_pipeline.put_request import is_put_control, named_service, put_request_media, starts_with_media_word, strip_put_verb
 from ocp_pipeline.context_classify import (
     ContextAwareClassifier,
     build_ner_list,
@@ -1820,6 +1820,18 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                 r.match_confidence = cap
         return results
 
+    def _prefer_named_service(self, results: list, phrase: str, lang: str) -> list:
+        """The results of the provider that the request names, all when it has none.
+
+        For "wonderwall on spotify" a result of Spotify wins, also when another
+        provider has a better match.
+        """
+        service = named_service(phrase, lang, self._service_names())
+        if service is None:
+            return results
+        provider = service.replace(" ", "_")
+        return [r for r in results if self._result_field(r, "skill_id") == provider] or results
+
     def _search(self, phrase: str, media_type: MediaType, lang: str,
                 skills: Optional[List[str]] = None,
                 message: Optional[Message] = None) -> list:
@@ -1873,6 +1885,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             results = self.filter_results(results, phrase, lang, media_type,
                                           message=message)
             LOG.debug(f"Got {len(results)} usable results")
+            results = self._prefer_named_service(results, phrase, lang)
         else:  # no filtering if skill explicitly requested
             LOG.debug(f"Got {len(results)} usable results from {skills}")
 

@@ -110,6 +110,13 @@ def _split_service(phrase: str, lang: str, services: List[str]) -> Tuple[str, st
     return (phrase[:match.start()].strip(), match[1]) if match else (phrase, "")
 
 
+def named_service(phrase: str, lang: str, services: List[str]) -> Optional[str]:
+    """The service at the end of a request: "spotify" for "queen on spotify"."""
+    text = _split_service(phrase.lower().strip(), lang, services)[1].replace(" ", "")
+    # "music assistant" ends "on music assistant", and "assistant" would too
+    return max((s for s in services if text.endswith(s.replace(" ", ""))), key=len, default=None)
+
+
 def _known_media(phrase: str, lang: str, ner: AhocorasickNER) -> Optional[str]:
     """The registered names and genres, when ``phrase`` holds nothing else.
 
