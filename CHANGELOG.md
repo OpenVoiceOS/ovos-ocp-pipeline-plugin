@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.5.12a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.12a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.11a1...1.5.12a1)
+
+**Merged pull requests:**
+
+- fix: keep one folder for the Dutch translations [\#212](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/212) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.5.11a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.11a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.10a1...1.5.11a1)
+
+**Merged pull requests:**
+
+- fix: drop the unused langcodes dependency [\#210](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/210) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.10a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.10a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.9a3...1.5.10a1)
@@ -350,19 +366,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.18a1...1.1.18a2)
 
-**Merged pull requests:**
-
-- Release 1.1.18a2 [\#105](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/105) ([github-actions[bot]](https://github.com/apps/github-actions))
-- es-es/translate [\#104](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/104) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
-
 ## [1.1.18a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.18a1) (2025-09-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.17a2...1.1.18a1)
-
-**Merged pull requests:**
-
-- Release 1.1.18a1 [\#103](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/103) ([github-actions[bot]](https://github.com/apps/github-actions))
-- fix: make orjson optional [\#102](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/102) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.1.17a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.17a2) (2025-08-01)
 
