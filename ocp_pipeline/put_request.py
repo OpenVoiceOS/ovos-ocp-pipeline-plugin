@@ -37,6 +37,11 @@ def _plain_voc(base_name: str, lang: str) -> List[str]:
     return [normalize_for_match(s) for s in _RESOURCES.voc_list(base_name, lang)]
 
 
+def _no_accents(text: str) -> str:
+    # punctuation stays: "l'album" has two words
+    return normalize_for_match(text, strip_punct=False)
+
+
 def strip_put_verb(utterance: str, lang: str) -> Optional[str]:
     """The text after a leading "put" verb, None when there is no such verb."""
     verb = _voc_pattern("put", lang)
@@ -48,10 +53,13 @@ def strip_put_verb(utterance: str, lang: str) -> Optional[str]:
 
 
 def starts_with_media_word(phrase: str, lang: str, media_words: List[str]) -> bool:
-    """True when the first word of ``phrase`` after its articles is a media word."""
-    link = _alternatives(_RESOURCES.voc_list("put_link", lang))
-    return re.match(rf"(?:{link}(?!\w)\s*)*{_alternatives(media_words)}(?!\w)",
-                    phrase) is not None
+    """True when the first word of ``phrase`` after its articles is a media word.
+
+    Accents do not count: "põe a rádio cidade" and "põe a radio cidade" are the same.
+    """
+    link, media = (_alternatives([_no_accents(w) for w in words])
+                   for words in (_RESOURCES.voc_list("put_link", lang), media_words))
+    return re.match(rf"(?:{link}(?!\w)\s*)*{media}(?!\w)", _no_accents(phrase)) is not None
 
 
 def is_put_control(utterance: str, lang: str, media_words: List[str],
