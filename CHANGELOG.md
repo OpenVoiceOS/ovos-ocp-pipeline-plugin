@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.6.6a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.6a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.5a1...1.6.6a1)
+
+**Merged pull requests:**
+
+- fix\(it\): "raccontami una barzelletta" is not a play request [\#242](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/242) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: install together with the current media clients [\#241](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/241) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.5a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.5a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.4a1...1.6.5a1)
+
 ## [1.6.4a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.4a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.3a1...1.6.4a1)
@@ -332,10 +345,6 @@
 ## [1.1.21a5](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.21a5) (2026-06-16)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.21a3...1.1.21a5)
-
-**Merged pull requests:**
-
-- chore: add missing shared CI workflows [\#132](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/132) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.1.21a3](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.21a3) (2026-04-09)
 
