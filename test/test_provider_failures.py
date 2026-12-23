@@ -1,0 +1,104 @@
+"""A real provider that is offline, slow or without a key leaves the others alone.
+
+Each provider is loaded through its entry point and asked by the real pipeline, next to
+a provider that always answers. Only the network below the provider is replaced.
+"""
+import socket
+import sys
+import threading
+import time
+from unittest.mock import patch
+
+import pytest
+from mediavocab import MediaType as MVMediaType, Release, Work
+from ovos_utils.fakebus import FakeBus
+from ovos_utils.ocp import MediaType
+from ovoscope import MediaProviderHarness
+
+from ocp_pipeline.opm import OCPPipelineMatcher
+
+# entry point: configuration, a media type that it serves
+ONLINE = {"bandcamp": ({}, MediaType.MUSIC),
+          "pyradios": ({}, MediaType.RADIO),
+          "somafm": ({}, MediaType.RADIO),
+          "soundcloud": ({}, MediaType.MUSIC),
+          "spotify": ({}, MediaType.MUSIC),
+          "tunein": ({}, MediaType.RADIO),
+          "youtube": ({}, MediaType.VIDEO),
+          "youtube_music": ({}, MediaType.MUSIC)}
+# their catalogue is in the package or on the disk
+NO_NETWORK = {"local": ({}, MediaType.MUSIC),
+              "news": ({}, MediaType.NEWS),
+              "radio_spain": ({}, MediaType.RADIO),
+              "radio_tuga": ({}, MediaType.RADIO)}
+ALL = {**ONLINE, **NO_NETWORK}
+TIMEOUT = 2
+
+pytestmark = pytest.mark.skipif(sys.version_info < (3, 11),
+                                reason="some provider plugins need Python 3.11")
+
+
+class Always:
+    name = "always"
+
+    def search(self, signals, **_):
+        return [Release(work=Work(title="Good Song", media_type=MVMediaType.MUSIC),
+                        uri="http://good/1", match_confidence=0.9)]
+
+
+class Network:
+    """Every host lookup fails, at once or after :attr:`released`."""
+
+    def __init__(self, slow):
+        self.slow = slow
+        self.lookups = 0
+        self.released = threading.Event()
+
+    def lookup(self, *_, **__):
+        self.lookups += 1
+        if self.slow:
+            self.released.wait(60)
+        raise socket.gaierror("no network")
+
+
+@pytest.fixture
+def network(request):
+    net = Network(request.param == "slow")
+    before = set(threading.enumerate())
+    with patch("socket.getaddrinfo", net.lookup), patch("socket.gethostbyname_ex", net.lookup), \
+            patch("tutubo.ytmus._YTMUS", None):
+        yield net
+        net.released.set()
+        for thread in set(threading.enumerate()) - before:
+            thread.join(30)  # a retry must not reach the next test or the real network
+
+
+def ask(name, config, media_type):
+    """The titles that play and the seconds that the search took."""
+    provider = MediaProviderHarness.from_entrypoint(name, config=config).provider
+    pipeline = OCPPipelineMatcher.__new__(OCPPipelineMatcher)
+    pipeline.bus, pipeline.config = FakeBus(), {"max_timeout": TIMEOUT}
+    pipeline.media_providers = {name: provider, "always": Always()}
+    start = time.monotonic()
+    results = pipeline._search_providers("zz top", media_type, "en-US")
+    return [r["title"] for r in results], time.monotonic() - start
+
+
+@pytest.mark.parametrize("network", ["offline", "slow"], indirect=True)
+@pytest.mark.parametrize("name", ALL)
+def test_without_a_network(name, network):
+    token = {"access_token": "t", "expires_at": time.time() + 3600}
+    with patch("ovos_media_provider_spotify.spotify_client.get_oauth_token", return_value=token):
+        titles, seconds = ask(name, *ALL[name])
+    assert "Good Song" in titles
+    assert seconds < TIMEOUT + 1
+    assert bool(network.lookups) == (name in ONLINE)  # the provider did try
+
+
+@pytest.mark.parametrize("network", ["offline"], indirect=True)
+def test_spotify_without_a_key(network):
+    with patch("ovos_media_provider_spotify.spotify_client.get_oauth_token",
+               side_effect=KeyError("ocp_spotify")):
+        titles, _ = ask("spotify", {}, MediaType.MUSIC)
+    assert titles == ["Good Song"]
+    assert network.lookups == 0
