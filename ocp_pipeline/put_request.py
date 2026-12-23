@@ -2,14 +2,15 @@
 
 The same verbs set lights, timers and the volume, so the verb alone is not a
 play request. It needs media evidence: a name that a skill registered as a
-media keyword, a music genre, a "put to play" construction, or the name of a
-media service ("pon hotel california en spotify"). A locale
+media keyword, a music genre, a "put to play" construction, the name of a media
+service ("pon hotel california en spotify"), or a full name that a media
+provider knows ("pon cadena ser"). A locale
 without a ``put.voc`` has no such requests.
 """
 import re
 from functools import lru_cache
 from os.path import dirname, join
-from typing import List, Optional, Tuple
+from typing import Iterable, List, Optional, Set, Tuple
 
 from ahocorasick_ner import AhocorasickNER
 from ovos_spec_tools.resources import LocaleResources, normalize_for_match, strip_samples
@@ -79,13 +80,44 @@ def is_put_control(utterance: str, lang: str, media_words: List[str],
     return not strip_samples(rest, [*media_words, *_plain_voc("put_link", lang)]).strip()
 
 
-def put_request_media(utterance: str, lang: str, ner: AhocorasickNER,
-                      services: List[str]) -> Optional[str]:
+def request_names(names: Iterable[str], lang: str) -> Set[str]:
+    """The provider names that a "put" request can hold without other evidence.
+
+    A name with one word is left out ("Cidade", "La Mola"), because "põe a cidade"
+    can be about something else. A digit, "radio", "fm" or a missing vowel shows
+    that the word is not an ordinary one: "M80", "Radiolé", "RFM".
+    """
+    links = set(" ".join(_plain_voc("put_link", lang)).split())
+    kept = set()
+    for name in map(normalize_for_match, names):
+        words = [w for w in name.split() if w not in links]
+        if len(words) > 1 or (words and (re.search(r"\d|radio|fm", words[0])
+                                         or not re.search("[aeiouy]", words[0]))):
+            kept.add(name)
+    return kept
+
+
+def _provider_name(phrase: str, lang: str, provider_names: List[Set[str]]) -> Optional[str]:
+    """``phrase`` when it is one full name, with or without an article before it."""
+    plain = normalize_for_match(phrase)
+    link = _voc_pattern("put_link", lang)
+    article = link.match(phrase) if link else None
+    bare = phrase[article.end():].strip() if article else phrase
+    if any(plain in names for names in provider_names):
+        return phrase
+    if any(normalize_for_match(bare) in names for names in provider_names):
+        return bare
+    return None
+
+
+def put_request_media(utterance: str, lang: str, ner: AhocorasickNER, services: List[str],
+                      provider_names: List[Set[str]]) -> Optional[str]:
     """The media that a "put" request names, None without media evidence."""
     phrase = strip_put_verb(utterance, lang)
     if not phrase:
         return None
-    media = _known_media(phrase, lang, ner) or _put_to_play(phrase, lang)
+    media = _known_media(phrase, lang, ner) or _put_to_play(phrase, lang) or \
+        _provider_name(phrase, lang, provider_names)
     if media:
         return media
     name, service = _split_service(phrase, lang, services)

@@ -29,7 +29,8 @@ from ovos_utils.xdg_utils import xdg_data_home
 from ovos_config.meta import get_xdg_base
 from ahocorasick_ner import AhocorasickNER
 from ocp_pipeline.legacy import LegacyCommonPlay
-from ocp_pipeline.put_request import is_put_control, put_request_media, starts_with_media_word, strip_put_verb
+from ocp_pipeline.put_request import is_put_control, put_request_media, request_names, \
+    starts_with_media_word, strip_put_verb
 from ocp_pipeline.context_classify import (
     ContextAwareClassifier,
     build_ner_list,
@@ -64,6 +65,10 @@ MEDIA_WORD_FILES = {MediaType.RADIO: "RadioKeyword.voc",
 
 # providers with an ordinary word as their name: "in local" is not a service
 NOT_A_SERVICE_NAME = ("local", "news")
+
+# seconds between two reads of the names that the providers know
+KNOWN_NAMES_INTERVAL = 24 * 3600
+KNOWN_NAMES_RETRY = 600  # after an error, for example no network at the start
 
 # taken off a result that was found without the media word: the same match for
 # the full phrase ("radio paradise") ranks above it ("paradise")
@@ -188,6 +193,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         # exactly like the pre-existing bus-only path (see `_search_providers`).
         self.media_providers: Dict[str, "MediaProvider"] = {}
         self._load_media_providers()
+        self.known_names: Dict[str, Dict[str, Set[str]]] = {}  # lang: {provider: names}
+        self._stop_names = threading.Event()
 
         # Context-aware bridge to the standalone ovos-media-classifier: builds
         # player_status (now-playing) + ner_list (registered skill keywords) and
@@ -198,6 +205,9 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
         self.register_ocp_api_events()
         self.register_ocp_intents()
+        if self.media_providers:
+            threading.Thread(target=self._read_known_names, daemon=True,
+                             name="ocp-known-names").start()
         # request available Stream extractor plugins from OCP
         self.bus.emit(Message("ovos.common_play.SEI.get"))
 
@@ -332,6 +342,24 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         except Exception:
             LOG.exception("failed to load MediaProvider plugins")
             self.media_providers = {}
+
+    def _read_known_names(self):
+        """Keep the names that the providers know, for :func:`put_request_media`.
+
+        A provider may read the network for them, so this runs on its own thread
+        and a request only reads the sets.
+        """
+        wait = 0
+        while not self._stop_names.wait(wait):
+            wait = KNOWN_NAMES_INTERVAL
+            for lang in list(self.intent_matchers):
+                by_provider = self.known_names.setdefault(lang, {})
+                for name, provider in self.media_providers.items():
+                    try:
+                        by_provider[name] = request_names(provider.known_names(lang), lang)
+                    except Exception as e:  # its last names stay
+                        LOG.error(f"MediaProvider '{name}' gave no names: {_error_text(e)}")
+                        wait = KNOWN_NAMES_RETRY
 
     def _collect_provider_media_types(self) -> List[MediaType]:
         """Legacy MediaType labels the loaded providers can serve.
@@ -672,7 +700,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             return None
         # "metti i queen" carries no media word, only a known name
         put_media = None if self._is_other_sound(utterance, lang) else \
-            put_request_media(utterance, lang, self.ner, self._service_names())
+            put_request_media(utterance, lang, self.ner, self._service_names(),
+                              list(self.known_names.get(self._get_closest_lang(lang), {}).values()))
         # is this a OCP query ?
         is_ocp, bconf = (True, 0.7) if put_media else self.is_ocp_query(utterance, lang)
 
@@ -2069,6 +2098,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
     def default_shutdown(self):
         if not _is_initialised(self):
             return
+        self._stop_names.set()
         super().default_shutdown()
 
     # deprecated

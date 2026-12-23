@@ -6,7 +6,7 @@ verb with a name that a skill registered, with a genre, or in a "put to play"
 construction, and it keeps titles that contain the verb whole.
 """
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from ahocorasick_ner import AhocorasickNER
 from ovos_utils.ocp import MediaType
@@ -127,6 +127,24 @@ NOT_A_SERVICE = {
               "mets la musique plus fort sur spotify", "mets la table"],
     "pt-PT": ["mete a música mais alta no spotify", "mete a mesa",
               "põe o portão no local"],
+}
+
+# a provider with a fixed catalogue gives these names
+STATIONS = ["Cadena SER", "Onda Cero Madrid", "Antena 1", "Radio Sol", "Cidade", "La Mola", "M80"]
+
+STATION = {
+    "es-ES": {"pon cadena ser": "cadena ser", "ponme antena 1": "antena 1",
+              "pon onda cero madrid": "onda cero madrid", "pon la cadena ser": "cadena ser"},
+    "fr-FR": {"mets cadena ser": "cadena ser", "mets antena 1": "antena 1"},
+    "pt-PT": {"põe a antena 1": "antena 1", "põe a m80": "m80",
+              "toca cidade": "cidade"},
+}
+
+NOT_A_STATION = {
+    "es-ES": ["pon la mesa", "pon la cadena en la puerta", "pon la mola", "pon cadena",
+              "pon hotel california", "pon sol", "pon cadena ser mañana en la lista"],
+    "fr-FR": ["mets la table", "mets la vie en rose"],
+    "pt-PT": ["põe a mesa", "põe a cidade", "liga a luz", "põe antena"],
 }
 
 # the short imperative: request -> the text a provider must search for
@@ -340,6 +358,32 @@ class TestPutMediaRequests(unittest.TestCase):
                 for utterance in rows:
                     with self.subTest(lang=lang, utterance=utterance):
                         self.assertIsNone(self._match(utterance, lang))
+
+    def test_a_full_name_that_a_provider_knows_is_media_evidence(self):
+        class Provider:
+            def __init__(self, names):
+                self.names = names
+
+            def known_names(self, lang):
+                if self.names is None:
+                    raise ConnectionError
+                return self.names
+
+        # two providers share the names, and a third has no network
+        providers = {"a": Provider(STATIONS), "b": Provider(STATIONS[:3]), "c": Provider(None)}
+        stop = Mock(wait=Mock(side_effect=[False, True]))
+        with patch.object(self.ocp, "media_providers", providers), \
+                patch.object(self.ocp, "known_names", {}), \
+                patch.object(self.ocp, "_stop_names", stop):
+            self.ocp._read_known_names()
+            self.assertEqual([c.args[0] for c in stop.wait.call_args_list],
+                             [0, opm.KNOWN_NAMES_RETRY])
+            self._assert_searches(STATION)
+            for rows in (NOT_A_STATION, NOT_MEDIA, CONTROL):
+                for lang, utterances in rows.items():
+                    for utterance in utterances:
+                        with self.subTest(lang=lang, utterance=utterance):
+                            self.assertIsNone(self._match(utterance, lang))
 
     def test_the_short_imperative_is_a_play_request(self):
         self._assert_searches(IMPERATIVE)
