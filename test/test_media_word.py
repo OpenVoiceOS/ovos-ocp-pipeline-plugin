@@ -1,6 +1,7 @@
 """A second provider search without the media word, and the news signal."""
 import unittest
 
+from ahocorasick_ner import AhocorasickNER
 from mediavocab import MediaType as MVMediaType, Release, Work
 from mediavocab.taxonomy import ProgrammeFormat
 from ovos_utils.fakebus import FakeBus
@@ -28,6 +29,7 @@ class Stations:
 def search(phrase, media_type, lang, provider):
     p = OCPPipelineMatcher.__new__(OCPPipelineMatcher)
     p.bus, p.config, p.media_providers = FakeBus(), {}, {"stations": provider}
+    p.ner, p.ocp_sessions = AhocorasickNER(), {}  # the classifier reads them
     return {r["title"]: r["match_confidence"]
             for r in p._search_providers(phrase, media_type, lang)}
 
@@ -58,7 +60,6 @@ class TestMediaWord(unittest.TestCase):
         for lang, phrase, titles in [
             ("en-US", "the radio", {None}),
             ("pt-PT", "a rádio", {None}),
-            ("pt-PT", "a música", {None}),
             ("pt-PT", "a rádio comercial", {"a rádio comercial", "comercial"}),
             ("it-IT", "la radio", {None}),
             ("it-IT", "la la la", {"la la la"}),
@@ -67,6 +68,35 @@ class TestMediaWord(unittest.TestCase):
                 provider = Stations()
                 search(phrase, MediaType.RADIO, lang, provider)
                 self.assertEqual({s.title or None for s in provider.asked}, titles)
+
+    def test_an_article_stays_for_the_other_types(self):
+        """A music service answers "une chanson", and has no answer without a title."""
+        for lang, media_type, phrase in [
+            ("fr-FR", MediaType.MUSIC, "de la musique"),
+            ("fr-FR", MediaType.MUSIC, "une chanson"),
+            ("fr-FR", MediaType.MUSIC, "de la musique de film"),
+            ("fr-FR", MediaType.MOVIE, "un film"),
+            ("it-IT", MediaType.MUSIC, "la musica"),
+            ("it-IT", MediaType.MUSIC, "una canzone"),
+            ("pt-PT", MediaType.MUSIC, "uma música"),
+            ("pt-PT", MediaType.MOVIE, "um filme"),
+            ("es-ES", MediaType.MUSIC, "la música"),
+            ("ca-ES", MediaType.MUSIC, "la música"),
+        ]:
+            with self.subTest(phrase):
+                provider = Stations()
+                search(phrase, media_type, lang, provider)
+                self.assertEqual([s.title for s in provider.asked], [phrase])
+
+    def test_a_type_that_nobody_serves_is_not_searched(self):
+        for lang, phrase, asked in [
+            ("en-US", "a movie", []), ("en-US", "an audiobook", []), ("en-US", "a podcast", []),
+            ("en-US", "a game", []), ("en-US", "", [None]),
+        ]:
+            with self.subTest(phrase):
+                provider = Stations()
+                search(phrase, MediaType.GENERIC, lang, provider)
+                self.assertEqual([s.title or None for s in provider.asked], asked)
 
     def test_one_search_without_an_edge_word(self):
         for lang, media_type, phrase in [
