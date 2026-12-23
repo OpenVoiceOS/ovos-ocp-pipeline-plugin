@@ -7,9 +7,11 @@ import socket
 import sys
 import threading
 import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest.mock import patch
 
 import pytest
+import requests
 from mediavocab import MediaType as MVMediaType, Release, Work
 from ovos_utils.fakebus import FakeBus
 from ovos_utils.ocp import MediaType
@@ -71,6 +73,43 @@ def network(request):
         net.released.set()
         for thread in set(threading.enumerate()) - before:
             thread.join(30)  # a retry must not reach the next test or the real network
+
+
+@pytest.fixture
+def open_connection():
+    """A session with an open connection, its URL and the paths that the server got."""
+    paths = []
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"  # keeps the connection open
+
+        def do_GET(self):
+            paths.append(self.path)
+            self.send_response(200)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def log_message(self, *_):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server.daemon_threads = True
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}"
+    with requests.Session() as session:
+        session.trust_env = False
+        session.get(f"{url}/before", timeout=5)
+        yield session, url, paths
+    server.shutdown()
+    server.server_close()
+
+
+@pytest.mark.parametrize("network", ["offline"], indirect=True)
+def test_a_connection_of_an_earlier_test_is_not_used(open_connection, network):
+    session, url, paths = open_connection
+    with pytest.raises(requests.ConnectionError):
+        session.get(f"{url}/after", timeout=5)
+    assert paths == ["/before"]
 
 
 def ask(name, config, media_type):
