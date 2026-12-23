@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.15a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.15a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.14a1...1.5.15a1)
+
+**Merged pull requests:**
+
+- test: ask each real provider offline, slow and without a key [\#221](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/221) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: log a provider error once and without its URL [\#218](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/218) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.14a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.14a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.13a2...1.5.14a1)
@@ -347,7 +356,6 @@
 **Merged pull requests:**
 
 - chore\(deps\): update actions/setup-python action to v6 [\#116](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/116) ([renovate[bot]](https://github.com/apps/renovate))
-- chore\(deps\): update actions/checkout action to v6 [\#115](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/115) ([renovate[bot]](https://github.com/apps/renovate))
 
 ## [1.1.19a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.19a1) (2025-12-18)
 
