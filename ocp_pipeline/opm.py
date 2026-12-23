@@ -1355,7 +1355,10 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             return True
         # strip_samples anchors on whole words and removes the longest sample
         # first, so "music" inside "music box" is not taken on its own
-        return not strip_samples(phrase, self._voc_words(lang)).strip()
+        articles = list(_locale_words(LOCALE_DIR, "put_link.voc", lang))
+        if articles and not strip_samples(phrase, articles).strip():
+            return False  # "la la la" names no medium
+        return not strip_samples(phrase, [*self._voc_words(lang), *articles]).strip()
 
     @staticmethod
     def _without_media_word(phrase: str, media_type: MediaType, lang: str) -> str:
@@ -1366,7 +1369,9 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         if media_type not in MEDIA_WORD_FILES:
             return ""
         from ovos_media_classifier.keyword import _LOCALE_DIR as CLF_LOCALE_DIR
-        fillers = _locale_words(LOCALE_DIR, "Filler.voc", lang)
+        # only some languages have a Filler.voc; put_link.voc has the articles
+        fillers = [*_locale_words(LOCALE_DIR, "Filler.voc", lang),
+                   *_locale_words(LOCALE_DIR, "put_link.voc", lang)]
         words = _locale_words(CLF_LOCALE_DIR, MEDIA_WORD_FILES[media_type], lang)
         phrase = _strip_edges(phrase or "", fillers)
         short = _strip_edges(phrase, words)

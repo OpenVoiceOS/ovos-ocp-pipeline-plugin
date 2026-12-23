@@ -40,6 +40,8 @@ class TestMediaWord(unittest.TestCase):
             ("en-US", MediaType.NEWS, "npr news", "npr"),
             ("pt-PT", MediaType.RADIO, "rádio tsf jazz", "tsf jazz"),
             ("pt-PT", MediaType.NEWS, "notícias tsf", "tsf"),
+            ("pt-PT", MediaType.RADIO, "a rádio comercial", "comercial"),
+            ("it-IT", MediaType.RADIO, "la radio deejay", "deejay"),
             ("pt-BR", MediaType.RADIO, "rádio cbn", "cbn"),
             ("es-ES", MediaType.RADIO, "radio marca", "marca"),
             ("fr-FR", MediaType.RADIO, "radio classique", "classique"),
@@ -51,6 +53,18 @@ class TestMediaWord(unittest.TestCase):
                 provider = Stations()
                 search(phrase, media_type, lang, provider)
                 self.assertEqual({s.title for s in provider.asked}, {phrase, short})
+
+    def test_an_article_and_the_word_name_nothing(self):
+        for lang, phrase, titles in [
+            ("en-US", "the radio", {None}),
+            ("pt-PT", "a rádio", {None}),
+            ("it-IT", "la radio", {None}),
+            ("it-IT", "la la la", {"la la la"}),
+        ]:
+            with self.subTest(phrase):
+                provider = Stations()
+                search(phrase, MediaType.RADIO, lang, provider)
+                self.assertEqual({s.title or None for s in provider.asked}, titles)
 
     def test_one_search_without_an_edge_word(self):
         for lang, media_type, phrase in [
