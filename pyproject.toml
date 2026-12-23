@@ -58,6 +58,18 @@ test = [
     "ovos-media-provider-youtube-music>=0.0.1a3; python_version >= '3.11'",
     # for asserting emitted results against the media service's own decoder
     "ovos-media>=2.1.1a1",
+    # test/test_provider_failures.py asks every published provider but mass,
+    # which does not accept ovos-plugin-manager 3
+    "ovos-media-provider-bandcamp>=0.0.1a6; python_version >= '3.11'",
+    "ovos-media-provider-pyradios>=0.0.1a9; python_version >= '3.11'",
+    "ovos-media-provider-soundcloud>=0.0.1a6; python_version >= '3.11'",
+    "ovos-media-provider-spotify>=0.0.1a9; python_version >= '3.11'",
+    "ovos-media-provider-tunein>=0.0.1a7; python_version >= '3.11'",
+    "ovos-media-provider-youtube>=0.0.1a7; python_version >= '3.11'",
+    "ovos-media-provider-youtube-music>=0.0.1a5; python_version >= '3.11'",
+    "ovos-media-provider-radio-spain>=0.0.1a5; python_version >= '3.11'",
+    "ovos-media-provider-radio-tuga>=0.0.1a5; python_version >= '3.11'",
+    "ovoscope>=1.16.4a2",
     # test/test_locale_registration.py registers every shipped locale under
     # padacioso, which expands a blank sample where padatious drops it.
     "padacioso>=1.2.0",
