@@ -1,4 +1,5 @@
 import os
+import re
 import threading
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError, as_completed
 from urllib.parse import urlsplit, urlunsplit
@@ -92,6 +93,13 @@ def _strip_edges(phrase: str, samples: List[str]) -> str:
         else:
             break
     return " ".join(words[start:end])
+
+
+def _error_text(error: Exception) -> str:
+    """Class and first line of ``error``, cut before a URL: a query can hold an API key."""
+    message = (str(error).splitlines() or [""])[0][:200]  # the pattern is slow on a long word
+    message = re.split(r"\S*(?:://|\burl:|\?\S*=)", message, maxsplit=1)[0]
+    return f"{type(error).__name__}: {message}".rstrip(" :")
 
 
 def _is_initialised(obj) -> bool:
@@ -290,8 +298,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         ``load_media_providers`` instantiates every installed provider that is
         not disabled by the per-provider ``enabled: false`` config gate.
         Runtime availability (missing API key, no network, ...) is the
-        provider's own concern -- it simply returns ``[]`` from
-        :meth:`MediaProvider.search`. When no providers are installed/enabled,
+        provider's own concern -- its :meth:`MediaProvider.search` returns
+        ``[]`` or raises. When no providers are installed/enabled,
         ``self.media_providers`` stays empty and ``_search_providers`` is a
         guaranteed no-op: the pipeline behaves exactly as the pre-existing
         bus-only OCP-skill path.
@@ -1455,20 +1463,6 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             "session_id": session_id,
         }
 
-    @staticmethod
-    def _safe_search(provider, signals, lang, **context):
-        """Call ``provider.search`` so one provider raising cannot abort the
-        multi-provider search, and cannot empty out the legacy bus results it
-        runs alongside. Returns ``[]`` on any exception. ``**context`` carries
-        the explicit MediaProvider kwargs (``supported_playback_types``,
-        ``blocked_genres``, ``region``, ``session_id``)."""
-        try:
-            return provider.search(signals, lang=lang, **context) or []
-        except Exception:
-            LOG.exception(f"MediaProvider '{getattr(provider, 'name', provider)}' "
-                          f"search failed")
-            return []
-
     def _search_providers(self, phrase: str, media_type: MediaType,
                           lang: str,
                           message: Optional[Message] = None) -> RawResultsList:
@@ -1478,11 +1472,10 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         alongside (not instead of) the legacy bus @ocp_search flow in
         :meth:`_execute_query`. Builds a :class:`mediavocab.Signals` from the
         classified media type and query, then runs every loaded provider
-        concurrently through a thread pool calling :meth:`_safe_search`
-        (which never raises -- a provider exception is caught/logged and
-        contributes no results, it cannot empty out the legacy window). Each
-        provider receives the query ``Signals``, ``lang`` and the
-        request-context kwargs from :meth:`_build_query_context`; a provider
+        concurrently through a thread pool. A provider may raise: its error
+        is logged once, and the results of the other providers and of the
+        legacy window stay. Each provider receives the query ``Signals``,
+        ``lang`` and the request-context kwargs from :meth:`_build_query_context`; a provider
         that cannot serve the query/context returns ``[]``. Each returned
         ``mediavocab.Release`` is bridged to the OCP playback result dict and
         added to the result pool by :meth:`_merge_provider_results`.
@@ -1567,10 +1560,11 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
         results: RawResultsList = []
         short_results: RawResultsList = []
+        failed = set()  # a provider that fails in both searches is logged once
         executor = ThreadPoolExecutor(max_workers=len(targets) * len(searches))
         try:
             futures = {
-                executor.submit(self._safe_search, p, signals, lang, **context):
+                executor.submit(p.search, signals, lang=lang, **context):
                     (name, signals, penalty)
                 for name, p in targets.items()
                 for signals, penalty in searches
@@ -1579,9 +1573,11 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                 for fut in as_completed(futures, timeout=max_timeout):
                     name, signals, penalty = futures[fut]
                     try:
-                        releases = fut.result() or []
-                    except Exception:
-                        LOG.exception(f"MediaProvider '{name}' search failed")
+                        releases = list(fut.result() or [])
+                    except Exception as e:
+                        if name not in failed:
+                            LOG.error(f"MediaProvider '{name}' search failed: {_error_text(e)}")
+                        failed.add(name)
                         continue
                     if len(releases) > MAX_PROVIDER_RESULTS:
                         LOG.debug(f"MediaProvider '{name}' returned "
@@ -2108,6 +2104,7 @@ class MycroftCPSLegacyPipeline(PipelinePlugin, OVOSAbstractApplication):
         if not _is_initialised(self):
             return
         self.mycroft_cps.shutdown()
+        self.default_shutdown()  # remove events registered via self.add_event
 
     def default_shutdown(self):
         if not _is_initialised(self):

@@ -1,5 +1,45 @@
 # Changelog
 
+## [1.5.14a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.14a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.13a2...1.5.14a1)
+
+**Merged pull requests:**
+
+- fix: a closed legacy pipeline stops handling music matches [\#219](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/219) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.5.13a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.13a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.13a1...1.5.13a2)
+
+**Merged pull requests:**
+
+- test: ask the provider plugins what the search skills answer [\#213](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/213) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.5.13a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.13a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.12a1...1.5.13a1)
+
+**Merged pull requests:**
+
+- fix: make the translation sync script run and write into the existing folders [\#215](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/215) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.5.12a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.12a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.11a1...1.5.12a1)
+
+**Merged pull requests:**
+
+- fix: keep one folder for the Dutch translations [\#212](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/212) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.5.11a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.11a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.10a1...1.5.11a1)
+
+**Merged pull requests:**
+
+- fix: drop the unused langcodes dependency [\#210](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/210) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.10a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.5.10a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.9a3...1.5.10a1)
@@ -296,10 +336,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.19a3...1.1.19a4)
 
-**Merged pull requests:**
-
-- chore\(deps\): update dependency python to 3.14 [\#111](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/111) ([renovate[bot]](https://github.com/apps/renovate))
-
 ## [1.1.19a3](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.19a3) (2025-12-19)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.19a2...1.1.19a3)
@@ -317,52 +353,25 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.18...1.1.19a1)
 
-**Merged pull requests:**
-
-- chore: Configure Renovate [\#110](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/110) ([renovate[bot]](https://github.com/apps/renovate))
-
 ## [1.1.18](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.18) (2025-11-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.18a4...1.1.18)
-
-**Merged pull requests:**
-
-- Release 1.1.18a4 [\#109](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/109) ([github-actions[bot]](https://github.com/apps/github-actions))
 
 ## [1.1.18a4](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.18a4) (2025-11-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.18a3...1.1.18a4)
 
-**Merged pull requests:**
-
-- Update ovos-plugin-manager version range [\#108](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/108) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.1.18a3](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.18a3) (2025-10-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.18a2...1.1.18a3)
-
-**Merged pull requests:**
-
-- Release 1.1.18a3 [\#107](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/107) ([github-actions[bot]](https://github.com/apps/github-actions))
-- es-es/translate [\#106](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/106) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 ## [1.1.18a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.18a2) (2025-10-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.18a1...1.1.18a2)
 
-**Merged pull requests:**
-
-- Release 1.1.18a2 [\#105](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/105) ([github-actions[bot]](https://github.com/apps/github-actions))
-- es-es/translate [\#104](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/104) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
-
 ## [1.1.18a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.18a1) (2025-09-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.17a2...1.1.18a1)
-
-**Merged pull requests:**
-
-- Release 1.1.18a1 [\#103](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/103) ([github-actions[bot]](https://github.com/apps/github-actions))
-- fix: make orjson optional [\#102](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/102) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.1.17a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.17a2) (2025-08-01)
 
