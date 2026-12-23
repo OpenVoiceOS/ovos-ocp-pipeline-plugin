@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.2a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.2a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.1a1...1.6.2a1)
+
+**Merged pull requests:**
+
+- fix: keep results that a playback backend can play [\#227](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/227) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.1a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.0a1...1.6.1a1)
+
 ## [1.6.0a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.0a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.5.15a2...1.6.0a1)
@@ -341,10 +353,6 @@
 ## [1.1.19a6](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.19a6) (2026-01-19)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.19a5...1.1.19a6)
-
-**Merged pull requests:**
-
-- da-dk/translate [\#122](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/122) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 ## [1.1.19a5](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.19a5) (2025-12-20)
 
