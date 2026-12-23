@@ -222,19 +222,43 @@ class TestAdditiveMerge(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 class TestProviderExceptionIsolation(unittest.TestCase):
-    def test_safe_search_absorbs_exception(self):
-        provider = _provider("boom.provider", raises=RuntimeError("boom"))
-        result = OCPPipelineMatcher._safe_search(provider, "signals", "en-us")
-        self.assertEqual(result, [])
+    def test_the_error_is_logged_once_without_a_url(self):
+        for error, text in [
+            (RuntimeError("boom"), "RuntimeError: boom"),
+            (OSError("401 Unauthorized for url: https://api.x/find?key=SECRET"),
+             "OSError: 401 Unauthorized for"),
+            (OSError("Pool(host='api.x'): Max retries exceeded with url: /find?key=SECRET (Caused by x)"),
+             "OSError: Pool(host='api.x'): Max retries exceeded with"),
+            (ValueError("bad reply of /find?key=SECRET"), "ValueError: bad reply of"),
+            (ValueError("no result\nhttps://api.x/?key=SECRET"), "ValueError: no result"),
+            (KeyError(), "KeyError"),
+        ]:
+            with self.subTest(text), patch("ocp_pipeline.opm.LOG") as log:
+                p = _make_pipeline(media_providers={
+                    "boom.provider": _provider("another name", raises=error)})
+                self.assertEqual(p._search_providers("x", MediaType.GENERIC, "en-us"), [])
+                log.error.assert_called_once_with(
+                    f"MediaProvider 'boom.provider' search failed: {text}")
+                log.exception.assert_not_called()
+
+    def test_an_answer_that_is_no_list_leaves_the_other_results(self):
+        bad = MagicMock()
+        bad.search.return_value = 42
+        good = _provider("good.provider", releases=[
+            _release("Good Song", MVMediaType.MUSIC, "http://good/1", conf=0.9)])
+        p = _make_pipeline(media_providers={"bad": bad, "good.provider": good})
+        results = p._search_providers("good song", MediaType.GENERIC, "en-us")
+        self.assertEqual([r["title"] for r in results], ["Good Song"])
 
     def test_raising_provider_does_not_empty_dispatch_results(self):
-        good = _provider("good.provider")
+        good = _provider("good.provider", releases=[
+            _release("Good Song", MVMediaType.MUSIC, "http://good/1", conf=0.9)])
         boom = _provider("boom.provider", raises=RuntimeError("boom"))
         p = _make_pipeline(media_providers={"boom.provider": boom,
                                             "good.provider": good})
         results = p._search_providers("play something", MediaType.GENERIC,
                                       "en-us")
-        self.assertEqual(results, [])
+        self.assertEqual([r["title"] for r in results], ["Good Song"])
         self.assertTrue(boom.search.called)
         self.assertTrue(good.search.called)
 
