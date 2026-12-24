@@ -1218,7 +1218,11 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         :meth:`classify_media` means this is an OCP query.
         """
         lang = standardize_lang(lang)
-        m, p = self.classify_media(query, lang)
+        labels = self._default_valid_labels()
+        if len(labels) == 1:
+            # classify_media answers the only label for any sentence
+            labels = list(MediaType)
+        m, p = self.classify_media(query, lang, valid_labels=labels)
         return m != MediaType.GENERIC, p
 
     def _should_resume(self, phrase: str, lang: str, message: Optional[Message] = None) -> bool:

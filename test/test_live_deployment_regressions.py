@@ -114,6 +114,21 @@ class TestProvidersDriveClassification(unittest.TestCase):
         self.assertEqual(media, MediaType.MUSIC)
         self.assertGreater(conf, 0.0)
 
+    def test_one_served_type_does_not_take_every_utterance(self):
+        """A box with only a radio provider still hears questions that are not media."""
+        p = _make_pipeline()
+        p.provider_media_types = [MediaType.RADIO]
+        for utterance in ("what time is it", "turn on the kitchen lights", "tell me a joke"):
+            with self.subTest(utterance=utterance):
+                self.assertFalse(p.is_ocp_query(utterance, "en-us")[0])
+        for utterance in ("some music", "a radio station"):
+            with self.subTest(utterance=utterance):
+                self.assertTrue(p.is_ocp_query(utterance, "en-us")[0])
+        # the name of a station that holds the word radio needs no play verb
+        self.assertTrue(p.is_ocp_query("rádio comercial", "pt-pt")[0])
+        # the search still goes to the one type that can answer
+        self.assertEqual(p.classify_media("some music", "en-us"), (MediaType.RADIO, 1.0))
+
     def test_provider_media_types_join_the_valid_labels(self):
         p = _make_pipeline()
         p.media2skill[MediaType.GENERIC] = ["ovos-skill-favorites"]
