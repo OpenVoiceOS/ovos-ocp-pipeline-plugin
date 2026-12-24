@@ -215,8 +215,13 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         self.media2skill = {
             m: [] for m in MediaType
         }
-        self.entity_csvs = self.config.get("entity_csvs", [])  # user defined keyword csv files
         self.ner = AhocorasickNER()
+        self.entity_csvs = self.config.get("entity_csvs", [])  # user defined keyword csv files
+        for path in self.entity_csvs:
+            try:
+                self._add_entities(path)
+            except (OSError, ValueError) as e:
+                LOG.error(f"failed to load the entity csv {path}: {e}")
 
         # in-process MediaProvider plugins (opm.media.provider). These run
         # ALONGSIDE the legacy bus-broadcast @ocp_search skill flow (not
@@ -353,13 +358,15 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         bus-only OCP-skill path.
 
         The whole in-process window has an explicit off-switch: setting
-        ``media_providers.enabled`` to ``false`` in the OCP pipeline config
-        skips loading entirely (default: enabled).
+        ``media_providers.enabled`` to ``false`` in the OCP pipeline config,
+        or in the top-level block when the pipeline has none, skips loading
+        entirely (default: enabled).
         """
         cfg = self.config.get("media_providers", None)
-        if isinstance(cfg, dict) and cfg.get("enabled") is False:
-            # documented off-switch: `media_providers.enabled: false` in the
-            # OCP pipeline config disables the in-process window entirely and
+        switch = Configuration().get("media_providers") if cfg is None else cfg
+        if isinstance(switch, dict) and switch.get("enabled") is False:
+            # documented off-switch: `media_providers.enabled: false`
+            # disables the in-process window entirely and
             # restores the pure legacy bus-only search.
             LOG.info("in-process MediaProvider dispatch disabled by config "
                      "(media_providers.enabled = false)")
@@ -478,6 +485,14 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             if MediaType.ADULT in media:
                 self.ner.add_word("porn_streaming_service", a)
 
+    def _add_entities(self, csv_path: str):
+        """Add the names of a file with a header line and then ``label,name``."""
+        with open(csv_path, encoding="utf-8") as f:
+            for line in f.read().split("\n")[1:]:
+                if line.strip():
+                    label, value = line.split(",", 1)
+                    self.ner.add_word(label, value)
+
     def handle_skill_keyword_register(self, message: Message):
         """
         Register skill-provided keywords and samples for entity recognition.
@@ -491,13 +506,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         csv_path = message.data.get("csv")
 
         if csv_path:
-            with open(csv_path) as f:
-                lines = f.read().split("\n")[1:]
-                for l in lines:
-                    if not l.strip():
-                        continue
-                    label, value = l.split(",", 1)
-                    self.ner.add_word(label, value)
+            self._add_entities(csv_path)
 
         for s in samples:
             self.ner.add_word(kw_label, s)
