@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.6.8a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.8a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.7a2...1.6.8a1)
+
+**Merged pull requests:**
+
+- fix: playback\_mode keeps the results of the kind that it names [\#252](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/252) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: remove one play verb from a request, never a word of the title [\#246](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/246) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.7a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.7a2) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.7a1...1.6.7a2)
@@ -345,10 +354,6 @@
 ## [1.1.22a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.22a1) (2026-06-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.21a6...1.1.22a1)
-
-**Merged pull requests:**
-
-- refactor: decouple .voc matching from ovos-workshop \(ovos-spec-tools voc\_match\) [\#139](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/139) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.1.21a6](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.21a6) (2026-06-23)
 
