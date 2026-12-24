@@ -830,6 +830,12 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                                           skill_id=OCP_ID,
                                           utterance=utterance)
 
+        # content filter: blocked content (adult by default) never routes
+        blocked, reason = self.is_blocked_content(utterance, lang)
+        if blocked:
+            LOG.info(f"OCP query blocked by content filter ({reason})")
+            return None
+
         sess = SessionManager.get(message)
         # if a skill was explicitly requested, search it first
         valid_skills = [
@@ -901,7 +907,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         utterance = message.data["utterance"].lower()
         query = utterance
         match = self._process_play_query(query, utterance, self.lang, {"conf": 1.0})
-        self.bus.emit(message.forward(match.match_type, match.match_data))
+        if match:
+            self.bus.emit(message.forward(match.match_type, match.match_data))
 
     def handle_play_favorites_intent(self, message: Message):
         LOG.info("playing favorite tracks")
