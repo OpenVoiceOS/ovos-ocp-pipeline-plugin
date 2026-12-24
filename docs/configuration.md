@@ -97,7 +97,7 @@ The plugin does not filter search results by genre.
 | `media.supported_playback_types` | The playback types of the device, for providers |
 | `media_content_filter.blocked_genres` | Blocked genres for providers, `["adult"]` by default |
 | `allow_adult_content` or `media_content_filter.allow_adult_content` | Removes `adult` from the blocked genres for providers |
-| `location.city.region.country.code` | The country code that providers get as `region`. The default `location` block has `state`, not `region`, so providers get no region |
+| `location.city.region.country.code` | The country code that providers get as `region`. The default `location` block has `state`, not `region`, so providers get no region: [issue 268](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/268) |
 
 ---
 

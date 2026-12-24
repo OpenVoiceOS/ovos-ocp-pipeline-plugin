@@ -88,7 +88,7 @@ The [content filter](configuration.md#content-filter) can decline the request.
 ## "Put" requests
 
 In some languages, a verb such as "metti", "pon" or "põe" asks to play media and also to set things.
-The medium stage takes such a request only with media evidence:
+When the plugin classifies the request, the medium stage takes it only with media evidence:
 
 - A registered name of five characters or more: "metti i queen".
 - A music genre, in the languages that have `music_genre.voc`: "posa jazz".
@@ -100,7 +100,9 @@ The [languages](languages.md) page lists the languages with "put" requests.
 
 ## Name a skill
 
-When the utterance holds an alias of an announced skill, the high stage searches that skill first.
+When the utterance holds an alias of an announced skill, the plugin searches that skill first, if the skill serves the media type of the request.
+A request without a media word can have the type `GENERIC`.
+All skills then get it at the same time, unless the named skill serves `GENERIC`.
 The alias stays in the search text.
 
 ## Match examples

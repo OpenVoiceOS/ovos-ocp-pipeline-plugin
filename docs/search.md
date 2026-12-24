@@ -21,8 +21,9 @@ MediaProvider plugins replace the OCP search skills.
 The skill window runs only when a skill has announced itself.
 When no skill and no provider is registered, the plugin speaks `no.media.skills`.
 
-A request that names a skill goes to that skill first, and the providers get no request.
-When that skill gives no result, all skills get the request.
+A request that names a skill goes to that skill first, when the skill serves the media type of the request.
+The providers get no request.
+When the skill does not serve that type, or gives no result, all skills get the request.
 The plugin does not filter the results of a request that names a skill.
 
 ## Skill window
@@ -95,7 +96,6 @@ A `stop` from the stop pipeline also stops playback in a session that plays or i
 
 ## Limits
 
-- A search on `ovos.common_play.search` gets no reply when the best result is a `PluginStream`: [issue 256](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/256).
 - A provider result does not keep the album: [issue 201](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/201).
 - The classic audio service path can hang during the extraction of an address: [issue 36](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/36).
 
