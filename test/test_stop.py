@@ -194,6 +194,32 @@ class TestStopDuringASearch(unittest.TestCase):
                 self._play(lambda: None, ocp_available=ocp_available)
                 self._assert_no_playback()
 
+    def test_a_stop_while_the_legacy_player_starts(self):
+        self.ocp.legacy_api.play.side_effect = lambda *args, **kwargs: self.ocp.stop_session(self.sess)
+        self._play(lambda: None)
+        self.assertEqual(self.ocp.ocp_sessions[self.sess.session_id].player_state, PlayerState.STOPPED)
+        self.assertFalse(self.ocp.can_stop(self._message("ovos.stop.ping", self.sess)))
+
+    def test_a_stopped_request_leaves_the_state_of_the_next_one(self):
+        """The address of the first stream arrives when the second song plays."""
+        slow = PluginStream(stream="one", extractor_id="test", title="slow", skill_id="slow.skill",
+                            match_confidence=90, media_type=MediaType.MUSIC,
+                            playback=PlaybackType.AUDIO)
+
+        def extract_uri(*args, **kwargs):
+            self.ocp.stop_session(self.sess)
+            self._play(lambda: None)
+            return "http://example.com/slow.mp3"
+
+        with patch.object(PluginStream, "extract_uri", extract_uri):
+            self._play(lambda: None, results=[slow])
+        self.ocp.legacy_api.play.assert_called_once()
+        self.assertEqual(self.ocp.legacy_api.play.call_args.args[0], self.stream.uri)
+        player = self.ocp.ocp_sessions[self.sess.session_id]
+        self.assertEqual(player.player_state, PlayerState.PLAYING)
+        self.assertEqual(player.skill_id, "test.skill")
+        self.assertTrue(self.ocp.can_stop(self._message("ovos.stop.ping", self.sess)))
+
     def test_a_stop_while_the_stream_address_is_read(self):
         """The legacy audio service gets the address of the stream, and a plugin reads it first."""
         stream = PluginStream(stream="one", extractor_id="test", title="one", skill_id="test.skill",

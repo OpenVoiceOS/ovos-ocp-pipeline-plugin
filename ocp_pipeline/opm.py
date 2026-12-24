@@ -990,6 +990,9 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             player.player_state = PlayerState.PLAYING
             player.media_type = best.media_type
             self.update_player_proxy(player)
+            if stopped.is_set():
+                self._undo_playing(player)
+                return
             # add active skill to session. A result from an in-process
             # MediaProvider carries the provider's name as skill_id; that is
             # no skill on the bus, so nothing would answer its stop ping or
@@ -1005,15 +1008,19 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             elif not stopped.is_set():
                 self.ocp_api.play(tracks=[best], utterance=query, source_message=message)
             if stopped.is_set():
-                # the stop can come before the state PLAYING was stored above
-                player.player_state = PlayerState.STOPPED
-                player.skill_id = None
-                self.update_player_proxy(player)
                 return
             self.ocp_api.populate_search_results(tracks=results,
                                                  replace=True,
                                                  sort_by_conf=False,  # already sorted
                                                  source_message=message)
+
+    def _undo_playing(self, player: OCPPlayerProxy):
+        """For a stop that came just before the state PLAYING was stored.
+
+        Call it directly after that: later, the state can belong to the next request."""
+        player.player_state = PlayerState.STOPPED
+        player.skill_id = None
+        self.update_player_proxy(player)
 
     def handle_open_intent(self, message: Message):
         LOG.info("Requesting OCP homescreen")
@@ -2086,6 +2093,9 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                 player.player_state = PlayerState.PLAYING
                 player.skill_id = r.skill_id
                 self.update_player_proxy(player)
+                if stopped and stopped.is_set():
+                    self._undo_playing(player)
+                    return
             else:
                 self.legacy_api.queue(real_uri, source_message=message)
 
