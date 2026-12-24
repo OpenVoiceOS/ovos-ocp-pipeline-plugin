@@ -1,13 +1,20 @@
 # Changelog
 
+## [1.6.11a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.11a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.10a1...1.6.11a1)
+
+**Merged pull requests:**
+
+- fix: entity\_csvs and the top-level provider switch have an effect [\#265](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/265) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: one served media type does not make every sentence a media request [\#264](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/264) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.10a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.10a1) (2026-12-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.9a2...1.6.10a1)
 
 **Merged pull requests:**
 
-- fix: entity\_csvs and the top-level provider switch have an effect [\#265](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/265) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: one served media type does not make every sentence a media request [\#264](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/264) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: the reply to a media search can carry a PluginStream [\#261](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/261) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.6.9a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.9a2) (2026-12-24)
@@ -344,10 +351,6 @@
 ## [1.1.25a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.25a1) (2026-07-14)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.24a1...1.1.25a1)
-
-**Merged pull requests:**
-
-- fix: deduplicate locale dirs to fix macOS wheel extraction [\#147](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/147) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.1.24a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.24a1) (2026-07-04)
 
