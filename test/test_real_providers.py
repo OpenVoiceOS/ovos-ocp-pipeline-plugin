@@ -160,6 +160,8 @@ class TestPublishedProviderDiscovery(unittest.TestCase):
             p._load_media_providers()
 
         self.assertIn("local", p.media_providers)
+        # the others ask real sites
+        p.media_providers = {"local": p.media_providers["local"]}
         p.bus = FakeBus()
         results = p._search_providers("config probe", MediaType.MUSIC, "en-us")
         self.assertIn("Config Probe", {r["title"] for r in results})
