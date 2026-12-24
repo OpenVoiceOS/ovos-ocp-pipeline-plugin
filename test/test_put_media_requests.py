@@ -146,6 +146,15 @@ PLAYER = {
               "reproduce la anterior canción": "ocp:prev"},
 }
 
+NEVER_A_SEARCH = {
+    "de-DE": ["spiel weiter", "spiele weiter", "spiel fortsetzen", "spiel pausieren",
+              "spiel anhalten", "spiel stoppen", "spiel beenden", "spiel schließen",
+              "spiel öffnen", "spiel starten", "spiel neu starten", "spiel laden",
+              "spiel speichern", "spiel wiederholen", "spiel wechseln",
+              "spiel nächstes lied", "spiel vorheriges lied"],
+    "es-ES": ["reproduce la siguiente canción", "reproduce la anterior canción"],
+}
+
 # "spiel" is also the noun "game"
 NOUN = ["das spiel ist aus", "ein spiel für zwei", "welches spiel läuft heute"]
 
@@ -369,15 +378,35 @@ class TestPutMediaRequests(unittest.TestCase):
                     self.assertIsNotNone(match)
                     self.assertEqual(match.match_type, match_type)
 
-    def test_a_request_to_the_game_is_not_a_search(self):
+    def test_a_request_to_the_player_or_the_game_is_never_a_search(self):
         player = self.ocp.get_player()
-        for utterance in ("spiel weiter", "spiele weiter", "spiel beenden", "spiel speichern"):
-            with self.subTest(utterance=utterance):
-                self.assertIsNone(self._match(utterance, "de-DE"))
+        for media_type, state in ((MediaType.GENERIC, PlayerState.STOPPED),
+                                  (MediaType.MUSIC, PlayerState.PLAYING),
+                                  (MediaType.MUSIC, PlayerState.PAUSED),
+                                  (MediaType.GAME, PlayerState.PLAYING)):
+            with patch.object(player, "media_type", media_type), \
+                    patch.object(player, "player_state", state), \
+                    patch.object(self.ocp, "get_player", return_value=player):
+                for lang, rows in NEVER_A_SEARCH.items():
+                    for utterance in rows:
+                        with self.subTest(utterance=utterance, media_type=media_type, state=state):
+                            match = self._match(utterance, lang)
+                            if state == PlayerState.STOPPED:
+                                self.assertIsNone(match)
+                            elif match:
+                                self.assertNotEqual(match.match_type, "ocp:play")
+
+    def test_a_request_to_the_game_reaches_it(self):
+        player = self.ocp.get_player()
         with patch.object(player, "media_type", MediaType.GAME), \
                 patch.object(player, "player_state", PlayerState.PLAYING), \
                 patch.object(self.ocp, "get_player", return_value=player):
-            self.assertEqual(self._match("spiel speichern", "de-DE").match_type, "ocp:save_game")
+            for utterance, match_type in (("spiel speichern", "ocp:save_game"),
+                                          ("spiel laden", "ocp:load_game"),
+                                          ("spiel pausieren", "ocp:pause"),
+                                          ("spiel stoppen", "ocp:media_stop")):
+                with self.subTest(utterance=utterance):
+                    self.assertEqual(self._match(utterance, "de-DE").match_type, match_type)
 
     def test_the_noun_spiel_stays_in_the_search_text(self):
         for utterance in NOUN:
