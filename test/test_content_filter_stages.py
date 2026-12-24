@@ -31,8 +31,12 @@ class TestContentFilterStages(unittest.TestCase):
         self.assertEqual(matches["match_high"].match_type, "ocp:play")
 
     def test_other_requests_still_match(self):
-        match = self._matcher().match_high(["play some jazz"], "en-US")
-        self.assertEqual(match.match_type, "ocp:play")
+        ocp = self._matcher()
+        for utterance in ("play some jazz", "play hardcore punk", "play nude by radiohead"):
+            with self.subTest(utterance=utterance):
+                match = ocp.match_high([utterance], "en-US")
+                self.assertIsNotNone(match)
+                self.assertEqual(match.match_type, "ocp:play")
 
     def test_a_blocked_play_search_message_plays_nothing(self):
         ocp = self._matcher()
