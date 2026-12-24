@@ -124,6 +124,8 @@ class TestProvidersDriveClassification(unittest.TestCase):
         for utterance in ("some music", "a radio station"):
             with self.subTest(utterance=utterance):
                 self.assertTrue(p.is_ocp_query(utterance, "en-us")[0])
+        # the name of a station that holds the word radio needs no play verb
+        self.assertTrue(p.is_ocp_query("rádio comercial", "pt-pt")[0])
         # the search still goes to the one type that can answer
         self.assertEqual(p.classify_media("some music", "en-us"), (MediaType.RADIO, 1.0))
 
