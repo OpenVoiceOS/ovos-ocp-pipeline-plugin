@@ -913,12 +913,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         # search common play skills
         results = self._search(phrase, media_type, lang, message=message)
         best = self.select_best(results, message)
-        results = [r.as_dict if isinstance(best, (MediaEntry, Playlist)) else r
-                   for r in results]
-        if isinstance(best, (MediaEntry, Playlist)):
-            best = best.as_dict
-        self.bus.emit(message.response(data={"results": results,
-                                             "best": best,
+        self.bus.emit(message.response(data={"results": [r.as_dict for r in results],
+                                             "best": best.as_dict if best else None,
                                              "media_type_conf": float(prob)}))
 
     def handle_play_search(self, message: Message):
