@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from ahocorasick_ner import AhocorasickNER
-from ovos_utils.ocp import MediaType
+from ovos_utils.ocp import MediaType, PlayerState
 
 import ocp_pipeline.opm as opm
 from ocp_pipeline.opm import OCPPipelineMatcher
@@ -134,6 +134,20 @@ IMPERATIVE = {
     "de-DE": {"spiel wonderwall": "wonderwall"},
     "es-ES": {"reproduce hotel california": "hotel california"},
 }
+
+# a request to the player, or to the game, that starts with the short imperative
+PLAYER = {
+    "de-DE": {"spiel weiter": "ocp:resume",
+              "spiele weiter": "ocp:resume",
+              "spiel beenden": "ocp:media_stop",
+              "spiel nächstes lied": "ocp:next",
+              "spiel vorheriges lied": "ocp:prev"},
+    "es-ES": {"reproduce la siguiente canción": "ocp:next",
+              "reproduce la anterior canción": "ocp:prev"},
+}
+
+# "spiel" is also the noun "game"
+NOUN = ["das spiel ist aus", "ein spiel für zwei", "welches spiel läuft heute"]
 
 # request -> a title that the search text must not cut
 TITLES = {
@@ -342,6 +356,33 @@ class TestPutMediaRequests(unittest.TestCase):
 
     def test_the_short_imperative_is_a_play_request(self):
         self._assert_searches(IMPERATIVE)
+
+    def test_the_short_imperative_controls_the_player(self):
+        player = self.ocp.get_player()
+        for lang, rows in PLAYER.items():
+            for utterance, match_type in rows.items():
+                state = PlayerState.PAUSED if match_type == "ocp:resume" else PlayerState.PLAYING
+                with self.subTest(lang=lang, utterance=utterance), \
+                        patch.object(player, "player_state", state), \
+                        patch.object(self.ocp, "get_player", return_value=player):
+                    match = self._match(utterance, lang)
+                    self.assertIsNotNone(match)
+                    self.assertEqual(match.match_type, match_type)
+
+    def test_a_request_to_the_game_is_not_a_search(self):
+        player = self.ocp.get_player()
+        for utterance in ("spiel weiter", "spiele weiter", "spiel beenden", "spiel speichern"):
+            with self.subTest(utterance=utterance):
+                self.assertIsNone(self._match(utterance, "de-DE"))
+        with patch.object(player, "media_type", MediaType.GAME), \
+                patch.object(player, "player_state", PlayerState.PLAYING), \
+                patch.object(self.ocp, "get_player", return_value=player):
+            self.assertEqual(self._match("spiel speichern", "de-DE").match_type, "ocp:save_game")
+
+    def test_the_noun_spiel_stays_in_the_search_text(self):
+        for utterance in NOUN:
+            with self.subTest(utterance=utterance):
+                self.assertEqual(self.ocp._search_text(utterance, "de-DE"), utterance)
 
     def test_a_title_stays_whole(self):
         for lang, rows in TITLES.items():

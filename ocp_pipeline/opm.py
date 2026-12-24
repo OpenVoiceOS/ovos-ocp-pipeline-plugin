@@ -1392,10 +1392,10 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         video_only = voc_match(phrase, "video_only", lang=lang, locale=LOCALE_DIR)
         if self.config.get("playback_mode") == PlaybackMode.VIDEO_ONLY:
             # select only from VIDEO results if preference is set
-            audio_only = True
+            video_only = True
         elif self.config.get("playback_mode") == PlaybackMode.AUDIO_ONLY:
             # select only from AUDIO results if preference is set
-            video_only = True
+            audio_only = True
 
         # check if user said "play XXX audio only"
         if audio_only or not player.ocp_available:
