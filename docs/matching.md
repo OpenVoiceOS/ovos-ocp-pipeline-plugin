@@ -101,7 +101,7 @@ The [languages](languages.md) page lists the languages with "put" requests.
 ## Name a skill
 
 When the high stage takes an utterance that holds an alias of an announced skill, the plugin searches that skill first, if the skill serves the media type of the request.
-The medium and low stages do not look for an alias: all skills and providers get the request.
+The medium and low stages can accept an utterance because it holds an alias, but they do not search the named skill first. The skill search and the provider search then run at the same time.
 A request without a media word can have the type `GENERIC`.
 All skills then get it at the same time, unless the named skill serves `GENERIC`.
 The alias stays in the search text.

@@ -21,8 +21,8 @@ MediaProvider plugins replace the OCP search skills.
 The skill window runs only when a skill has announced itself.
 When no skill and no provider is registered, the plugin speaks `no.media.skills`.
 
-Only the high stage and `ovos.common_play.play_search` look for the name of a skill in the request.
-Such a request goes to the named skill first, when the skill serves the media type of the request.
+Only the high stage and `ovos.common_play.play_search` can send a request to a named skill first.
+They do this when the request holds an alias of the skill, and the skill serves the media type of the request.
 The providers get no request.
 When the skill does not serve that type, or gives no result, all skills get the request.
 The plugin does not filter the results of a request that names a skill.
