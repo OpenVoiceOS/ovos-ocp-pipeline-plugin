@@ -1,12 +1,19 @@
 # Changelog
 
+## [1.6.14a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.14a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.13a1...1.6.14a1)
+
+**Merged pull requests:**
+
+- fix: a stop during a search cancels the search [\#262](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/262) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.13a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.13a1) (2026-12-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.12a1...1.6.13a1)
 
 **Merged pull requests:**
 
-- fix: a stop during a search cancels the search [\#262](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/262) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: take put requests that name a service, and more volume phrases [\#238](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/238) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.6.12a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.12a1) (2026-12-24)
