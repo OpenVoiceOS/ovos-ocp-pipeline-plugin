@@ -64,16 +64,23 @@ This stage does not require an installed skill or provider.
 
 The classifier can only answer with a media type that a skill or a provider serves.
 When none serves a type, the classifier can answer with each type.
-When exactly one type is served, the plugin does not classify.
+When exactly one type is served, and it is not `GENERIC`, the plugin does not classify.
 It takes that type, and the stage accepts each utterance that gets to it.
 A volume or track request with a "put" verb, and a blocked request, are the exceptions.
+When only `GENERIC` is served, the classifier can answer with each type.
 
 The [content filter](configuration.md#content-filter) can decline a request.
-The plugin removes the words of `Play.voc` from the text that it searches for.
+The plugin removes one play verb, at most, from the text that it searches for.
+The verb is a word of `Play.voc`.
+The plugin takes the first one, so a later verb in a title stays.
+In eu-ES, where the verb can be last, the plugin can take the last one.
+"play play by moby" searches for "play by moby".
 
 ## Low stage
 
 The low stage needs a name that a skill registered with `ovos.common_play.register_keyword`.
+The aliases of `ovos.common_play.announce` also count.
+This applies to a skill that serves music, movies, short films, podcasts, audiobooks, news, TV, radio or adult content.
 The name must have five characters or more.
 The classifier confidence must be `0.3` or more.
 The [content filter](configuration.md#content-filter) can decline the request.
@@ -117,7 +124,6 @@ The "metti i queen" row needs a skill that registered the name "Queen".
 
 ## Limits
 
-- The plugin removes each play verb from a request, also from a title: [issue 245](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/245).
 - A "put" verb with only a station name does not match without a registered name: [issue 249](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/249).
 - Some volume requests with a "put" verb start a search: [issue 230](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/230).
 - When a named service has no result, another service plays without a notice: [issue 248](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/248).

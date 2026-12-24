@@ -13,7 +13,7 @@ This page tells you how to add providers and how to configure them.
 
 ## Install
 
-The `providers` extra installs the published set:
+The `providers` extra installs the packages of the [table below](#provider-names):
 
 ```bash
 uv pip install --prerelease=allow "ovos-ocp-pipeline-plugin[providers]"
@@ -43,6 +43,9 @@ Each provider package sets its own name.
 | `ovos-media-provider-youtube-music` | `youtube_music` |
 
 The `mass` package has a Python version marker in `pyproject.toml`.
+
+Other providers are separate packages.
+Two examples are `ovos-media-provider-radio-spain` (name `radio_spain`) and `ovos-media-provider-radio-tuga` (name `radio_tuga`).
 
 ## Configure
 

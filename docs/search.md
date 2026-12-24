@@ -45,7 +45,8 @@ The context holds the playback types of the device, the blocked genres, the regi
 - When such a request names a media type that no one serves, the providers get no request.
 - For radio and news, the plugin also searches without the media word: "TSF Jazz radio" and "TSF Jazz".
 - A result of the shorter phrase loses 5 points.
-- The plugin keeps the first 50 results of each provider.
+- The plugin keeps the first 50 results of each provider search.
+- A radio or news request can run two searches for each provider.
 - The window ends after `max_timeout` seconds.
 - When a provider raises an error, the plugin logs it and keeps the other results.
 
@@ -56,10 +57,12 @@ It drops a provider result when a skill result has the same address.
 For this test, `http` and `https` are equal, and a final `/` does not count.
 It keeps all playlists.
 
-A provider that declares no media types cannot win a typed request against a source that does.
-The plugin caps its confidence at `50`.
+A provider can declare no media types.
+For a typed request, the plugin caps its confidence at `50`.
 The cap is `49` when another source answers with `50` or more.
-A `min_score` above the cap removes these results.
+The capped result then ranks below that answer.
+A result of another source below `50` can lose against a capped result.
+A `min_score` above the cap removes the capped results.
 
 ## Filters
 
@@ -68,13 +71,13 @@ A `min_score` above the cap removes these results.
 | `min_score` | A result with a lower confidence |
 | `filter_media` | A result of another media type, when the type is not `GENERIC`. Playlists stay |
 | `filter_SEI` | An address that needs a stream extractor or a playback backend that is not available |
-| "audio only" words | A result that is not audio |
-| "video only" words | A result that is not video |
+| "audio only" words | A result that is not audio. Playlists stay with the OCP player |
+| "video only" words | A result that is not video. Playlists stay |
 | Classic audio service | A result that is not audio |
 
 The words come from `audio_only.voc` and `video_only.voc`.
-The `playback_mode` key has a defect: [issue 251](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/251).
-The value `10` keeps video results, and the value `20` keeps audio results.
+The `playback_mode` key sets the same filters without the words: `10` keeps audio results, and `20` keeps video results.
+The "audio only" words and the classic audio service win over the value `20`.
 
 ## Choose and play
 

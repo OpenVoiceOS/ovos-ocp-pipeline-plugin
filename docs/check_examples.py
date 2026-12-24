@@ -74,16 +74,23 @@ for r in intent_rows:
 
 # match examples come from the test files
 examples = rows("docs/matching.md", "Language")
-for lang, utterance, _, _, query, test in examples:
+for lang, utterance, _, result, query, test in examples:
     text = read(plain(test))
-    for value in filter(None, (utterance, query)):
+    for value in filter(None, (lang, utterance, query)):
         if value not in text:
             errors.append(f"example {value!r} is not in {plain(test)}")
-print(f"compared match examples: {len(examples)}")
-known = {(r[0], r[1]) for r in examples}
-for lang, said, _, result in rows("README.md", "Language"):
-    if (lang, said) not in known:
-        errors.append(f"README example {said!r} is not in docs/matching.md")
+    # a request that must not match is in a list of the test file
+    refused = {c.value for n in ast.parse(text).body if isinstance(n, ast.Assign)
+               for items in ast.walk(n.value) if isinstance(items, ast.List)
+               for c in items.elts if isinstance(c, ast.Constant)}
+    wanted = "no match" if utterance in refused else "match"
+    if result != wanted:
+        errors.append(f"example {utterance!r}: docs {result!r} != {plain(test)} {wanted!r}")
+print(f"compared match examples: {len(examples)} (language, utterance, query and result; not the stage)")
+known = {(r[0], r[1], r[2]) for r in examples}
+for lang, said, stage, result in rows("README.md", "Language"):
+    if (lang, said, stage) not in known:
+        errors.append(f"README example {said!r} differs from docs/matching.md")
     query = re.search(r'"(.*)"', result)
     if query and not any(r[1] == said and r[4] == query.group(1) for r in examples):
         errors.append(f"README search text of {said!r} differs from docs/matching.md")

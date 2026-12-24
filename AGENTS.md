@@ -54,6 +54,9 @@ the licenses, the dependencies and the repository files.
 - Each `ocp:` intent sends the handler done signal (`test_intent_completion.py`).
 - A "put" request for a timer, a light or the volume must not match (`test_put_media_requests.py`).
 - A row of `media_sentences.jsonl` with `"works": true` must keep its result (`test_media_sentences.py`).
+- A play request loses one play verb (`test_play_verb.py`).
+- Each `playback_mode` value keeps the results of the kind that it names (`test_playback_mode.py`).
+- A test that looks up another machine fails (`conftest.py`).
 
 ## Text rules
 

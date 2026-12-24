@@ -21,7 +21,7 @@ ovos-config has the `ovos-ocp-pipeline-plugin` block by default, so `intents.OCP
 | `min_score` | `50` | Lowest confidence, from 0 to 100, of a result. The default block of ovos-config sets `40` |
 | `filter_media` | `true` | Removes results of another media type |
 | `filter_SEI` | `true` | Removes results that need a missing stream extractor or backend |
-| `playback_mode` | unset | `0` no preference, `10` audio only, `20` video only. See [issue 251](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/251) |
+| `playback_mode` | unset | `0` no preference, `10` audio only, `20` video only |
 | `search_fallback` | `true` | Searches again with the type `GENERIC` when a typed search finds nothing |
 | `max_timeout` | `15` | Time limit of a search window, in seconds |
 | `legacy` | unset | `true` uses the classic audio service, not the OCP player |
@@ -97,7 +97,7 @@ The plugin does not filter search results by genre.
 | `media.supported_playback_types` | The playback types of the device, for providers |
 | `media_content_filter.blocked_genres` | Blocked genres for providers, `["adult"]` by default |
 | `allow_adult_content` or `media_content_filter.allow_adult_content` | Removes `adult` from the blocked genres for providers |
-| `location.city.region.country.code` | The region, for providers |
+| `location.city.region.country.code` | The country code that providers get as `region`. The default `location` block has `state`, not `region`, so providers get no region |
 
 ---
 

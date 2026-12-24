@@ -23,7 +23,7 @@ Install into the environment that runs ovos-core, and then restart ovos-core.
 The `plugins` extra of ovos-core includes this package.
 
 [MediaProvider plugins](docs/media-providers.md) are the catalogs of the search.
-The `providers` extra installs the published set:
+The `providers` extra installs a set of providers:
 
 ```bash
 uv pip install --prerelease=allow "ovos-ocp-pipeline-plugin[providers]"
