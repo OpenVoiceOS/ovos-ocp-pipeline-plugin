@@ -29,12 +29,28 @@ def _voc_pattern(base_name: str, lang: str) -> Optional[re.Pattern]:
     samples = _RESOURCES.voc_list(base_name, lang)
     if not samples:
         return None
-    return re.compile(r"(?<!\w)" + _alternatives(samples) + r"(?!\w)")
+    return re.compile(r"(?<!\w)" + _alternatives(samples) + r"(?!\w)", re.IGNORECASE)
 
 
 @lru_cache(maxsize=None)
 def _plain_voc(base_name: str, lang: str) -> List[str]:
     return [normalize_for_match(s) for s in _RESOURCES.voc_list(base_name, lang)]
+
+
+def is_not_an_imperative(utterance: str, lang: str) -> bool:
+    """True for "das spiel ist aus" and "quién reproduce la voz".
+
+    "Spiel" and "reproduce" are also a noun or another verb form, so they ask for
+    media only as the first word, after words such as "bitte". Another play verb
+    before them keeps the request: "spiele das spiel des lebens".
+    """
+    verb = _voc_pattern("play_imperative", lang)
+    match = verb.search(utterance) if verb else None
+    if match is None:
+        return False
+    before = strip_samples(utterance[:match.start()], _RESOURCES.voc_list("request_opening", lang))
+    play = _voc_pattern("Play", lang)
+    return bool(before.strip(" ,")) and not play.search(before)
 
 
 def strip_put_verb(utterance: str, lang: str) -> Optional[str]:

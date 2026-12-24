@@ -29,7 +29,13 @@ from ovos_utils.xdg_utils import xdg_data_home
 from ovos_config.meta import get_xdg_base
 from ahocorasick_ner import AhocorasickNER
 from ocp_pipeline.legacy import LegacyCommonPlay
-from ocp_pipeline.put_request import is_put_control, put_request_media, starts_with_media_word, strip_put_verb
+from ocp_pipeline.put_request import (
+    is_not_an_imperative,
+    is_put_control,
+    put_request_media,
+    starts_with_media_word,
+    strip_put_verb,
+)
 from ocp_pipeline.context_classify import (
     ContextAwareClassifier,
     build_ner_list,
@@ -659,7 +665,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                 return None
 
         if match["name"] == "play":
-            if self._is_player_control(utterance, lang):
+            if self._is_player_control(utterance, lang) or \
+                    is_not_an_imperative(utterance, lang):
                 return None
             query = match["entities"].pop("query")
             return self._process_play_query(query, utterance, lang, match)

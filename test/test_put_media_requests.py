@@ -150,13 +150,20 @@ NEVER_A_SEARCH = {
     "de-DE": ["spiel weiter", "spiele weiter", "spiel fortsetzen", "spiel pausieren",
               "spiel anhalten", "spiel stoppen", "spiel beenden", "spiel schließen",
               "spiel öffnen", "spiel starten", "spiel neu starten", "spiel laden",
-              "spiel speichern", "spiel wiederholen", "spiel wechseln",
+              "spiel speichern", "spiel wiederholen", "spiel wechseln", "spiel ab",
               "spiel nächstes lied", "spiel vorheriges lied"],
     "es-ES": ["reproduce la siguiente canción", "reproduce la anterior canción"],
 }
 
 # "spiel" is also the noun "game"
 NOUN = ["das spiel ist aus", "ein spiel für zwei", "welches spiel läuft heute"]
+
+NOT_AN_IMPERATIVE = {
+    "de-DE": [*NOUN, "das spiel beginnt um acht", "das spiel von gestern",
+              "mach das spiel leiser", "ein neues spiel starten", "das spiel des lebens",
+              "unser spiel heute abend", "im spiel gegen bayern"],
+    "es-ES": ["quién reproduce la voz", "esta planta se reproduce por semillas"],
+}
 
 # request -> a title that the search text must not cut
 TITLES = {
@@ -412,6 +419,23 @@ class TestPutMediaRequests(unittest.TestCase):
         for utterance in NOUN:
             with self.subTest(utterance=utterance):
                 self.assertEqual(self.ocp._search_text(utterance, "de-DE"), utterance)
+
+    def test_the_short_imperative_is_no_verb_inside_a_sentence(self):
+        for lang, rows in NOT_AN_IMPERATIVE.items():
+            for utterance in rows:
+                with self.subTest(lang=lang, utterance=utterance):
+                    self.assertIsNone(self.ocp.match_high([utterance], lang))
+        self.assertIsNone(self._match("quién reproduce la voz", "es-ES"))
+
+    def test_a_request_with_the_noun_spiel(self):
+        for utterance, query in (("bitte spiel wonderwall", "wonderwall"),
+                                 ("spiel das spiel des lebens", "das spiel des lebens"),
+                                 ("spiele das spiel des lebens", "das spiel des lebens")):
+            with self.subTest(utterance=utterance):
+                match = self.ocp.match_high([utterance], "de-DE")
+                self.assertIsNotNone(match)
+                self.assertEqual(match.match_type, "ocp:play")
+                self.assertEqual(match.match_data["query"], query)
 
     def test_a_title_stays_whole(self):
         for lang, rows in TITLES.items():
