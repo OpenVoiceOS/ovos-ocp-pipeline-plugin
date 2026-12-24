@@ -65,6 +65,10 @@ MEDIA_WORD_FILES = {MediaType.RADIO: "RadioKeyword.voc",
 # providers with an ordinary word as their name: "in local" is not a service
 NOT_A_SERVICE_NAME = ("local", "news")
 
+# languages with the object before the verb: "musika erreproduzitu"
+# (WALS Online, feature 83A)
+OBJECT_VERB_LANGS = ("eu",)
+
 # taken off a result that was found without the media word: the same match for
 # the full phrase ("radio paradise") ranks above it ("paradise")
 SHORT_PHRASE_PENALTY = 5
@@ -96,6 +100,43 @@ def _strip_edges(phrase: str, samples: List[str]) -> str:
         else:
             break
     return " ".join(words[start:end])
+
+
+def _word_pattern(words: List[str]) -> re.Pattern:
+    """Matches one of ``words`` as a whole word, the longest first."""
+    longest_first = sorted(words, key=len, reverse=True)
+    return re.compile(rf"(?<!\w)(?:{'|'.join(map(re.escape, longest_first))})(?!\w)", re.IGNORECASE)
+
+
+def _strip_play_verb(phrase: str, lang: str) -> str:
+    """``phrase`` without its play verb: "spil måne spil" -> "måne spil".
+
+    The verb is the first word of ``Play.voc``, also after a polite form ("can
+    you play ..."). One with nothing after it belongs to the title, unless the
+    language puts the verb last.
+    """
+    phrase = phrase.strip()
+    words = _locale_words(LOCALE_DIR, "Play.voc", lang)
+    verbs = [m.span() for m in _word_pattern(words).finditer(phrase)] if words else []
+    if not verbs:
+        return phrase
+    start, end = verbs[0]
+    if start and verbs[-1][1] == len(phrase):
+        if lang.split("-")[0] in OBJECT_VERB_LANGS:
+            start, end = verbs[-1]
+        elif len(verbs) == 1:
+            return phrase
+    return (phrase[:start] + phrase[end:]).strip()
+
+
+def _follows_play_verb(query: str, utterance: str, lang: str) -> bool:
+    """True when the intent took the verb already: "start me up" of "afspil start me up"."""
+    if not query or not utterance.endswith(query):
+        return False
+    # the intents have verbs that Play.voc has not
+    verbs = [*_locale_words(LOCALE_DIR, "Play.voc", lang),
+             *(sample.split()[0] for sample in _locale_words(LOCALE_DIR, "play.intent", lang))]
+    return _word_pattern(verbs).search(utterance[:-len(query)]) is not None
 
 
 def _error_text(error: Exception) -> str:
@@ -283,20 +324,24 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             if is_padatious:
                 cls.intent_matchers[lang].train()
 
+    def _add_intent_handler(self, name: str, handler):
+        # handler_info makes the done-signal that ends the dispatch in ovos-core
+        self.add_event(name, handler, "mycroft.skill.handler", is_intent=True)
+
     def register_ocp_intents(self):
         self.load_intent_files()
-        self.add_event("ocp:play", self.handle_play_intent, is_intent=True)
-        self.add_event("ocp:play_favorites", self.handle_play_favorites_intent, is_intent=True)
-        self.add_event("ocp:open", self.handle_open_intent, is_intent=True)
-        self.add_event("ocp:next", self.handle_next_intent, is_intent=True)
-        self.add_event("ocp:prev", self.handle_prev_intent, is_intent=True)
-        self.add_event("ocp:pause", self.handle_pause_intent, is_intent=True)
-        self.add_event("ocp:resume", self.handle_resume_intent, is_intent=True)
-        self.add_event("ocp:media_stop", self.handle_stop_intent, is_intent=True)
-        self.add_event("ocp:search_error", self.handle_search_error_intent, is_intent=True)
-        self.add_event("ocp:like_song", self.handle_like_intent, is_intent=True)
-        self.add_event("ocp:save_game", self.handle_save_intent, is_intent=True)
-        self.add_event("ocp:load_game", self.handle_load_intent, is_intent=True)
+        self._add_intent_handler("ocp:play", self.handle_play_intent)
+        self._add_intent_handler("ocp:play_favorites", self.handle_play_favorites_intent)
+        self._add_intent_handler("ocp:open", self.handle_open_intent)
+        self._add_intent_handler("ocp:next", self.handle_next_intent)
+        self._add_intent_handler("ocp:prev", self.handle_prev_intent)
+        self._add_intent_handler("ocp:pause", self.handle_pause_intent)
+        self._add_intent_handler("ocp:resume", self.handle_resume_intent)
+        self._add_intent_handler("ocp:media_stop", self.handle_stop_intent)
+        self._add_intent_handler("ocp:search_error", self.handle_search_error_intent)
+        self._add_intent_handler("ocp:like_song", self.handle_like_intent)
+        self._add_intent_handler("ocp:save_game", self.handle_save_intent)
+        self._add_intent_handler("ocp:load_game", self.handle_load_intent)
 
     def _load_media_providers(self):
         """Discover and instantiate installed ``opm.media.provider`` plugins.
@@ -537,8 +582,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         """
         phrase = strip_put_verb(utterance, lang)
         if phrase and starts_with_media_word(phrase, lang, self._voc_words(lang)):
-            utterance = phrase
-        return self.remove_voc(utterance, "Play", lang).strip()
+            return phrase
+        return _strip_play_verb(utterance, lang)
 
     # pipeline
     def match_high(self, utterances: List[str], lang: str, message: Message = None) -> Optional[IntentHandlerMatch]:
@@ -810,8 +855,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         # classify the query media type
         media_type, conf = self.classify_media(utterance, lang, valid_labels=valid_labels, message=message)
 
-        # remove play verb from the query string
-        query = self.remove_voc(query, "Play", lang).strip()
+        if not _follows_play_verb(query, utterance, lang):
+            query = _strip_play_verb(query, lang)
 
         # extract entities
         ents = self._extract_entities(utterance)
@@ -966,16 +1011,18 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
     def handle_stop_intent(self, message: Message):
         player = self.get_player(message)
-        if not player.ocp_available:
+        ocp_available = player.ocp_available
+        # stored before the stop is sent: ovos.common_play.stop is also the
+        # stop topic of OCP itself, which calls stop_session again
+        player.player_state = PlayerState.STOPPED
+        player.skill_id = None
+        self.update_player_proxy(player)
+        if not ocp_available:
             LOG.info("Requesting Legacy AudioService to stop")
             self.legacy_api.stop(source_message=message)
         else:
             LOG.info("Requesting OCP to stop")
             self.ocp_api.stop(source_message=message)
-        player = self.get_player(message)
-        player.player_state = PlayerState.STOPPED
-        player.skill_id = None
-        self.update_player_proxy(player)
 
     # the stop pipeline (OVOS-STOP-1): a bare "stop" while OCP plays
     def can_stop(self, message: Message) -> bool:
@@ -1401,7 +1448,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         return cls._voc_cache[lang]
 
     def _is_bare_media_request(self, phrase: str, lang: str,
-                               media_type: MediaType = MediaType.GENERIC) -> bool:
+                               media_type: MediaType = MediaType.GENERIC,
+                               articles: bool = False) -> bool:
         """True when ``phrase`` names a media type and nothing else.
 
         "play some music" asks for music, it does not ask for a track called
@@ -1415,21 +1463,22 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
         For radio and news the articles go too: a station or a feed answers a
         request without a title. For the other types they stay, because a music
-        service answers "une chanson" and has no answer without a title.
+        service answers "une chanson" and has no answer without a title. With
+        ``articles`` they go for every type.
         """
         phrase = (phrase or "").strip()
         if not phrase:
             return True
         # strip_samples anchors on whole words and removes the longest sample
         # first, so "music" inside "music box" is not taken on its own
-        if media_type not in MEDIA_WORD_FILES:
+        if not articles and media_type not in MEDIA_WORD_FILES:
             return not strip_samples(phrase, self._voc_words(lang)).strip()
         phrase = normalize_for_match(phrase)  # the lists have "radio", not "rádio"
         rest = strip_samples(phrase, [normalize_for_match(w) for w in self._voc_words(lang)])
         if rest == phrase:
             return False  # no media word: "la la la" is a title
-        articles = _locale_words(LOCALE_DIR, "put_link.voc", lang)
-        return not strip_samples(rest, [normalize_for_match(w) for w in articles]).strip()
+        links = _locale_words(LOCALE_DIR, "put_link.voc", lang)
+        return not strip_samples(rest, [normalize_for_match(w) for w in links]).strip()
 
     @staticmethod
     def _without_media_word(phrase: str, media_type: MediaType, lang: str) -> str:
@@ -1596,7 +1645,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         # type and the free-text query via the local bridge.
         # (signals, points taken off its results)
         signals = self._provider_signals(phrase, media_type, lang)
-        if not signals.title and phrase and media_type == MediaType.GENERIC:
+        if phrase and media_type == MediaType.GENERIC and \
+                self._is_bare_media_request(phrase, lang, articles=True):
             # "a movie" without a movie provider: the classifier only knows the
             # types that are served, so ask it about all of them
             wanted, _ = self.classify_media(phrase, lang, valid_labels=list(MediaType))
@@ -2112,7 +2162,8 @@ class MycroftCPSLegacyPipeline(PipelinePlugin, OVOSAbstractApplication):
         PipelinePlugin.__init__(self, bus, config)
         self.mycroft_cps = LegacyCommonPlay(self.bus)
         OCPPipelineMatcher.load_intent_files()
-        self.add_event("ocp:legacy_cps", self.handle_legacy_cps, is_intent=True)
+        self.add_event("ocp:legacy_cps", self.handle_legacy_cps,
+                       "mycroft.skill.handler", is_intent=True)
 
     ############
     # Legacy Mycroft CommonPlay skills
