@@ -29,7 +29,13 @@ from ovos_utils.xdg_utils import xdg_data_home
 from ovos_config.meta import get_xdg_base
 from ahocorasick_ner import AhocorasickNER
 from ocp_pipeline.legacy import LegacyCommonPlay
-from ocp_pipeline.put_request import is_put_control, put_request_media, starts_with_media_word, strip_put_verb
+from ocp_pipeline.put_request import (
+    is_not_an_imperative,
+    is_put_control,
+    put_request_media,
+    starts_with_media_word,
+    strip_put_verb,
+)
 from ocp_pipeline.context_classify import (
     ContextAwareClassifier,
     build_ner_list,
@@ -61,6 +67,9 @@ UNDECLARED_PROVIDER_MAX_CONFIDENCE = 50
 # ("tsf jazz radio"), for the media types whose names seldom contain them
 MEDIA_WORD_FILES = {MediaType.RADIO: "RadioKeyword.voc",
                     MediaType.NEWS: "NewsKeyword.voc"}
+
+# providers with an ordinary word as their name: "in local" is not a service
+NOT_A_SERVICE_NAME = ("local", "news")
 
 # languages with the object before the verb: "musika erreproduzitu"
 # (WALS Online, feature 83A)
@@ -574,6 +583,17 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         return any(voc_match(utterance, voc, lang, locale=LOCALE_DIR)
                    for voc in ("Alerts", "SoundIntents", "Parrot"))
 
+    @staticmethod
+    def _is_player_control(utterance: str, lang: str) -> bool:
+        """True for "spiel weiter" and "spiel laden", which are no media search in any
+        state of the player."""
+        return voc_match(utterance, "player_control", lang, exact=True, locale=LOCALE_DIR)
+
+    def _service_names(self) -> List[str]:
+        """The names of the installed providers, as a request says them: "music assistant"."""
+        return [name.replace("_", " ").lower() for name in self.media_providers
+                if name not in NOT_A_SERVICE_NAME]
+
     def _search_text(self, utterance: str, lang: str) -> str:
         """``utterance`` without its play verb.
 
@@ -654,6 +674,9 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                 return None
 
         if match["name"] == "play":
+            if self._is_player_control(utterance, lang) or \
+                    is_not_an_imperative(utterance, lang):
+                return None
             query = match["entities"].pop("query")
             return self._process_play_query(query, utterance, lang, match)
 
@@ -714,11 +737,12 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         lang = standardize_lang(lang)
 
         utterance = utterances[0].lower()
-        if is_put_control(utterance, lang, self._voc_words(lang)):
+        if self._is_player_control(utterance, lang) or \
+                is_put_control(utterance, lang, self._voc_words(lang), self._service_names()):
             return None
         # "metti i queen" carries no media word, only a known name
         put_media = None if self._is_other_sound(utterance, lang) else \
-            put_request_media(utterance, lang, self.ner)
+            put_request_media(utterance, lang, self.ner, self._service_names())
         # is this a OCP query ?
         is_ocp, bconf = (True, 0.7) if put_media else self.is_ocp_query(utterance, lang)
 
@@ -771,7 +795,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             return None
 
         lang = standardize_lang(lang)
-        if is_put_control(utterance, lang, self._voc_words(lang)):
+        if self._is_player_control(utterance, lang) or \
+                is_put_control(utterance, lang, self._voc_words(lang), self._service_names()):
             return None
 
         # content filter: blocked content (adult by default) never routes

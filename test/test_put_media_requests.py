@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from ahocorasick_ner import AhocorasickNER
-from ovos_utils.ocp import MediaType
+from ovos_utils.ocp import MediaType, PlayerState
 
 import ocp_pipeline.opm as opm
 from ocp_pipeline.opm import OCPPipelineMatcher
@@ -104,6 +104,67 @@ MEDIA_WORD = {
     "eu-ES": {"jarri musika": "musika"},
 }
 
+# the providers are installed: request -> the text a provider must search for
+SERVICE = {
+    "es-ES": {"pon hotel california en spotify": "hotel california en spotify",
+              "ponme bailando en music assistant": "bailando en music assistant",
+              "pon groove salad en soma fm": "groove salad en soma fm"},
+    "fr-FR": {"mets édith piaf sur youtube": "édith piaf sur youtube",
+              "tu peux mettre édith piaf sur you tube": "édith piaf sur you tube"},
+    "it-IT": {"metti volare su spotify": "volare su spotify"},
+    "ca-ES": {"posa l'estaca a spotify": "l'estaca a spotify"},
+    "gl-ES": {"pon a rianxeira en spotify": "a rianxeira en spotify"},
+    "pt-PT": {"mete barco negro no spotify": "barco negro no spotify"},
+    "pt-BR": {"põe pra tocar aquarela no spotify": "aquarela no spotify"},
+}
+
+NOT_A_SERVICE = {
+    "es-ES": ["pon la mesa en spotify la semana que viene", "pon en spotify",
+              "pon la alarma en spotify", "pon el volumen al 20 en spotify",
+              "pon la música más alta en spotify", "pon la mesa en local",
+              "pon hotel california en deezer"],
+    "fr-FR": ["mets le volume au maximum sur spotify",
+              "mets la musique plus fort sur spotify", "mets la table"],
+    "pt-PT": ["mete a música mais alta no spotify", "mete a mesa",
+              "põe o portão no local"],
+}
+
+# the short imperative: request -> the text a provider must search for
+IMPERATIVE = {
+    "de-DE": {"spiel wonderwall": "wonderwall"},
+    "es-ES": {"reproduce hotel california": "hotel california"},
+}
+
+# a request to the player, or to the game, that starts with the short imperative
+PLAYER = {
+    "de-DE": {"spiel weiter": "ocp:resume",
+              "spiele weiter": "ocp:resume",
+              "spiel beenden": "ocp:media_stop",
+              "spiel nächstes lied": "ocp:next",
+              "spiel vorheriges lied": "ocp:prev"},
+    "es-ES": {"reproduce la siguiente canción": "ocp:next",
+              "reproduce la anterior canción": "ocp:prev"},
+}
+
+NEVER_A_SEARCH = {
+    "de-DE": ["spiel weiter", "spiele weiter", "spiel fortsetzen", "spiel pausieren",
+              "spiel anhalten", "spiel stoppen", "spiel beenden", "spiel schließen",
+              "spiel öffnen", "spiel starten", "spiel neu starten", "spiel laden",
+              "spiel speichern", "spiel wiederholen", "spiel wechseln", "spiel ab",
+              "spiel nächstes lied", "spiel vorheriges lied"],
+    "es-ES": ["reproduce la siguiente canción", "reproduce la anterior canción"],
+}
+
+# "spiel" is also the noun "game"
+NOUN = ["das spiel ist aus", "ein spiel für zwei", "welches spiel läuft heute"]
+
+NOT_AN_IMPERATIVE = {
+    "de-DE": [*NOUN, "das spiel beginnt um acht", "das spiel von gestern",
+              "mach das spiel leiser", "ein neues spiel starten", "das spiel des lebens",
+              "unser spiel heute abend", "im spiel gegen bayern"],
+    "es-ES": ["quién reproduce la voz", "esta planta se reproduce por semillas"],
+}
+
 # request -> a title that the search text must not cut
 TITLES = {
     "it-IT": {"riproduci metti una sera a cena": "metti una sera a cena",
@@ -119,9 +180,11 @@ TITLES = {
 
 # the volume and the player are the task of other skills
 CONTROL = {
-    "es-ES": ["pon la música más alta", "pon la música un poco más baja",
+    "es-ES": ["pon la música al máximo", "pon la música a tope", "pon la música mas alta",
+              "pon la música más alta", "pon la música un poco más baja",
               "pon la canción anterior", "pon la siguiente canción"],
-    "fr-FR": ["mets la musique plus fort", "mets la musique un peu moins fort",
+    "fr-FR": ["mets la musique au maximum", "mets la musique en sourdine",
+              "mets la musique plus fort", "mets la musique un peu moins fort",
               "mets la chanson suivante", "mets la musique en pause"],
     "gl-ES": ["pon a música máis alta", "pon a canción seguinte"],
     "eu-ES": ["jarri musika ozenago", "jarri hurrengo abestia"],
@@ -133,6 +196,7 @@ CONTROL = {
 
 # request -> text to search: a control word is only a part of the name
 NOT_CONTROL = {
+    "it-IT": {"metti radio alta": "radio alta"},
     "es-ES": {"pon más música": "pon más música",
               "pon la canción la noche anterior": "la canción la noche anterior"},
     "fr-FR": {"mets la chanson plus fort que tout": "la chanson plus fort que tout"},
@@ -207,7 +271,7 @@ class TestPutMediaRequests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        langs = list(NOT_MEDIA)
+        langs = [*NOT_MEDIA, "de-DE"]
         config = {"lang": langs[0], "secondary_langs": langs[1:]}
         # the matchers are class state: keep them out of the other test modules
         matchers = patch.object(OCPPipelineMatcher, "intent_matchers", {})
@@ -295,6 +359,83 @@ class TestPutMediaRequests(unittest.TestCase):
 
     def test_a_control_word_in_a_name_is_searched(self):
         self._assert_searches(NOT_CONTROL)
+
+    def test_the_name_of_a_service_is_media_evidence(self):
+        services = dict.fromkeys(("spotify", "youtube", "music_assistant", "somafm",
+                                  "local", "news"))
+        with patch.object(self.ocp, "media_providers", services):
+            self._assert_searches(SERVICE)
+            for lang, rows in NOT_A_SERVICE.items():
+                for utterance in rows:
+                    with self.subTest(lang=lang, utterance=utterance):
+                        self.assertIsNone(self._match(utterance, lang))
+
+    def test_the_short_imperative_is_a_play_request(self):
+        self._assert_searches(IMPERATIVE)
+
+    def test_the_short_imperative_controls_the_player(self):
+        player = self.ocp.get_player()
+        for lang, rows in PLAYER.items():
+            for utterance, match_type in rows.items():
+                state = PlayerState.PAUSED if match_type == "ocp:resume" else PlayerState.PLAYING
+                with self.subTest(lang=lang, utterance=utterance), \
+                        patch.object(player, "player_state", state), \
+                        patch.object(self.ocp, "get_player", return_value=player):
+                    match = self._match(utterance, lang)
+                    self.assertIsNotNone(match)
+                    self.assertEqual(match.match_type, match_type)
+
+    def test_a_request_to_the_player_or_the_game_is_never_a_search(self):
+        player = self.ocp.get_player()
+        for media_type, state in ((MediaType.GENERIC, PlayerState.STOPPED),
+                                  (MediaType.MUSIC, PlayerState.PLAYING),
+                                  (MediaType.MUSIC, PlayerState.PAUSED),
+                                  (MediaType.GAME, PlayerState.PLAYING)):
+            with patch.object(player, "media_type", media_type), \
+                    patch.object(player, "player_state", state), \
+                    patch.object(self.ocp, "get_player", return_value=player):
+                for lang, rows in NEVER_A_SEARCH.items():
+                    for utterance in rows:
+                        with self.subTest(utterance=utterance, media_type=media_type, state=state):
+                            match = self._match(utterance, lang)
+                            if state == PlayerState.STOPPED:
+                                self.assertIsNone(match)
+                            elif match:
+                                self.assertNotEqual(match.match_type, "ocp:play")
+
+    def test_a_request_to_the_game_reaches_it(self):
+        player = self.ocp.get_player()
+        with patch.object(player, "media_type", MediaType.GAME), \
+                patch.object(player, "player_state", PlayerState.PLAYING), \
+                patch.object(self.ocp, "get_player", return_value=player):
+            for utterance, match_type in (("spiel speichern", "ocp:save_game"),
+                                          ("spiel laden", "ocp:load_game"),
+                                          ("spiel pausieren", "ocp:pause"),
+                                          ("spiel stoppen", "ocp:media_stop")):
+                with self.subTest(utterance=utterance):
+                    self.assertEqual(self._match(utterance, "de-DE").match_type, match_type)
+
+    def test_the_noun_spiel_stays_in_the_search_text(self):
+        for utterance in NOUN:
+            with self.subTest(utterance=utterance):
+                self.assertEqual(self.ocp._search_text(utterance, "de-DE"), utterance)
+
+    def test_the_short_imperative_is_no_verb_inside_a_sentence(self):
+        for lang, rows in NOT_AN_IMPERATIVE.items():
+            for utterance in rows:
+                with self.subTest(lang=lang, utterance=utterance):
+                    self.assertIsNone(self.ocp.match_high([utterance], lang))
+        self.assertIsNone(self._match("quién reproduce la voz", "es-ES"))
+
+    def test_a_request_with_the_noun_spiel(self):
+        for utterance, query in (("bitte spiel wonderwall", "wonderwall"),
+                                 ("spiel das spiel des lebens", "das spiel des lebens"),
+                                 ("spiele das spiel des lebens", "das spiel des lebens")):
+            with self.subTest(utterance=utterance):
+                match = self.ocp.match_high([utterance], "de-DE")
+                self.assertIsNotNone(match)
+                self.assertEqual(match.match_type, "ocp:play")
+                self.assertEqual(match.match_data["query"], query)
 
     def test_a_title_stays_whole(self):
         for lang, rows in TITLES.items():
