@@ -3,7 +3,7 @@ skills, and all skills again with MediaType.GENERIC. The real OCPQuery runs
 here on a bus with no GUI service."""
 import unittest
 from functools import partial
-from threading import Lock
+from threading import Lock, Timer
 
 from ovos_bus_client.message import Message
 from ovos_utils.fakebus import FakeBus
@@ -84,3 +84,32 @@ class TestRepeatedSearch(unittest.TestCase):
         self.assertEqual(self.search(["named", "other"]), ["named.mp3"])
         self.assertEqual(self.queries(), [(f"{QUERY}.named", MediaType.MUSIC),
                                           (f"{QUERY}.other", MediaType.MUSIC)])
+
+    def after(self, seconds, step, *args):
+        timer = Timer(seconds, step, args)
+        self.addCleanup(timer.join)
+        timer.start()
+
+    def test_a_late_end_of_the_first_search_does_not_end_the_second(self):
+        """The skill also ends the search of another request. OCPQuery handles
+        each end 0.5 seconds after it, here in the second search, before a
+        skill has started that one."""
+        def named(message):
+            self.reply(message, "skill.search_start", "named")
+            self.reply(message, "query.response", "named", results=[],
+                       phrase=message.data["phrase"], searching=False)
+            for delay in (0, 0.4):
+                self.after(delay, self.reply, message, "skill.search_end", "named")
+
+        def slow(message):
+            self.reply(message, "skill.search_start", "other")
+            self.reply(message, "query.response", "other", searching=False,
+                       phrase=message.data["phrase"],
+                       results=[{"uri": "other.mp3", "match_confidence": 50}])
+            self.reply(message, "skill.search_end", "other")
+
+        self.bus.on(f"{QUERY}.named", named)
+        self.bus.on(QUERY, lambda m: self.after(0.8, slow, m))
+        self.assertEqual(self.search(["named"]), ["other.mp3"])
+        self.assertEqual(self.queries(), [(f"{QUERY}.named", MediaType.MUSIC),
+                                          (QUERY, MediaType.MUSIC)])
