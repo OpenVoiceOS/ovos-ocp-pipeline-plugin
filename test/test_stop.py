@@ -6,11 +6,11 @@ in-process MediaProvider makes OCP the active skill, not the provider,
 whose name is no skill on the bus.
 """
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
-from ovos_utils.ocp import PlayerState
+from ovos_utils.ocp import MediaEntry, MediaType, PlaybackType, PlayerState, PluginStream
 
 from ocp_pipeline.opm import OCPPipelineMatcher, OCPPlayerProxy, OCP_ID
 
@@ -94,6 +94,111 @@ class TestStop(unittest.TestCase):
         self.ocp.skill_aliases = {"ovos-skill-somafm.openvoiceos": ["somafm"]}
         self.assertEqual(self._play("ovos-skill-somafm.openvoiceos"),
                          ["ovos-skill-somafm.openvoiceos"])
+
+
+class TestStopDuringASearch(unittest.TestCase):
+    """OVOS-STOP-1 §4.2 and §4.3: a search is an activity that a stop ends, in its own session."""
+
+    def setUp(self):
+        self.ocp = OCPPipelineMatcher(config={"legacy": True})
+        self.ocp.skill_aliases = {"test.skill": ["test"]}
+        self.ocp.speak_dialog = MagicMock()
+        self.ocp.legacy_api = MagicMock()
+        self.ocp.ocp_api = MagicMock()
+        self.sess = Session("searching")
+        self.stream = MediaEntry(uri="http://example.com/1.mp3", title="one", skill_id="test.skill",
+                                 match_confidence=90, media_type=MediaType.MUSIC,
+                                 playback=PlaybackType.AUDIO)
+
+    def tearDown(self):
+        self.ocp.shutdown()
+
+    def _message(self, msg_type, session, data=None):
+        return Message(msg_type, data or {}, {"session": session.serialize()})
+
+    def _play(self, during_search, results=None, ocp_available=False):
+        """A play request; ``during_search`` runs before the search gives its results."""
+        self.ocp.ocp_sessions[self.sess.session_id] = OCPPlayerProxy(
+            available_extractors=[], ocp_available=ocp_available,
+            session_id=self.sess.session_id, player_state=PlayerState.STOPPED)
+
+        def search(*args, **kwargs):
+            during_search()
+            return results or [self.stream]
+
+        self.ocp._search = search
+        self.ocp.handle_play_intent(self._message(
+            "ocp:play", self.sess, {"lang": "en-US", "query": "one", "media_type": MediaType.MUSIC}))
+
+    def _assert_no_playback(self):
+        self.ocp.legacy_api.play.assert_not_called()
+        self.ocp.ocp_api.play.assert_not_called()
+        self.ocp.ocp_api.populate_search_results.assert_not_called()
+        self.assertEqual(self.ocp.ocp_sessions[self.sess.session_id].player_state, PlayerState.STOPPED)
+        self.assertFalse(self.ocp.can_stop(self._message("ovos.stop.ping", self.sess)))
+
+    def test_the_search_answers_the_ping_and_the_stop_cancels_it(self):
+        for ocp_available in (True, False):
+            with self.subTest(ocp_available=ocp_available):
+                pongs = []
+                topics = ("ovos.stop.pong", "skill.stop.pong")
+                for topic in topics:
+                    self.ocp.bus.on(topic, pongs.append)
+
+                def stop():
+                    self.ocp.bus.emit(self._message("ovos.stop.ping", self.sess))
+                    self.ocp.bus.emit(self._message(f"{OCP_ID}.stop", self.sess))
+
+                self._play(stop, ocp_available=ocp_available)
+                for topic in topics:
+                    self.ocp.bus.remove(topic, pongs.append)
+                self.assertTrue(any(p.data["can_handle"] for p in pongs))
+                self._assert_no_playback()
+                # only the announcement of the search, not "I found nothing"
+                self.assertEqual({c.args[0] for c in self.ocp.speak_dialog.call_args_list},
+                                 {"just.one.moment"})
+
+    def test_a_global_stop_cancels_the_search(self):
+        self._play(lambda: self.ocp.bus.emit(self._message("ovos.stop", self.sess)))
+        self._assert_no_playback()
+
+    def test_a_stop_in_another_session_does_not(self):
+        other = Session("other")
+
+        def stop_the_other():
+            self.assertFalse(self.ocp.can_stop(self._message("ovos.stop.ping", other)))
+            self.assertFalse(self.ocp.stop_session(other))
+            self.ocp.bus.emit(self._message("ovos.stop", other))
+
+        self._play(stop_the_other)
+        self.ocp.legacy_api.play.assert_called_once()
+
+    def test_a_stop_of_one_search_does_not_reach_the_next_one(self):
+        self._play(lambda: self.ocp.stop_session(self.sess))
+        self._assert_no_playback()
+        self._play(lambda: None)
+        self.ocp.legacy_api.play.assert_called_once()
+
+    def test_stop_the_music_during_a_search(self):
+        matches = []
+        self._play(lambda: matches.append(self.ocp.match_high(
+            ["stop music"], "en-US", self._message("recognizer_loop:utterance", self.sess))))
+        self.assertIsNotNone(matches[0])
+        self.assertEqual(matches[0].match_type, "ocp:media_stop")
+
+    def test_a_stop_while_the_stream_address_is_read(self):
+        """The legacy audio service gets the address of the stream, and a plugin reads it first."""
+        stream = PluginStream(stream="one", extractor_id="test", title="one", skill_id="test.skill",
+                              match_confidence=90, media_type=MediaType.MUSIC,
+                              playback=PlaybackType.AUDIO)
+
+        def extract_uri(*args, **kwargs):
+            self.ocp.stop_session(self.sess)
+            return "http://example.com/1.mp3"
+
+        with patch.object(PluginStream, "extract_uri", extract_uri):
+            self._play(lambda: None, results=[stream])
+        self._assert_no_playback()
 
 
 if __name__ == "__main__":
