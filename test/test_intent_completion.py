@@ -1,6 +1,7 @@
 """Each OCP intent reports that it ended, so ovos-core can end the utterance."""
 import unittest
 
+from mediavocab import MediaType, Release, Work
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
 from ovos_utils.fakebus import FakeBus
@@ -11,10 +12,20 @@ INTENTS = ["play", "play_favorites", "open", "next", "prev", "pause", "resume",
            "media_stop", "search_error", "like_song", "save_game", "load_game"]
 
 
+class RecordedProvider:
+    """One answer for every request, in place of the installed providers."""
+    name = "recorded"
+
+    def search(self, signals, **_):
+        return [Release(work=Work(title="x", media_type=MediaType.MUSIC),
+                        uri="https://recorded/1", match_confidence=0.9)]
+
+
 class TestIntentCompletion(unittest.TestCase):
     def test_every_intent_sends_the_done_signal(self):
         bus = FakeBus()
         ocp = OCPPipelineMatcher(bus=bus, config={"legacy": True})
+        ocp.media_providers = {"recorded": RecordedProvider()}
         self.addCleanup(ocp.shutdown)
         done = []
         bus.on("mycroft.skill.handler.complete", done.append)
