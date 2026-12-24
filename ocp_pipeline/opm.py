@@ -679,8 +679,13 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             if self._is_player_control(utterance, lang) or \
                     is_not_an_imperative(utterance, lang):
                 return None
-            query = match["entities"].pop("query")
-            return self._process_play_query(query, utterance, lang, match)
+            query = match["entities"].pop("query", "")
+            return self._process_play_query(query, utterance, lang, match, message)
+
+        # "play" is a line of resume.intent: with nothing to resume it asks for media
+        if match["name"] == "resume" and player.player_state == PlayerState.STOPPED and \
+                voc_match(utterance, "Play", lang=lang, exact=True, locale=LOCALE_DIR):
+            return self._process_play_query("", utterance, lang, match, message)
 
         if match["name"] == "like_song" and player.media_type != MediaType.MUSIC:
             LOG.debug("Ignoring like_song intent, current media is not MediaType.MUSIC")
@@ -861,13 +866,14 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
         if not query:
             # user just said "play", we are missing the search query
-            phrase = self.get_response("play.what", num_retries=2)
-            if not phrase:
+            answer = (self.get_response("play.what", num_retries=2, message=message) or "").lower()
+            if not answer or self.is_blocked_content(answer, lang)[0]:
                 # let the error intent handler take action
                 return IntentHandlerMatch(match_type="ocp:search_error",
                                           match_data=match,
                                           skill_id=OCP_ID,
                                           utterance=utterance)
+            query = utterance = answer
 
         sess = SessionManager.get(message)
         # if a skill was explicitly requested, search it first
