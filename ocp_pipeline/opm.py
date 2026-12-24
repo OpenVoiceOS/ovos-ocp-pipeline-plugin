@@ -1009,6 +1009,10 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             elif not stopped.is_set():
                 self.ocp_api.play(tracks=[best], utterance=query, source_message=message)
             if stopped.is_set():
+                # the stop can come before the state PLAYING was stored above
+                player.player_state = PlayerState.STOPPED
+                player.skill_id = None
+                self.update_player_proxy(player)
                 return
             self.ocp_api.populate_search_results(tracks=results,
                                                  replace=True,

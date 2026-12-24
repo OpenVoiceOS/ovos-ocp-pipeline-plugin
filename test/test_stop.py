@@ -10,6 +10,7 @@ from unittest.mock import MagicMock, patch
 
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
+from ovos_utils.fakebus import FakeBus
 from ovos_utils.ocp import MediaEntry, MediaType, PlaybackType, PlayerState, PluginStream
 
 from ocp_pipeline.opm import OCPPipelineMatcher, OCPPlayerProxy, OCP_ID
@@ -100,7 +101,7 @@ class TestStopDuringASearch(unittest.TestCase):
     """OVOS-STOP-1 §4.2 and §4.3: a search is an activity that a stop ends, in its own session."""
 
     def setUp(self):
-        self.ocp = OCPPipelineMatcher(config={"legacy": True})
+        self.ocp = OCPPipelineMatcher(bus=FakeBus(), config={"legacy": True})
         self.ocp.skill_aliases = {"test.skill": ["test"]}
         self.ocp.speak_dialog = MagicMock()
         self.ocp.legacy_api = MagicMock()
@@ -185,6 +186,13 @@ class TestStopDuringASearch(unittest.TestCase):
             ["stop music"], "en-US", self._message("recognizer_loop:utterance", self.sess))))
         self.assertIsNotNone(matches[0])
         self.assertEqual(matches[0].match_type, "ocp:media_stop")
+
+    def test_a_stop_just_before_the_player_starts(self):
+        for ocp_available in (True, False):
+            with self.subTest(ocp_available=ocp_available):
+                self.ocp.set_context = lambda *args, **kwargs: self.ocp.stop_session(self.sess)
+                self._play(lambda: None, ocp_available=ocp_available)
+                self._assert_no_playback()
 
     def test_a_stop_while_the_stream_address_is_read(self):
         """The legacy audio service gets the address of the stream, and a plugin reads it first."""
