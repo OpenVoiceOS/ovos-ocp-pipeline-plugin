@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.6.9a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.9a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.9a1...1.6.9a2)
+
+**Merged pull requests:**
+
+- test: no test asks a real site [\#258](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/258) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.9a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.9a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.8a1...1.6.9a1)
+
+## [1.6.8a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.8a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.7a2...1.6.8a1)
+
+**Merged pull requests:**
+
+- fix: playback\_mode keeps the results of the kind that it names [\#252](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/252) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: remove one play verb from a request, never a word of the title [\#246](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/246) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.7a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.7a2) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.7a1...1.6.7a2)
+
+**Merged pull requests:**
+
+- test: no provider test reaches a real site through an open connection [\#255](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/255) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.7a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.7a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.6a1...1.6.7a1)
+
 ## [1.6.6a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.6a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.5a1...1.6.6a1)
@@ -242,10 +275,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.3.0a1...1.4.0a1)
 
-**Merged pull requests:**
-
-- feat: consume ovos-media-classifier context-aware classify\_full [\#142](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/142) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.3.0a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.3.0a1) (2026-09-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.2.0a1...1.3.0a1)
@@ -290,10 +319,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.27a1...1.1.28a1)
 
-**Merged pull requests:**
-
-- fix: gate pause/resume matches to actionable player states \(OCP-1 §4.3\) [\#141](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/141) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.1.27a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.27a1) (2026-07-17)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.26a1...1.1.27a1)
@@ -333,10 +358,6 @@
 ## [1.1.22a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.22a1) (2026-06-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.21a6...1.1.22a1)
-
-**Merged pull requests:**
-
-- refactor: decouple .voc matching from ovos-workshop \(ovos-spec-tools voc\_match\) [\#139](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/139) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.1.21a6](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.21a6) (2026-06-23)
 
