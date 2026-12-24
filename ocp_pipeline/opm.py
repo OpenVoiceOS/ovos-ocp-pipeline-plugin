@@ -29,7 +29,13 @@ from ovos_utils.xdg_utils import xdg_data_home
 from ovos_config.meta import get_xdg_base
 from ahocorasick_ner import AhocorasickNER
 from ocp_pipeline.legacy import LegacyCommonPlay
-from ocp_pipeline.put_request import is_put_control, put_request_media, starts_with_media_word, strip_put_verb
+from ocp_pipeline.put_request import (
+    is_not_an_imperative,
+    is_put_control,
+    put_request_media,
+    starts_with_media_word,
+    strip_put_verb,
+)
 from ocp_pipeline.context_classify import (
     ContextAwareClassifier,
     build_ner_list,
@@ -61,6 +67,9 @@ UNDECLARED_PROVIDER_MAX_CONFIDENCE = 50
 # ("tsf jazz radio"), for the media types whose names seldom contain them
 MEDIA_WORD_FILES = {MediaType.RADIO: "RadioKeyword.voc",
                     MediaType.NEWS: "NewsKeyword.voc"}
+
+# providers with an ordinary word as their name: "in local" is not a service
+NOT_A_SERVICE_NAME = ("local", "news")
 
 # languages with the object before the verb: "musika erreproduzitu"
 # (WALS Online, feature 83A)
@@ -207,6 +216,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
         self.search_lock = RLock()
         self.ocp_sessions = {}  # session_id: PlaybackCapabilities
+        # play requests that have not started the player: (session_id, set by a stop)
+        self._play_requests: List[Tuple[str, threading.Event]] = []
         self._silent_players: Set[str] = set()  # sessions whose player does not list its backends
 
         self.skill_aliases = {
@@ -215,8 +226,13 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         self.media2skill = {
             m: [] for m in MediaType
         }
-        self.entity_csvs = self.config.get("entity_csvs", [])  # user defined keyword csv files
         self.ner = AhocorasickNER()
+        self.entity_csvs = self.config.get("entity_csvs", [])  # user defined keyword csv files
+        for path in self.entity_csvs:
+            try:
+                self._add_entities(path)
+            except (OSError, ValueError) as e:
+                LOG.error(f"failed to load the entity csv {path}: {e}")
 
         # in-process MediaProvider plugins (opm.media.provider). These run
         # ALONGSIDE the legacy bus-broadcast @ocp_search skill flow (not
@@ -353,13 +369,15 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         bus-only OCP-skill path.
 
         The whole in-process window has an explicit off-switch: setting
-        ``media_providers.enabled`` to ``false`` in the OCP pipeline config
-        skips loading entirely (default: enabled).
+        ``media_providers.enabled`` to ``false`` in the OCP pipeline config,
+        or in the top-level block when the pipeline has none, skips loading
+        entirely (default: enabled).
         """
         cfg = self.config.get("media_providers", None)
-        if isinstance(cfg, dict) and cfg.get("enabled") is False:
-            # documented off-switch: `media_providers.enabled: false` in the
-            # OCP pipeline config disables the in-process window entirely and
+        switch = Configuration().get("media_providers") if cfg is None else cfg
+        if isinstance(switch, dict) and switch.get("enabled") is False:
+            # documented off-switch: `media_providers.enabled: false`
+            # disables the in-process window entirely and
             # restores the pure legacy bus-only search.
             LOG.info("in-process MediaProvider dispatch disabled by config "
                      "(media_providers.enabled = false)")
@@ -478,6 +496,14 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             if MediaType.ADULT in media:
                 self.ner.add_word("porn_streaming_service", a)
 
+    def _add_entities(self, csv_path: str):
+        """Add the names of a file with a header line and then ``label,name``."""
+        with open(csv_path, encoding="utf-8") as f:
+            for line in f.read().split("\n")[1:]:
+                if line.strip():
+                    label, value = line.split(",", 1)
+                    self.ner.add_word(label, value)
+
     def handle_skill_keyword_register(self, message: Message):
         """
         Register skill-provided keywords and samples for entity recognition.
@@ -491,13 +517,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         csv_path = message.data.get("csv")
 
         if csv_path:
-            with open(csv_path) as f:
-                lines = f.read().split("\n")[1:]
-                for l in lines:
-                    if not l.strip():
-                        continue
-                    label, value = l.split(",", 1)
-                    self.ner.add_word(label, value)
+            self._add_entities(csv_path)
 
         for s in samples:
             self.ner.add_word(kw_label, s)
@@ -564,6 +584,17 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         """True for the vocabulary of the alerts, sound and parrot skills."""
         return any(voc_match(utterance, voc, lang, locale=LOCALE_DIR)
                    for voc in ("Alerts", "SoundIntents", "Parrot"))
+
+    @staticmethod
+    def _is_player_control(utterance: str, lang: str) -> bool:
+        """True for "spiel weiter" and "spiel laden", which are no media search in any
+        state of the player."""
+        return voc_match(utterance, "player_control", lang, exact=True, locale=LOCALE_DIR)
+
+    def _service_names(self) -> List[str]:
+        """The names of the installed providers, as a request says them: "music assistant"."""
+        return [name.replace("_", " ").lower() for name in self.media_providers
+                if name not in NOT_A_SERVICE_NAME]
 
     def _search_text(self, utterance: str, lang: str) -> str:
         """``utterance`` without its play verb.
@@ -645,6 +676,9 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                 return None
 
         if match["name"] == "play":
+            if self._is_player_control(utterance, lang) or \
+                    is_not_an_imperative(utterance, lang):
+                return None
             query = match["entities"].pop("query")
             return self._process_play_query(query, utterance, lang, match)
 
@@ -652,7 +686,10 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             LOG.debug("Ignoring like_song intent, current media is not MediaType.MUSIC")
             return None
 
-        if match["name"] not in ["open", "play_favorites"] and player.player_state == PlayerState.STOPPED:
+        stops_a_search = match["name"] == "media_stop" and \
+            self._is_searching(SessionManager.get(message).session_id)
+        if match["name"] not in ["open", "play_favorites"] and not stops_a_search and \
+                player.player_state == PlayerState.STOPPED:
             LOG.info(f'Ignoring OCP intent match {match["name"]}, OCP Virtual Player is not active')
             # next / previous / pause / resume not targeted
             # at OCP if playback is not happening / paused
@@ -705,11 +742,12 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         lang = standardize_lang(lang)
 
         utterance = utterances[0].lower()
-        if is_put_control(utterance, lang, self._voc_words(lang)):
+        if self._is_player_control(utterance, lang) or \
+                is_put_control(utterance, lang, self._voc_words(lang), self._service_names()):
             return None
         # "metti i queen" carries no media word, only a known name
         put_media = None if self._is_other_sound(utterance, lang) else \
-            put_request_media(utterance, lang, self.ner)
+            put_request_media(utterance, lang, self.ner, self._service_names())
         # is this a OCP query ?
         is_ocp, bconf = (True, 0.7) if put_media else self.is_ocp_query(utterance, lang)
 
@@ -762,7 +800,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             return None
 
         lang = standardize_lang(lang)
-        if is_put_control(utterance, lang, self._voc_words(lang)):
+        if self._is_player_control(utterance, lang) or \
+                is_put_control(utterance, lang, self._voc_words(lang), self._service_names()):
             return None
 
         # content filter: blocked content (adult by default) never routes
@@ -894,12 +933,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         # search common play skills
         results = self._search(phrase, media_type, lang, message=message)
         best = self.select_best(results, message)
-        results = [r.as_dict if isinstance(best, (MediaEntry, Playlist)) else r
-                   for r in results]
-        if isinstance(best, (MediaEntry, Playlist)):
-            best = best.as_dict
-        self.bus.emit(message.response(data={"results": results,
-                                             "best": best,
+        self.bus.emit(message.response(data={"results": [r.as_dict for r in results],
+                                             "best": best.as_dict if best else None,
                                              "media_type_conf": float(prob)}))
 
     def handle_play_search(self, message: Message):
@@ -943,6 +978,20 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
         self.speak_dialog("just.one.moment")
 
+        stopped = threading.Event()
+        request = (SessionManager.get(message).session_id, stopped)
+        self._play_requests.append(request)
+        try:
+            self._search_and_play(message, stopped)
+        finally:
+            self._play_requests.remove(request)
+
+    def _is_searching(self, session_id: str) -> bool:
+        return any(session == session_id and not stopped.is_set()
+                   for session, stopped in list(self._play_requests))
+
+    def _search_and_play(self, message: Message, stopped: threading.Event):
+        """Play the best result, unless a stop sets ``stopped`` first."""
         lang = message.data["lang"]
         query = message.data["query"]
         media_type = message.data["media_type"]
@@ -953,6 +1002,9 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         lang = standardize_lang(lang)
         results = self._search(query, media_type, lang,
                                skills=skills, message=message)
+        if stopped.is_set():
+            LOG.info(f"Stopped during the search: {query}")
+            return
 
         # tell OCP to play
         self.bus.emit(message.forward('ovos.common_play.reset'))
@@ -979,6 +1031,9 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             player.player_state = PlayerState.PLAYING
             player.media_type = best.media_type
             self.update_player_proxy(player)
+            if stopped.is_set():
+                self._undo_playing(player)
+                return
             # add active skill to session. A result from an in-process
             # MediaProvider carries the provider's name as skill_id; that is
             # no skill on the bus, so nothing would answer its stop ping or
@@ -990,13 +1045,23 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                 sess.activate_skill(best.skill_id)
             message.context["session"] = sess.serialize()
             if not player.ocp_available:
-                self.legacy_play(results, query, message=message)
-            else:
+                self.legacy_play(results, query, message=message, stopped=stopped)
+            elif not stopped.is_set():
                 self.ocp_api.play(tracks=[best], utterance=query, source_message=message)
+            if stopped.is_set():
+                return
             self.ocp_api.populate_search_results(tracks=results,
                                                  replace=True,
                                                  sort_by_conf=False,  # already sorted
                                                  source_message=message)
+
+    def _undo_playing(self, player: OCPPlayerProxy):
+        """For a stop that came just before the state PLAYING was stored.
+
+        Call it directly after that: later, the state can belong to the next request."""
+        player.player_state = PlayerState.STOPPED
+        player.skill_id = None
+        self.update_player_proxy(player)
 
     def handle_open_intent(self, message: Message):
         LOG.info("Requesting OCP homescreen")
@@ -1009,6 +1074,10 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         self.bus.emit(message.forward("ovos.common_play.like"))
 
     def handle_stop_intent(self, message: Message):
+        session_id = SessionManager.get(message).session_id
+        for session, stopped in list(self._play_requests):
+            if session == session_id:
+                stopped.set()
         player = self.get_player(message)
         ocp_available = player.ocp_available
         # stored before the stop is sent: ovos.common_play.stop is also the
@@ -1025,21 +1094,22 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
 
     # the stop pipeline (OVOS-STOP-1): a bare "stop" while OCP plays
     def can_stop(self, message: Message) -> bool:
-        """True while OCP is playing or paused in this message's Session,
+        """True while OCP is searching, playing or paused in this message's Session,
         so the stop pipeline's ping finds OCP and a bare "stop" stops the
         playback, through ovos-media or the legacy audio service alike."""
-        sess = SessionManager.get(message)
-        player = self.ocp_sessions.get(sess.session_id)
-        return bool(player) and player.player_state in (PlayerState.PLAYING,
-                                                        PlayerState.PAUSED)
+        return self._is_active(SessionManager.get(message).session_id)
+
+    def _is_active(self, session_id: str) -> bool:
+        player = self.ocp_sessions.get(session_id)
+        return self._is_searching(session_id) or \
+            (bool(player) and player.player_state in (PlayerState.PLAYING,
+                                                      PlayerState.PAUSED))
 
     def stop_session(self, session: Session) -> bool:
-        """Stop what OCP plays in ``session`` (the stop pipeline's
+        """Stop what OCP plays or searches in ``session`` (the stop pipeline's
         ``<skill_id>:stop`` / ``stop:skill`` for OCP). Only stop_session is
         implemented, not stop(), which also runs on shutdown."""
-        player = self.ocp_sessions.get(session.session_id)
-        if not player or player.player_state not in (PlayerState.PLAYING,
-                                                     PlayerState.PAUSED):
+        if not self._is_active(session.session_id):
             return False
         self.handle_stop_intent(Message("ocp:media_stop",
                                         context={"session": session.serialize(),
@@ -1229,7 +1299,11 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         :meth:`classify_media` means this is an OCP query.
         """
         lang = standardize_lang(lang)
-        m, p = self.classify_media(query, lang)
+        labels = self._default_valid_labels()
+        if len(labels) == 1:
+            # classify_media answers the only label for any sentence
+            labels = list(MediaType)
+        m, p = self.classify_media(query, lang, valid_labels=labels)
         return m != MediaType.GENERIC, p
 
     def _should_resume(self, phrase: str, lang: str, message: Optional[Message] = None) -> bool:
@@ -2030,7 +2104,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
     ##################
     # Legacy Audio subsystem API
     def legacy_play(self, results: NormalizedResultsList, phrase="",
-                    message: Optional[Message] = None):
+                    message: Optional[Message] = None,
+                    stopped: Optional[threading.Event] = None):
         player = self.get_player(message)
         player.media_state = MediaState.LOADING_MEDIA
         playing = False
@@ -2053,6 +2128,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                     real_uri = r.extract_uri(video=False)
                 except Exception as e:
                     LOG.exception(f"extraction failed: {r}")
+            if stopped and stopped.is_set():
+                return
             if not real_uri:
                 continue
             if not playing:
@@ -2061,6 +2138,9 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                 player.player_state = PlayerState.PLAYING
                 player.skill_id = r.skill_id
                 self.update_player_proxy(player)
+                if stopped and stopped.is_set():
+                    self._undo_playing(player)
+                    return
             else:
                 self.legacy_api.queue(real_uri, source_message=message)
 

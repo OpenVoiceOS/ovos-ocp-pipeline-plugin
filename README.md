@@ -7,9 +7,9 @@ The plugin exposes two entry points under the `opm.pipeline` group:
 - `ovos-ocp-pipeline-plugin` (`OCPPipelineMatcher`), the main pipeline. It matches `play`, `open`, `media_stop`, `next`, `prev`, `pause`, `resume`, `save_game`, and `load_game` intents at high, medium, or low confidence.
 - `ovos-ocp-pipeline-plugin-legacy` (`MycroftCPSLegacyPipeline`), a bridge for older Mycroft CommonPlay skills, using the `play:query` / `play:query.response` / `play:start` handshake.
 
-`OCPPipelineMatcher` also classifies media type, such as music, movie, or podcast. It extracts named entities with `ahocorasick-ner`, using per-language vocabulary files and optional user-supplied entity CSVs (the `entity_csvs` config option). It tracks player state per session through an `OCPPlayerProxy`, kept in sync with `ovos.common_play.status` and `track.state` bus events.
+`OCPPipelineMatcher` also classifies media type, such as music, movie, or podcast. It extracts named entities with `ahocorasick-ner`, using per-language vocabulary files and optional user-supplied entity CSVs (the `entity_csvs` config option: a list of paths; each file has a header line and then `label,name` lines). It tracks player state per session through an `OCPPlayerProxy`, kept in sync with `ovos.common_play.status` and `track.state` bus events.
 
-In it-IT, ca-ES, pt-PT and pt-BR, the everyday verb for "play" also means "put" ("metti", "posa", "põe", "coloca"). The medium stage takes such a request only with media evidence: a name that a skill registered with `ovos.common_play.register_keyword` ("metti i queen"), a music genre ("posa jazz"), a "put to play" phrase ("põe pra tocar aquarela") or a media word ("metti un film"). A locale takes part when it has a `put.voc`; `ocp_pipeline/put_request.py` holds the rules. A registered name with fewer than five characters ("ABBA", "U2", "Muse") is not evidence, because the name matcher ignores short names.
+In it-IT, ca-ES, pt-PT and pt-BR, the everyday verb for "play" also means "put" ("metti", "posa", "põe", "coloca"). The medium stage takes such a request only with media evidence: a name that a skill registered with `ovos.common_play.register_keyword` ("metti i queen"), a music genre ("posa jazz"), a "put to play" phrase ("põe pra tocar aquarela") a media word ("metti un film") or, at the end, the name of an installed provider ("metti volare su spotify"). A locale takes part when it has a `put.voc`; `ocp_pipeline/put_request.py` holds the rules. A registered name with fewer than five characters ("ABBA", "U2", "Muse") is not evidence, because the name matcher ignores short names.
 
 ## Architecture
 
@@ -120,7 +120,7 @@ Per-provider settings live in the OCP pipeline's own config block — `mycroft.c
 }
 ```
 
-To turn the in-process search off altogether and go back to bus skills alone, set `enabled` to `false` on a `media_providers` block inside the pipeline's own config. Be aware that a `media_providers` block in the pipeline config replaces the top-level one as the source of per-provider settings, so keep provider settings in one place or the other:
+To turn the in-process search off altogether and go back to bus skills alone, set `enabled` to `false` on the `media_providers` block that the pipeline reads. Be aware that a `media_providers` block in the pipeline config replaces the top-level one as the source of per-provider settings, so keep provider settings in one place or the other:
 
 ```json
 {
