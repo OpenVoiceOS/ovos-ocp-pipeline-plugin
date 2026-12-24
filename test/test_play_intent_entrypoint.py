@@ -46,6 +46,7 @@ def _make_pipeline(skill_aliases=None, media_providers=None):
     p = OCPPipelineMatcher.__new__(OCPPipelineMatcher)
     p.bus = FakeBus()
     p.ocp_sessions = {}
+    p._play_requests = []
     p.skill_aliases = skill_aliases if skill_aliases is not None else {}
     p.media_providers = media_providers if media_providers is not None else {}
     p.media2skill = {m: [] for m in MediaType}
