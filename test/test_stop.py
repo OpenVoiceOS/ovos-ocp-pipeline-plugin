@@ -50,6 +50,19 @@ class TestStop(unittest.TestCase):
         # and nothing to stop the second time
         self.assertFalse(self.ocp.stop_session(self.sess))
 
+    def test_stop_that_reaches_ocp_again_stops_once(self):
+        """On a FakeBus the player's stop topic is delivered to OCP's own stop
+        handler before the send returns."""
+        for ocp_available, api in ((True, "ocp_api"), (False, "legacy_api")):
+            player = self._player(PlayerState.PLAYING)
+            player.ocp_available = ocp_available
+            player_api = MagicMock()
+            again = []
+            player_api.stop.side_effect = lambda **kwargs: again.append(self.ocp.stop_session(self.sess))
+            setattr(self.ocp, api, player_api)
+            self.assertTrue(self.ocp.stop_session(self.sess))
+            self.assertEqual(again, [False])
+
     def _play(self, skill_id):
         """handle_play_intent with one result from ``skill_id``; returns the
         skill ids the Session was told to activate."""
