@@ -1961,7 +1961,6 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                 if skills:
                     LOG.info(f"No specific skill results from {skills}, "
                              f"performing global OCP search")
-                query.reset()
                 query.send()
                 query.wait()
                 results = query.results
@@ -1972,7 +1971,6 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                     media_type != MediaType.GENERIC:
                 LOG.debug("OVOSCommonPlay falling back to MediaType.GENERIC")
                 query.media_type = MediaType.GENERIC
-                query.reset()
                 query.send()
                 query.wait()
                 results = query.results
