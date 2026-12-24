@@ -105,7 +105,8 @@ The alias stays in the search text.
 
 ## Match examples
 
-The test suite asserts each row.
+The test suite asserts the result and the query of each row.
+For a "put" row with a match, the test accepts the high stage or the medium stage.
 
 | Language | Utterance | Stage | Result | Query | Test file |
 |---|---|---|---|---|---|

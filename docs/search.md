@@ -30,6 +30,7 @@ The plugin does not filter the results of a request that names a skill.
 The plugin sends `ovos.common_play.query` with the phrase and the media type.
 When there is no result, it sends the query again with the type `GENERIC`.
 The `search_fallback` key controls this step.
+There is no second query when no skill or provider serves the media type of the request.
 
 The window ends early on a result with a confidence of `85` or more.
 The [configuration](configuration.md#search-timing) page lists the times and limits.
@@ -59,7 +60,7 @@ It keeps all playlists.
 
 A provider can declare no media types.
 For a typed request, the plugin caps its confidence at `50`.
-The cap is `49` when another source answers with `50` or more.
+The cap is `49` when a skill, or a provider that declares its media types, answers with `50` or more.
 The capped result then ranks below that answer.
 A result of another source below `50` can lose against a capped result.
 A `min_score` above the cap removes the capped results.

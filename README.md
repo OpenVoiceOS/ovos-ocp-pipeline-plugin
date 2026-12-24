@@ -60,7 +60,7 @@ The [configuration page](docs/configuration.md) lists all keys.
 
 ## Example
 
-The test suite asserts each row.
+The test suite asserts that each request matches, and asserts each search text.
 
 | Language | You say | Stage | Result |
 |---|---|---|---|

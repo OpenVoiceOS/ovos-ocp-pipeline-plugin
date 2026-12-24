@@ -22,8 +22,8 @@ ovos-config has the `ovos-ocp-pipeline-plugin` block by default, so `intents.OCP
 | `filter_media` | `true` | Removes results of another media type |
 | `filter_SEI` | `true` | Removes results that need a missing stream extractor or backend |
 | `playback_mode` | unset | `0` no preference, `10` audio only, `20` video only |
-| `search_fallback` | `true` | Searches again with the type `GENERIC` when a typed search finds nothing |
-| `max_timeout` | `15` | Time limit of a search window, in seconds |
+| `search_fallback` | `true` | Searches again with the type `GENERIC` when a search for a served media type finds nothing |
+| `max_timeout` | `15` | Time limit of the provider window and of each skill query, in seconds |
 | `legacy` | unset | `true` uses the classic audio service, not the OCP player |
 | `media_providers` | unset | [Provider settings](media-providers.md) |
 | `media_classifier` | unset | A block for the classifier and content filter keys. Without it, they are in the plugin block |
@@ -64,7 +64,7 @@ When another backend does not load, the classifier uses the keyword backend.
 | `media_classifier_gazetteer` | `true` | Router only: adds the bundled list of common titles |
 | `media_classifier_gazetteer_size` | unset | Router only: limit of titles for each media type |
 | `media_classifier_entity_library` | unset | Router only: `{label: [titles]}` of your own library |
-| `media_classifier_online_metadatarr` | `false` | Hybrid router only: asks an online metadata service last |
+| `media_classifier_online_metadatarr` | `false` | Hybrid router only: asks an online metadata service last. Needs the `online` extra of the classifier |
 | `media_classifier_online_timeout` | `4.0` | Time limit of that request, in seconds |
 | `media_classifier_online_min_confidence` | `0.5` | Lowest confidence of an online answer |
 
