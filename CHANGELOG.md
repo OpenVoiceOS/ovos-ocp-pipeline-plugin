@@ -1,13 +1,14 @@
 # Changelog
 
-## [1.6.11a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.11a1) (2026-12-24)
+## [1.6.12a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.12a1) (2026-12-24)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.10a1...1.6.11a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.10a1...1.6.12a1)
 
 **Merged pull requests:**
 
 - fix: entity\_csvs and the top-level provider switch have an effect [\#265](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/265) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: one served media type does not make every sentence a media request [\#264](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/264) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: take put requests that name a service, and more volume phrases [\#238](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/238) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.6.10a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.10a1) (2026-12-24)
 
