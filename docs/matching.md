@@ -55,7 +55,7 @@ The high stage has these rules:
 - "spiel" (de-DE) and "reproduce" (es-ES) are also a noun or another verb form. A `play` template with such a word matches only when the word is first, or follows words such as "bitte" or "por favor". Another play verb before the word also keeps the match.
 
 In de-DE and es-ES, some whole utterances control the player or a game, such as "spiel weiter" and "reproduce siguiente".
-No stage searches for them.
+The high, medium and low stages do not search for them.
 
 The locale folders also hold `featured`, `like_song`, `play_favorites` and `read` templates.
 The plugin does not load them.
