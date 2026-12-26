@@ -1,5 +1,42 @@
 # Changelog
 
+## [1.6.14a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.14a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.13a1...1.6.14a1)
+
+**Merged pull requests:**
+
+- fix: a stop during a search cancels the search [\#262](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/262) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.13a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.13a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.12a1...1.6.13a1)
+
+**Merged pull requests:**
+
+- fix: take put requests that name a service, and more volume phrases [\#238](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/238) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.12a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.12a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.11a1...1.6.12a1)
+
+## [1.6.11a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.11a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.10a1...1.6.11a1)
+
+**Merged pull requests:**
+
+- fix: entity\_csvs and the top-level provider switch have an effect [\#265](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/265) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: one served media type does not make every sentence a media request [\#264](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/264) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.6.10a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.10a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.9a2...1.6.10a1)
+
+**Merged pull requests:**
+
+- fix: the reply to a media search can carry a PluginStream [\#261](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/261) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.9a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.9a2) (2026-12-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.9a1...1.6.9a2)
@@ -287,10 +324,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.30a1...1.2.0a1)
 
-**Merged pull requests:**
-
-- feat: adopt ovos-media-classifier keyword backend [\#143](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/143) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.1.30a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.30a1) (2026-09-01)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.29a1...1.1.30a1)
@@ -323,25 +356,13 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.26a1...1.1.27a1)
 
-**Merged pull requests:**
-
-- fix: resolve locale directories via closest\_lang [\#151](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/151) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.1.26a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.26a1) (2026-07-16)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.25a1...1.1.26a1)
 
-**Merged pull requests:**
-
-- fix: restore {media} slot name in de-DE featured.intent [\#149](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/149) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [1.1.25a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.25a1) (2026-07-14)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.24a1...1.1.25a1)
-
-**Merged pull requests:**
-
-- fix: deduplicate locale dirs to fix macOS wheel extraction [\#147](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/147) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.1.24a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.24a1) (2026-07-04)
 
@@ -350,10 +371,6 @@
 ## [1.1.23a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.23a1) (2026-06-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.22a1...1.1.23a1)
-
-**Merged pull requests:**
-
-- fix: lift ovos-spec-tools upper bound \(spec-tools 1.x\) [\#144](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/144) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.1.22a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.22a1) (2026-06-27)
 
