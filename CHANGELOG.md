@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.14a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.14a2) (2026-12-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.14a1...1.6.14a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#275](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/275) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.14a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.6.14a1) (2026-12-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.6.13a1...1.6.14a1)
@@ -343,10 +351,6 @@
 ## [1.1.28a2](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.28a2) (2026-07-31)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/compare/1.1.28a1...1.1.28a2)
-
-**Merged pull requests:**
-
-- docs: rewrite README in Simplified Technical English [\#154](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/pull/154) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [1.1.28a1](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/tree/1.1.28a1) (2026-07-17)
 
