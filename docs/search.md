@@ -93,7 +93,9 @@ When the player answers, the plugin sends `ovos.common_play.play`.
 It then sends the result list with `ovos.common_play.search.populate`.
 When the player does not answer, or `legacy` is `true`, the plugin uses the classic audio service.
 
-A `stop` from the stop pipeline also stops playback in a session that plays or is paused.
+A `stop` from the stop pipeline also acts on a session that plays, is paused or searches for a play request.
+The "stop music" command of the high stage does the same.
+After a stop during a search, the search runs to its end, but the plugin does not start a result.
 
 ## Limits
 

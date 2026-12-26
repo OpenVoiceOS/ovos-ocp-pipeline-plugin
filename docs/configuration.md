@@ -27,7 +27,14 @@ ovos-config has the `ovos-ocp-pipeline-plugin` block by default, so `intents.OCP
 | `legacy` | unset | `true` uses the classic audio service, not the OCP player |
 | `media_providers` | unset | [Provider settings](media-providers.md) |
 | `media_classifier` | unset | A block for the classifier and content filter keys. Without it, they are in the plugin block |
-| `entity_csvs` | `[]` | No effect. To add names, send `ovos.common_play.register_keyword` |
+| `entity_csvs` | `[]` | A list of paths of [files with names](#files-with-names) |
+
+### Files with names
+
+Each file of `entity_csvs` has a header line and then `label,name` lines.
+The plugin reads the files when it starts.
+The names count as names that a skill registered.
+When a file does not load, the plugin logs an error and continues.
 
 ## Legacy stage block
 
@@ -94,6 +101,7 @@ The plugin does not filter search results by genre.
 | Key | Use |
 |---|---|
 | `lang`, `secondary_langs` | The languages of the command templates |
+| `media_providers` | [Provider settings](media-providers.md), when the plugin block has no `media_providers` key |
 | `media.supported_playback_types` | The playback types of the device, for providers |
 | `media_content_filter.blocked_genres` | Blocked genres for providers, `["adult"]` by default |
 | `allow_adult_content` or `media_content_filter.allow_adult_content` | Removes `adult` from the blocked genres for providers |

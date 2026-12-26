@@ -81,6 +81,8 @@ This block loads no provider, so only the skill window runs:
 }
 ```
 
+When the plugin block has no `media_providers` key, `"enabled": false` in the top-level `media_providers` block does the same.
+
 ---
 
 [← Prev](search.md) · [Home](index.md) · [Next →](configuration.md)

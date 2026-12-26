@@ -18,7 +18,7 @@ Put the stage IDs in `intents.pipeline`. The order of the list sets the priority
 |---|---|---|
 | `ovos-ocp-pipeline-plugin-high` | `match_high` | Command templates: play, open and playback control |
 | `ovos-ocp-pipeline-plugin-medium` | `match_medium` | An utterance that the media classifier reads as a media request |
-| `ovos-ocp-pipeline-plugin-low` | `match_low` | An utterance that holds a name that a skill registered |
+| `ovos-ocp-pipeline-plugin-low` | `match_low` | An utterance that holds a name from a skill or an [`entity_csvs`](configuration.md#plugin-block) file |
 | `ovos-ocp-pipeline-plugin-legacy` | `match` | A play command for Mycroft CommonPlay skills |
 
 The default pipeline of ovos-config holds the `-high` and `-medium` stages.
@@ -32,7 +32,7 @@ The high stage compares the utterance with command templates.
 |---|---|---|---|
 | `play` | `play {query}` | be in any state | Searches and plays |
 | `open` | `open the media player` | be in any state, when the media is not a game | Sends `ovos.common_play.home` |
-| `media_stop` | `stop music` | play or be paused | Stops playback |
+| `media_stop` | `stop music` | search, play or be paused | Stops playback, or cancels the play request |
 | `next` | `next song` | play or be paused, when the media is not a game | Goes to the next track |
 | `prev` | `previous song` | play or be paused, when the media is not a game | Goes to the previous track |
 | `pause` | `pause the music` | play | Pauses |
@@ -52,6 +52,10 @@ The high stage has these rules:
 - The engine is padatious when it is installed, and padacioso when it is not.
 - A match with a confidence below `0.7` does not count.
 - An utterance with a word of the alerts, sound or parrot vocabularies does not match.
+- "spiel" (de-DE) and "reproduce" (es-ES) are also a noun or another verb form. A `play` template with such a word matches only when the word is first, or follows words such as "bitte" or "por favor". Another play verb before the word also keeps the match.
+
+In de-DE and es-ES, some whole utterances control the player or a game, such as "spiel weiter" and "reproduce siguiente".
+No stage searches for them.
 
 The locale folders also hold `featured`, `like_song`, `play_favorites` and `read` templates.
 The plugin does not load them.
@@ -64,9 +68,8 @@ This stage does not require an installed skill or provider.
 
 The classifier can only answer with a media type that a skill or a provider serves.
 When none serves a type, the classifier can answer with each type.
-When exactly one type is served, and it is not `GENERIC`, the plugin does not classify.
-It takes that type, and the stage accepts each utterance that gets to it.
-A volume or track request with a "put" verb, and a blocked request, are the exceptions.
+When exactly one type is served, the classifier uses all types to decide if the utterance is a media request.
+When that one type is not `GENERIC`, the request then gets it.
 When only `GENERIC` is served, the classifier can answer with each type.
 
 The [content filter](configuration.md#content-filter) can decline a request.
@@ -78,7 +81,7 @@ In eu-ES, where the verb can be last, the plugin can take the last one.
 
 ## Low stage
 
-The low stage needs a name that a skill registered with `ovos.common_play.register_keyword`.
+The low stage needs a name that a skill registered with `ovos.common_play.register_keyword`, or a name from an [`entity_csvs`](configuration.md#plugin-block) file.
 The aliases of `ovos.common_play.announce` also count.
 This applies to a skill that serves music, movies, short films, podcasts, audiobooks, news, TV, radio or adult content.
 The name must have five characters or more.
@@ -88,12 +91,18 @@ The [content filter](configuration.md#content-filter) can decline the request.
 ## "Put" requests
 
 In some languages, a verb such as "metti", "pon" or "põe" asks to play media and also to set things.
-When the plugin classifies the request, the medium stage takes it only with media evidence:
+The medium stage takes such a request only with media evidence:
 
-- A registered name of five characters or more: "metti i queen".
+- A name of five characters or more, from a skill or an `entity_csvs` file: "metti i queen".
 - A music genre, in the languages that have `music_genre.voc`: "posa jazz".
 - A "put to play" phrase, in the languages that have `put_to_play.voc`: "põe pra tocar aquarela".
 - A media word that the classifier knows: "põe um filme".
+- The name of a loaded [media provider](media-providers.md) at the end of the request: "metti volare su spotify".
+
+The provider name counts in ca-ES, es-ES, fr-FR, gl-ES, it-IT, pt-BR and pt-PT.
+The search text keeps it.
+Say `music_assistant` as "music assistant".
+The names `local` and `news` do not count.
 
 A request that only changes the volume or the track does not match.
 The [languages](languages.md) page lists the languages with "put" requests.

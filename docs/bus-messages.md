@@ -48,7 +48,7 @@ The reply to a search holds `results`, `best` and `media_type_conf`.
 | `ovos.common_play.search.stop` | Before a skill search |
 | `ovos.common_play.query` | Search request to all skills |
 | `ovos.common_play.query.<skill_id>` | Search request to one skill |
-| `ovos.common_play.reset` | After the search of a play request |
+| `ovos.common_play.reset` | After the search of a play request, when no stop cancels the request |
 | `ovos.common_play.play` | Starts playback |
 | `ovos.common_play.search.populate` | The result list |
 | `ovos.common_play.stop` | Stop |
