@@ -1,8 +1,8 @@
 # Media providers
 
 <!-- agent-hint
-covers: how MediaProvider plugins are installed, loaded, named and disabled
-source: pyproject.toml, ocp_pipeline/opm.py
+covers: how MediaProvider plugins are installed, loaded, named and disabled, and the known names
+source: pyproject.toml, ocp_pipeline/opm.py, ocp_pipeline/names.py
 generated: no
 verify: python3 docs/check_examples.py
 see: search.md, configuration.md
@@ -66,6 +66,31 @@ Set `enabled` to `false` to skip one provider.
 ```
 
 A top-level `media_providers` block counts only when the plugin block has no `media_providers` key.
+
+## Known names
+
+A known name shows that a request is for media.
+"Pon cadena ser" asks for a station, and "pon la mesa" asks to set the table.
+The plugin gets the names from three sources:
+
+- A provider with a fixed catalog gives them in `catalog_names()`.
+- A skill sends them on [`ovos.common_play.register_keyword`](bus-messages.md).
+- A file in [`entity_csvs`](configuration.md#files-with-names) holds them.
+
+```python
+class Stations(MediaProvider):
+    def catalog_names(self):
+        for station in self.stations:
+            yield "radio_station", station["name"]
+```
+
+The plugin reads the names of the providers one time, on a thread of its own, after it starts.
+It writes all names to a temporary SQLite file and looks up the words of each request there, so the length of the list does not change the memory that it uses.
+Capital letters, accents and punctuation make no difference.
+
+SQLite selects the folder of the file: `SQLITE_TMPDIR`, then `TMPDIR`, then `/var/tmp`.
+Set `SQLITE_TMPDIR` to a folder on a disk when the selected folder is in memory.
+The file is deleted when the plugin stops.
 
 ## Turn the provider window off
 

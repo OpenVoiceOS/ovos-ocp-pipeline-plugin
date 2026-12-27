@@ -16,7 +16,7 @@ This page lists the topics for authors of skills, players and tools.
 |---|---|
 | `ovos.common_play.announce` | A skill gives `skill_id`, `skill_name`, `media_types` and `aliases` |
 | `ovos.common_play.register_keyword` | A skill gives `skill_id`, `label`, `media_type`, and `samples` or a `csv` path |
-| `ovos.common_play.deregister_keyword` | Has no effect: [issue 200](https://github.com/OpenVoiceOS/ovos-ocp-pipeline-plugin/issues/200) |
+| `ovos.common_play.deregister_keyword` | Removes the names that the skill `skill_id` registered with this `label` |
 | `ovos.common_play.search` | Needs `utterance`. Searches for the optional `query`, or for `utterance` without it, and replies on `ovos.common_play.search.response` |
 | `ovos.common_play.play_search` | Searches for `utterance` and plays the best result |
 | `ovos.common_play.status.response` | Player state, media state and media type |

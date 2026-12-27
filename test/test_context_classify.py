@@ -12,7 +12,7 @@ import unittest
 
 from ovos_utils.ocp import MediaType, PlayerState
 
-from ahocorasick_ner import AhocorasickNER
+from ocp_pipeline.names import NameIndex
 from ocp_pipeline.context_classify import (
     ContextAwareClassifier,
     build_ner_list,
@@ -62,19 +62,12 @@ class TestContextBuilders(unittest.TestCase):
         ps = build_player_status(_FakePlayer(PlayerState.PLAYING, MediaType.GENERIC))
         self.assertIsNone(ps.now_playing)
 
-    def test_build_ner_list_empty(self):
-        self.assertEqual(build_ner_list(AhocorasickNER()), {})
-
-    def test_build_ner_list_none(self):
-        self.assertEqual(build_ner_list(None), {})
-
-    def test_build_ner_list_from_registered_keywords(self):
-        ner = AhocorasickNER()
-        ner.add_word("anime_title", "Attack on Titan")
-        ner.add_word("artist_name", "Radiohead")
-        out = build_ner_list(ner)
-        self.assertIn("anime_title", out)
-        self.assertIn("artist_name", out)
+    def test_build_ner_list(self):
+        names = NameIndex()
+        names.add("skill", [("anime_title", "Attack on Titan"), ("artist_name", "Radiohead")])
+        self.assertEqual(build_ner_list(names.find("play radiohead")),
+                         {"artist_name": ["radiohead"]})
+        self.assertEqual(build_ner_list([]), {})
 
 
 class TestContextAwareClassify(unittest.TestCase):
@@ -202,8 +195,8 @@ class TestClassifyMediaIntegration(unittest.TestCase):
             MediaType.GENERIC)
 
     def test_classifier_context_builds_inputs(self):
-        self.ocp.ner.add_word("anime_title", "Cowboy Bebop")
-        player_status, ner_list = self.ocp._classifier_context()
+        self.ocp.names.add("skill", [("anime_title", "Cowboy Bebop")])
+        player_status, ner_list = self.ocp._classifier_context("play cowboy bebop")
         self.assertIn("anime_title", ner_list)
         # player_status may be None (no active session in a bare matcher)
 

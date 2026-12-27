@@ -18,7 +18,7 @@ Put the stage IDs in `intents.pipeline`. The order of the list sets the priority
 |---|---|---|
 | `ovos-ocp-pipeline-plugin-high` | `match_high` | Command templates: play, open and playback control |
 | `ovos-ocp-pipeline-plugin-medium` | `match_medium` | An utterance that the media classifier reads as a media request |
-| `ovos-ocp-pipeline-plugin-low` | `match_low` | An utterance that holds a name from a skill or an [`entity_csvs`](configuration.md#plugin-block) file |
+| `ovos-ocp-pipeline-plugin-low` | `match_low` | An utterance that holds a [known name](media-providers.md#known-names) |
 | `ovos-ocp-pipeline-plugin-legacy` | `match` | A play command for Mycroft CommonPlay skills |
 
 The default pipeline of ovos-config holds the `-high` and `-medium` stages.
@@ -81,7 +81,7 @@ In eu-ES, where the verb can be last, the plugin can take the last one.
 
 ## Low stage
 
-The low stage needs a name that a skill registered with `ovos.common_play.register_keyword`, or a name from an [`entity_csvs`](configuration.md#plugin-block) file.
+The low stage needs a [known name](media-providers.md#known-names).
 The aliases of `ovos.common_play.announce` also count.
 This applies to a skill that serves music, movies, short films, podcasts, audiobooks, news, TV, radio or adult content.
 The name must have five characters or more.
@@ -93,7 +93,7 @@ The [content filter](configuration.md#content-filter) can decline the request.
 In some languages, a verb such as "metti", "pon" or "põe" asks to play media and also to set things.
 The medium stage takes such a request only with media evidence:
 
-- A name of five characters or more, from a skill or an `entity_csvs` file: "metti i queen".
+- A [known name](media-providers.md#known-names) of five characters or more: "metti i queen".
 - A music genre, in the languages that have `music_genre.voc`: "posa jazz".
 - A "put to play" phrase, in the languages that have `put_to_play.voc`: "põe pra tocar aquarela".
 - A media word that the classifier knows: "põe um filme".
