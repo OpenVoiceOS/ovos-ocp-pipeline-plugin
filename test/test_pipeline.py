@@ -18,14 +18,14 @@ from ovos_utils.ocp import MediaType, PlayerState, MediaState, TrackState, Media
 def _make_pipeline():
     """Create OCPPipelineMatcher bypassing its __init__."""
     from ocp_pipeline.opm import OCPPipelineMatcher
-    from ahocorasick_ner import AhocorasickNER
+    from ocp_pipeline.names import NameIndex
 
     p = OCPPipelineMatcher.__new__(OCPPipelineMatcher)
     p.bus = FakeBus()
     p.ocp_sessions = {}
     p.skill_aliases = {}
     p.media2skill = {m: [] for m in MediaType}
-    p.ner = AhocorasickNER()
+    p.names = NameIndex()
     p.config = {}
     # NOTE: ``lang`` is a read-only property on the base skill class (derived
     # from config/session), so it must not be assigned here. The methods under
@@ -385,7 +385,7 @@ class TestHandleSkillRegister(unittest.TestCase):
                              media_types=[int(MediaType.MUSIC)],
                              aliases=["Spotify"])
         # The NER should be able to tag "Spotify" as music_streaming_service
-        tags = p.ner.tag("play Spotify")
+        tags = p.names.tag("play Spotify")
         labels = {t["label"] for t in tags}
         self.assertIn("music_streaming_service", labels)
 
@@ -420,7 +420,7 @@ class TestHandleSkillKeywordRegister(unittest.TestCase):
             "samples": ["BandCamp", "SoundCloud"],
         })
         p.handle_skill_keyword_register(msg)
-        tags = p.ner.tag("play BandCamp")
+        tags = p.names.tag("play BandCamp")
         labels = {t["label"] for t in tags}
         self.assertIn("music_streaming_service", labels)
 
@@ -443,14 +443,14 @@ class TestHandleSkillKeywordRegister(unittest.TestCase):
 class TestExtractEntities(unittest.TestCase):
 
     def test_empty_ner_returns_empty_dict(self):
-        """An empty NER must not raise 'Not an Aho-Corasick automaton yet'."""
+        """No name is known when nothing is registered."""
         p = _make_pipeline()
-        # nothing registered -> empty automaton
+        # nothing registered
         self.assertEqual(p._extract_entities("play some music"), {})
 
     def test_registered_entity_extracted(self):
         p = _make_pipeline()
-        p.ner.add_word("music_streaming_service", "spotify")
+        p.names.add("skill", [("music_streaming_service", "spotify")])
         ents = p._extract_entities("play music on spotify")
         self.assertEqual(ents.get("music_streaming_service"), "spotify")
 

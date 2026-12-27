@@ -1,7 +1,7 @@
 """A second provider search without the media word, and the news signal."""
 import unittest
 
-from ahocorasick_ner import AhocorasickNER
+from ocp_pipeline.names import NameIndex
 from mediavocab import MediaType as MVMediaType, Release, Work
 from mediavocab.taxonomy import ProgrammeFormat
 from ovos_utils.fakebus import FakeBus
@@ -29,7 +29,7 @@ class Stations:
 def search(phrase, media_type, lang, provider):
     p = OCPPipelineMatcher.__new__(OCPPipelineMatcher)
     p.bus, p.config, p.media_providers = FakeBus(), {}, {"stations": provider}
-    p.ner, p.ocp_sessions = AhocorasickNER(), {}  # the classifier reads them
+    p.names, p.ocp_sessions = NameIndex(), {}  # the classifier reads them
     return {r["title"]: r["match_confidence"]
             for r in p._search_providers(phrase, media_type, lang)}
 

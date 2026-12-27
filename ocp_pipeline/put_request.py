@@ -11,9 +11,9 @@ from functools import lru_cache
 from os.path import dirname, join
 from typing import List, Optional, Tuple
 
-from ahocorasick_ner import AhocorasickNER
 from ovos_spec_tools.resources import LocaleResources, normalize_for_match, strip_samples
-from ovos_utils.log import LOG
+
+from ocp_pipeline.names import NameIndex
 
 _RESOURCES = LocaleResources(join(dirname(__file__), "locale"))
 
@@ -95,13 +95,13 @@ def is_put_control(utterance: str, lang: str, media_words: List[str],
     return not strip_samples(rest, [*media_words, *_plain_voc("put_link", lang)]).strip()
 
 
-def put_request_media(utterance: str, lang: str, ner: AhocorasickNER,
+def put_request_media(utterance: str, lang: str, names: NameIndex,
                       services: List[str]) -> Optional[str]:
     """The media that a "put" request names, None without media evidence."""
     phrase = strip_put_verb(utterance, lang)
     if not phrase:
         return None
-    media = _known_media(phrase, lang, ner) or _put_to_play(phrase, lang)
+    media = _known_media(phrase, lang, names) or _put_to_play(phrase, lang)
     if media:
         return media
     name, service = _split_service(phrase, lang, services)
@@ -126,18 +126,13 @@ def _split_service(phrase: str, lang: str, services: List[str]) -> Tuple[str, st
     return (phrase[:match.start()].strip(), match[1]) if match else (phrase, "")
 
 
-def _known_media(phrase: str, lang: str, ner: AhocorasickNER) -> Optional[str]:
+def _known_media(phrase: str, lang: str, names: NameIndex) -> Optional[str]:
     """The registered names and genres, when ``phrase`` holds nothing else.
 
     Articles and phrases such as "un po' di" may surround them. Any other word
     means that the name is not the object: "metti marco al telefono".
     """
-    spans = []
-    if len(ner.automaton):
-        try:
-            spans = [(e["start"], e["end"] + 1) for e in ner.tag(phrase)]
-        except Exception as e:  # a skill registers names on another thread
-            LOG.error(f"failed to extract media entities: ({e})")
+    spans = [(m["start"], m["end"]) for m in names.tag(phrase)]
     genre = _voc_pattern("music_genre", lang)
     if genre:
         spans += [m.span() for m in genre.finditer(phrase)]
@@ -146,7 +141,8 @@ def _known_media(phrase: str, lang: str, ner: AhocorasickNER) -> Optional[str]:
     rest = phrase
     for start, end in spans:
         rest = rest[:start] + " " * (end - start) + rest[end:]
-    if strip_samples(rest, _RESOURCES.voc_list("put_link", lang)).strip():
+    # punctuation is not another word: "pon radio oh!"
+    if normalize_for_match(strip_samples(rest, _RESOURCES.voc_list("put_link", lang))):
         return None
     return phrase[min(s for s, _ in spans):max(e for _, e in spans)]
 

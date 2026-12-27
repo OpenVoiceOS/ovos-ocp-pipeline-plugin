@@ -7,7 +7,7 @@ classifier speaks ``mediavocab.MediaType`` (a str-enum), so this module:
 * builds the classifier's two minimal context inputs from the pipeline's own
   state — :class:`~ovos_media_classifier.context.PlayerStatus` from the per
   -session now-playing proxy, and ``ner_list`` (``{label: [entity]}``) from the
-  skill-registered keywords already held in the pipeline's NER;
+  names of skills and providers that occur in the request;
 * selects the backend from the OCP config via
   :func:`~ovos_media_classifier.load_media_classifier` (keyword by default; a
   config may opt into an ``opm.media.classifier`` plugin / ONNX / embedding
@@ -63,31 +63,15 @@ def build_player_status(player) -> Optional[PlayerStatus]:
     return PlayerStatus(now_playing=now_playing, state=state)
 
 
-def build_ner_list(ner) -> Dict[str, List[str]]:
-    """Build the classifier's ``ner_list`` ({label: [entity]}) from the NER trie.
+def build_ner_list(matches: List[dict]) -> Dict[str, List[str]]:
+    """The classifier's ``ner_list`` ({label: [entity]}) from the names in the request.
 
-    The available entities are exactly the skill-registered keywords already in
-    the pipeline's :class:`~ahocorasick_ner.AhocorasickNER`.  Returns ``{}`` when
-    nothing has been registered.
+    The classifier only asks if an entity occurs in the request, so the names that do
+    not occur there would change nothing.
     """
     out: Dict[str, List[str]] = {}
-    if ner is None:
-        return out
-    try:
-        automaton = getattr(ner, "automaton", None)
-        if not automaton or not len(automaton):
-            return out
-        # ahocorasick stores (label, word) tuples as the value of each key
-        for _key, value in automaton.items():
-            try:
-                label, word = value
-            except (ValueError, TypeError):
-                continue
-            if label and word:
-                out.setdefault(str(label), []).append(str(word))
-    except Exception as e:  # noqa: BLE001 - context is best-effort, never fatal
-        LOG.debug(f"could not build ner_list from NER trie: {e}")
-        return {}
+    for m in matches:
+        out.setdefault(m["label"], []).append(m["word"])
     return out
 
 

@@ -8,7 +8,7 @@ construction, and it keeps titles that contain the verb whole.
 import unittest
 from unittest.mock import patch
 
-from ahocorasick_ner import AhocorasickNER
+from ocp_pipeline.names import NameIndex
 from ovos_utils.ocp import MediaType, PlayerState
 
 import ocp_pipeline.opm as opm
@@ -260,10 +260,10 @@ NOT_MEDIA = {
 
 
 def _registered_names():
-    ner = AhocorasickNER()
+    ner = NameIndex()
     for label, names in REGISTERED.items():
         for name in names:
-            ner.add_word(label, name)
+            ner.add("skill", [(label, name)])
     return ner
 
 
@@ -288,7 +288,7 @@ class TestPutMediaRequests(unittest.TestCase):
         del cls.ocp
 
     def setUp(self):
-        self.ocp.ner = AhocorasickNER()
+        self.ocp.names = NameIndex()
 
     def _match(self, utterance, lang):
         """The answer of the default pipeline, which has no low stage."""
@@ -307,28 +307,23 @@ class TestPutMediaRequests(unittest.TestCase):
                         match.match_data["query"].replace("' ", "'"), query)
 
     def test_a_registered_name_is_media_evidence(self):
-        self.ocp.ner = _registered_names()
+        self.ocp.names = _registered_names()
         self._assert_searches(KNOWN_NAME)
 
     def test_a_registered_part_does_not_cut_a_song_of_title(self):
         for lang, rows in PART_OF_A_TITLE.items():
             for utterance, (name, query) in rows.items():
-                self.ocp.ner = AhocorasickNER()
-                self.ocp.ner.add_word("song_name", name)
+                self.ocp.names = NameIndex()
+                self.ocp.names.add("skill", [("song_name", name)])
                 self._assert_searches({lang: {utterance: query}})
 
-    def test_a_registration_during_a_match_does_not_lose_the_request(self):
-        self.ocp.ner = _registered_names()
-
-        def automaton_changed(*_):
-            raise ValueError("underlaying automaton has changed")
-            yield
-
-        with patch.object(self.ocp.ner, "tag", automaton_changed):
-            self._assert_searches({"it-IT": {
-                "metti la canzone volare": "la canzone volare",
-                "metti jazz": "jazz"}})
-            self.assertIsNone(self._match("metti volare", "it-IT"))
+    def test_a_failed_lookup_does_not_lose_the_request(self):
+        self.ocp.names = _registered_names()
+        self.ocp.names._db.execute("DROP TABLE names")
+        self._assert_searches({"it-IT": {
+            "metti la canzone volare": "la canzone volare",
+            "metti jazz": "jazz"}})
+        self.assertIsNone(self._match("metti volare", "it-IT"))
 
     def test_a_name_that_no_skill_registered_is_not(self):
         for lang, utterance in (("it-IT", "metti volare"),
@@ -348,12 +343,12 @@ class TestPutMediaRequests(unittest.TestCase):
         self._assert_searches(MEDIA_WORD)
 
     def test_a_request_for_the_volume_or_another_track_is_not_media(self):
-        for names in (AhocorasickNER(), _registered_names()):
-            self.ocp.ner = names
+        for names in (NameIndex(), _registered_names()):
+            self.ocp.names = names
             for lang, rows in CONTROL.items():
                 for utterance in rows:
                     with self.subTest(lang=lang, utterance=utterance,
-                                      names=len(names.automaton)):
+                                      registered=bool(names.find("volare"))):
                         self.assertIsNone(self._match(utterance, lang) or
                                           self.ocp.match_low([utterance], lang))
 
@@ -448,12 +443,12 @@ class TestPutMediaRequests(unittest.TestCase):
                                     match.match_data["query"])
 
     def test_a_put_request_for_something_else_is_not_media(self):
-        for names in (AhocorasickNER(), _registered_names()):
-            self.ocp.ner = names
+        for names in (NameIndex(), _registered_names()):
+            self.ocp.names = names
             for lang, rows in NOT_MEDIA.items():
                 for utterance in rows:
                     with self.subTest(lang=lang, utterance=utterance,
-                                      names=len(names.automaton)):
+                                      registered=bool(names.find("volare"))):
                         self.assertIsNone(self._match(utterance, lang))
 
 

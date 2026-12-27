@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from os.path import join, dirname, isdir
 from threading import RLock
-from typing import Tuple, Optional, Dict, List, Union, Any, Set
+from typing import Tuple, Optional, Dict, Iterator, List, Union, Any, Set
 
 from ovos_bus_client.apis.ocp import ClassicAudioServiceInterface
 from ovos_bus_client.apis.ocp import OCPInterface, OCPQuery
@@ -27,8 +27,8 @@ from ovos_utils.ocp import MediaType, PlaybackType, PlaybackMode, PlayerState, O
 from ovos_workshop.app import OVOSAbstractApplication
 from ovos_utils.xdg_utils import xdg_data_home
 from ovos_config.meta import get_xdg_base
-from ahocorasick_ner import AhocorasickNER
 from ocp_pipeline.legacy import LegacyCommonPlay
+from ocp_pipeline.names import NameIndex
 from ocp_pipeline.put_request import (
     is_not_an_imperative,
     is_put_control,
@@ -199,7 +199,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
     def __init__(self, bus: Optional[Union[MessageBusClient, FakeBus]] = None,
                  config: Optional[Dict] = None):
         """
-        Initialize the OCPPipelineMatcher, setting up OCP and legacy audio interfaces, intent and event registration, player session tracking, skill and media mappings, and the AhocorasickNER for entity recognition.
+        Initialize the OCPPipelineMatcher, setting up OCP and legacy audio interfaces, intent and event registration, player session tracking, skill and media mappings, and the index of known names.
         
         Parameters:
             bus (Optional[Union[MessageBusClient, FakeBus]]): The message bus for event communication. If not provided, a fake bus is used.
@@ -226,11 +226,11 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         self.media2skill = {
             m: [] for m in MediaType
         }
-        self.ner = AhocorasickNER()
+        self.names = NameIndex()
         self.entity_csvs = self.config.get("entity_csvs", [])  # user defined keyword csv files
         for path in self.entity_csvs:
             try:
-                self._add_entities(path)
+                self.names.add(path, self._csv_names(path))
             except (OSError, ValueError) as e:
                 LOG.error(f"failed to load the entity csv {path}: {e}")
 
@@ -242,9 +242,12 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         # exactly like the pre-existing bus-only path (see `_search_providers`).
         self.media_providers: Dict[str, "MediaProvider"] = {}
         self._load_media_providers()
+        if self.media_providers:
+            threading.Thread(target=self._read_provider_names, daemon=True,
+                             name="ocp-provider-names").start()
 
         # Context-aware bridge to the standalone ovos-media-classifier: builds
-        # player_status (now-playing) + ner_list (registered skill keywords) and
+        # player_status (now-playing) + ner_list (the known names in the request) and
         # passes them to its classify_full contract. Defaults to the keyword
         # backend; a config may select a richer opm.media.classifier plugin.
         self.context_classifier = ContextAwareClassifier(
@@ -472,67 +475,62 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         # TODO - review below and add missing
         # set bias in classifier
         # aliases -> {type}_streaming_service bias
-        for a in aliases:
-            if MediaType.MUSIC in media:
-                self.ner.add_word("music_streaming_service", a)
-            if MediaType.MOVIE in media:
-                self.ner.add_word("movie_streaming_service", a)
-            # if MediaType.SILENT_MOVIE in media:
-            #    self.ner.add_word("silent_movie_streaming_service", a)
-            # if MediaType.BLACK_WHITE_MOVIE in media:
-            #    self.ner.add_word("bw_movie_streaming_service", a)
-            if MediaType.SHORT_FILM in media:
-                self.ner.add_word("shorts_streaming_service", a)
-            if MediaType.PODCAST in media:
-                self.ner.add_word("podcast_streaming_service", a)
-            if MediaType.AUDIOBOOK in media:
-                self.ner.add_word("audiobook_streaming_service", a)
-            if MediaType.NEWS in media:
-                self.ner.add_word("news_provider", a)
-            if MediaType.TV in media:
-                self.ner.add_word("tv_streaming_service", a)
-            if MediaType.RADIO in media:
-                self.ner.add_word("radio_streaming_service", a)
-            if MediaType.ADULT in media:
-                self.ner.add_word("porn_streaming_service", a)
+        labels = []
+        if MediaType.MUSIC in media:
+            labels.append("music_streaming_service")
+        if MediaType.MOVIE in media:
+            labels.append("movie_streaming_service")
+        # if MediaType.SILENT_MOVIE in media:
+        #    labels.append("silent_movie_streaming_service")
+        # if MediaType.BLACK_WHITE_MOVIE in media:
+        #    labels.append("bw_movie_streaming_service")
+        if MediaType.SHORT_FILM in media:
+            labels.append("shorts_streaming_service")
+        if MediaType.PODCAST in media:
+            labels.append("podcast_streaming_service")
+        if MediaType.AUDIOBOOK in media:
+            labels.append("audiobook_streaming_service")
+        if MediaType.NEWS in media:
+            labels.append("news_provider")
+        if MediaType.TV in media:
+            labels.append("tv_streaming_service")
+        if MediaType.RADIO in media:
+            labels.append("radio_streaming_service")
+        if MediaType.ADULT in media:
+            labels.append("porn_streaming_service")
+        self.names.add(f"{skill_id} aliases", [(label, a) for label in labels for a in aliases])
 
-    def _add_entities(self, csv_path: str):
-        """Add the names of a file with a header line and then ``label,name``."""
+    @staticmethod
+    def _csv_names(csv_path: str) -> Iterator[Tuple[str, str]]:
+        """The names of a file with a header line and then ``label,name``."""
         with open(csv_path, encoding="utf-8") as f:
-            for line in f.read().split("\n")[1:]:
+            next(f, None)
+            for line in f:
                 if line.strip():
-                    label, value = line.split(",", 1)
-                    self.ner.add_word(label, value)
+                    label, name = line.rstrip("\n").split(",", 1)
+                    yield label, name
+
+    def _read_provider_names(self):
+        """Add the names of the providers. A provider can be slow, so a thread runs this."""
+        for name, provider in self.media_providers.items():
+            try:
+                self.names.add(f"provider {name}", provider.catalog_names())
+            except Exception as e:  # noqa: BLE001 - the other providers still give their names
+                LOG.error(f"MediaProvider '{name}' failed to give its names: {_error_text(e)}")
 
     def handle_skill_keyword_register(self, message: Message):
-        """
-        Register skill-provided keywords and samples for entity recognition.
-        
-        Adds keywords from a CSV file and/or provided samples to the named entity recognizer for the specified skill and media type.
-        """
+        """Add the names of a skill: ``samples``, or the ``csv`` path of a long list."""
         skill_id = message.data["skill_id"]
         kw_label = message.data["label"]
-        media = message.data["media_type"]
-        samples = message.data.get("samples", [])
         csv_path = message.data.get("csv")
 
         if csv_path:
-            self._add_entities(csv_path)
-
-        for s in samples:
-            self.ner.add_word(kw_label, s)
-
+            self.names.add(skill_id, self._csv_names(csv_path))
+        self.names.add(skill_id, ((kw_label, s) for s in message.data.get("samples", [])))
 
     def handle_skill_keyword_deregister(self, message: Message):
-        """
-        Placeholder for deregistering skill-provided keywords from the entity recognizer.
-        
-        Currently not implemented.
-        """
-        skill_id = message.data["skill_id"]
-        kw_label = message.data["label"]
-        media = message.data["media_type"]
-        # TODO
+        """Remove the names that the skill registered with this label."""
+        self.names.remove(message.data["skill_id"], message.data["label"])
 
     def handle_track_state_update(self, message: Message):
         """
@@ -714,21 +712,8 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
                                   utterance=utterance)
 
     def _extract_entities(self, utterance: str) -> Dict[str, str]:
-        """
-        Extract media-related entities from an utterance using the NER.
-
-        Returns an empty dict when no skill keywords/entities have been
-        registered yet. ahocorasick refuses to build an automaton from an
-        empty trie (raising "Not an Aho-Corasick automaton yet"), so guard
-        against that instead of relying on a noisy try/except.
-        """
-        if not len(self.ner.automaton):
-            return {}
-        try:
-            return {e["label"]: e["word"] for e in self.ner.tag(utterance)}
-        except Exception as e:
-            LOG.error(f"failed to extract media entities: ({e})")
-            return {}
+        """``{label: name}`` of the known names in the utterance."""
+        return {e["label"]: e["word"] for e in self.names.tag(utterance)}
 
     def match_medium(self, utterances: List[str], lang: str, message: Message = None) -> Optional[IntentHandlerMatch]:
         """
@@ -747,7 +732,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             return None
         # "metti i queen" carries no media word, only a known name
         put_media = None if self._is_other_sound(utterance, lang) else \
-            put_request_media(utterance, lang, self.ner, self._service_names())
+            put_request_media(utterance, lang, self.names, self._service_names())
         # is this a OCP query ?
         is_ocp, bconf = (True, 0.7) if put_media else self.is_ocp_query(utterance, lang)
 
@@ -1180,12 +1165,12 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             self.context_classifier = clf
         return clf
 
-    def _classifier_context(self, message: Optional[Message] = None):
+    def _classifier_context(self, query: str, message: Optional[Message] = None):
         """Build the classifier's (player_status, ner_list) context.
 
         ``player_status`` (a mediavocab ``PlayerStatus``) comes from the per
-        -session now-playing proxy and ``ner_list`` (``{label: [entity]}``) from
-        the skill-registered keywords already in the NER — the two minimal
+        -session now-playing proxy and ``ner_list`` (``{label: [entity]}``) holds
+        the known names that occur in ``query`` — the two minimal
         context inputs the standalone ``classify_full`` contract accepts.  These
         let the classifier resolve relative control follow-ups ("next", "pause",
         "something else") and route by entity.
@@ -1194,7 +1179,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
             player = self.get_player(message, timeout=0)
         except Exception:  # noqa: BLE001 - context is best-effort
             player = None
-        return build_player_status(player), build_ner_list(self.ner)
+        return build_player_status(player), build_ner_list(self.names.find(query))
 
     def media_signals(self, query: str, lang: str) -> Optional[dict]:
         """Build the provider-ready ``mediavocab.Signals`` for *query*.
@@ -1275,7 +1260,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         # coarser parent stays reachable even when the classifier resolves a
         # more specific leaf.
         try:
-            player_status, ner_list = self._classifier_context(message)
+            player_status, ner_list = self._classifier_context(query, message)
             media_type, confidence = self._get_context_classifier().classify(
                 query, lang, player_status=player_status, ner_list=ner_list,
                 valid_labels=valid_labels)
@@ -2187,6 +2172,7 @@ class OCPPipelineMatcher(ConfidenceMatcherPipeline, OVOSAbstractApplication):
         if not _is_initialised(self):
             return
         self.default_shutdown()  # remove events registered via self.add_event
+        self.names.close()
 
     def default_shutdown(self):
         if not _is_initialised(self):

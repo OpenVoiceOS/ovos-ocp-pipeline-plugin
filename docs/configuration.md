@@ -33,7 +33,7 @@ ovos-config has the `ovos-ocp-pipeline-plugin` block by default, so `intents.OCP
 
 Each file of `entity_csvs` has a header line and then `label,name` lines.
 The plugin reads the files when it starts.
-The names count as names that a skill registered.
+They are [known names](media-providers.md#known-names).
 When a file does not load, the plugin logs an error and continues.
 
 ## Legacy stage block
