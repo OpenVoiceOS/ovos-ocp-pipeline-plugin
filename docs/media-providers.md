@@ -86,7 +86,8 @@ class Stations(MediaProvider):
 
 The plugin reads the names of the providers one time, on a thread of its own, after it starts.
 It writes all names to a temporary SQLite file and looks up the words of each request there, so the length of the list does not change the memory that it uses.
-Capital letters, accents and punctuation make no difference.
+Capital letters, accents and the marks between words make no difference: "jay z" finds "Jay-Z".
+An apostrophe also separates words, so "dont stop" does not find "Don't Stop".
 
 SQLite selects the folder of the file: `SQLITE_TMPDIR`, then `TMPDIR`, then `/var/tmp`.
 Set `SQLITE_TMPDIR` to a folder on a disk when the selected folder is in memory.

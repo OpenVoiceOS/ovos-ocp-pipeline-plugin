@@ -7,7 +7,7 @@ from typing import Dict, Iterable, List, Tuple, Union
 from ovos_spec_tools.resources import normalize_for_match
 from ovos_utils.log import LOG
 
-BATCH = 1000  # names in one write, so that a request waits a few milliseconds at most
+BATCH = 1000  # names in one write, so that a request does not wait for a long list
 
 Match = Dict[str, Union[int, str]]
 
@@ -24,11 +24,17 @@ def _word_spans(text: str) -> List[Tuple[int, int]]:
     return spans
 
 
+def _words(text: str) -> List[str]:
+    """The words as they are compared, without characters that SQLite cannot store."""
+    return [normalize_for_match(text[start:end]).encode("utf-8", "ignore").decode()
+            for start, end in _word_spans(text)]
+
+
 class NameIndex:
     """Finds known names in a text, without a copy of the names in memory.
 
     A name counts only as whole words, so each run of words of the text is one key
-    to look up. Capital letters, accents and punctuation make no difference.
+    to look up. Capital letters, accents and the marks between words make no difference.
     """
 
     def __init__(self):
@@ -51,19 +57,32 @@ class NameIndex:
             for pair in names:
                 batch.append(pair)
                 if len(batch) == BATCH:
-                    self._write(source, batch)
-                    batch = []
+                    full, batch = batch, []
+                    if not self._write(source, full):
+                        return
         finally:
             self._write(source, batch)
 
-    def _write(self, source: str, names: List[Tuple[str, str]]) -> None:
-        rows = [(key, label, source) for label, name in names if (key := normalize_for_match(name))]
-        longest = max((len(_word_spans(name)) for _, name in names), default=0)
+    def _write(self, source: str, names: List[Tuple[str, str]]) -> bool:
+        """False when no more names can be stored."""
+        rows, longest = [], 0
+        for label, name in names:
+            # a skill can send any JSON value
+            words = _words(name) if isinstance(name, str) else []
+            if words:
+                rows.append((" ".join(words), label, source))
+                longest = max(longest, len(words))
         with self._lock:
-            if self._open:
+            if not self._open:
+                return False
+            try:
                 with self._db:
                     self._db.executemany("INSERT OR IGNORE INTO names VALUES (?, ?, ?)", rows)
-                self._longest = max(self._longest, longest)
+            except sqlite3.Error as e:  # for example, a full disk
+                LOG.error(f"failed to store the media names of {source}: {e}")
+                return False
+            self._longest = max(self._longest, longest)
+            return True
 
     def remove(self, source: str, label: str) -> None:
         """Remove the names that ``source`` added with ``label``."""
@@ -75,11 +94,11 @@ class NameIndex:
 
     def find(self, text: str) -> List[Match]:
         """Each known name in ``text``, also one inside a longer name."""
-        words = _word_spans(text)
+        spans, words = _word_spans(text), _words(text)
         places: Dict[str, List[Tuple[int, int]]] = {}
-        for i, (start, _) in enumerate(words):
-            for _, end in words[i:i + self._longest]:
-                places.setdefault(normalize_for_match(text[start:end]), []).append((start, end))
+        for i, (start, _) in enumerate(spans):
+            for j, (_, end) in enumerate(spans[i:i + self._longest], i + 1):
+                places.setdefault(" ".join(words[i:j]), []).append((start, end))
         if not places:
             return []
         keys = list(places)

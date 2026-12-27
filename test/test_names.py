@@ -1,4 +1,6 @@
 """The names of skills and providers, looked up on disk."""
+import sqlite3
+import tempfile
 import threading
 import time
 import unittest
@@ -38,6 +40,10 @@ class TestNameIndex(unittest.TestCase):
                                  ("Earth, Wind & Fire", "play earth, wind & fire", "earth, wind & fire"),
                                  ("L'estaca", "posa l'estaca", "l'estaca"),
                                  ("Wham!", "play wham", "wham"),
+                                 ("Jay-Z", "play jay z", "jay z"),
+                                 ("Rádio Clube", "põe rádio-clube", "rádio-clube"),
+                                 ("Rock FM®", "pon rock fm", "rock fm"),
+                                 ("Don't Stop", "play don't stop", "don't stop"),
                                  ("Кино", "включи кино", "кино"),
                                  ("आकाशवाणी", "आकाशवाणी चलाओ", "आकाशवाणी")):
             with self.subTest(name=name):
@@ -95,6 +101,39 @@ class TestNameIndex(unittest.TestCase):
         reader.join(10)
         self.assertEqual(words(known.tag("the last song")), ["the last song"])
 
+    def test_a_bad_name_does_not_lose_the_others(self):
+        known = index("Volare", None, 7, "Radio \ud83d Sol", "Azzurro")
+        self.assertEqual(words(known.tag("volare azzurro radio sol")), ["volare", "azzurro", "radio sol"])
+        self.assertEqual(words(known.tag("volare \ud83d")), ["volare"])
+
+    def test_a_full_disk_keeps_the_stored_names(self):
+        known = index("Volare")
+        known._db.execute("PRAGMA max_page_count = 5")
+        read = []
+
+        def catalogue():
+            for i in range(50 * names_module.BATCH):
+                read.append(i)
+                yield "song_name", f"song number {i}"
+
+        known.add("big", catalogue())
+        self.assertLess(len(read), 50 * names_module.BATCH)
+        self.assertEqual(words(known.tag("volare")), ["volare"])
+
+    def test_a_catalogue_is_not_read_after_the_end(self):
+        known = NameIndex()
+        read = []
+
+        def catalogue():
+            for i in range(50 * names_module.BATCH):
+                if i == names_module.BATCH + 1:
+                    known.close()
+                read.append(i)
+                yield "song_name", f"song number {i}"
+
+        known.add("big", catalogue())
+        self.assertEqual(len(read), 2 * names_module.BATCH)
+
     def test_a_closed_index_answers_nothing(self):
         known = index("Cadena SER")
         known.close()
@@ -147,6 +186,39 @@ class TestNamesOfThePipeline(unittest.TestCase):
         self.assertEqual(ocp.match_medium(["pon cadena ser"], "es-ES").match_data["query"], "cadena ser")
         self.assertEqual(ocp.match_medium(["pon cadena ser!"], "es-ES").match_data["query"], "cadena ser")
         self.assertIsNone(ocp.match_medium(["pon la mesa"], "es-ES"))
+
+    def test_a_skill_can_register_a_file(self):
+        ocp = self.matcher({})
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", encoding="utf-8") as f:
+            f.write("label,name\nsong_name,Volare\nband_name,Earth, Wind & Fire\n")
+            f.flush()
+            ocp.handle_skill_keyword_register(Message("", {
+                "skill_id": "one", "label": "song_name", "media_type": 2, "csv": f.name}))
+        self.assertEqual(ocp._extract_entities("play volare"), {"song_name": "volare"})
+        self.assertEqual(ocp._extract_entities("play earth, wind & fire"),
+                         {"band_name": "earth, wind & fire"})
+
+    def test_the_plugin_starts_when_a_file_does_not_fit_on_the_disk(self):
+        connect = sqlite3.connect
+
+        def small_disk(*args, **kwargs):
+            db = connect(*args, **kwargs)
+            db.execute("PRAGMA max_page_count = 5")
+            return db
+
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", encoding="utf-8") as f:
+            f.write("label,name\n" + "".join(f"song_name,song number {i}\n" for i in range(5000)))
+            f.flush()
+            with patch("ocp_pipeline.names.sqlite3.connect", small_disk):
+                ocp = OCPPipelineMatcher(config={"entity_csvs": [f.name]})
+        self.addCleanup(ocp.shutdown)
+        self.assertEqual(ocp._extract_entities("play volare"), {})
+
+    def test_shutdown_deletes_the_names(self):
+        ocp = self.matcher({})
+        ocp.names.add("one", [("song_name", "Volare")])
+        ocp.shutdown()
+        self.assertEqual(ocp._extract_entities("play volare"), {})
 
     def test_a_deregistered_keyword_is_no_longer_known(self):
         ocp = self.matcher({})
